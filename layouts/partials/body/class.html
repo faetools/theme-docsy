@@ -1,0 +1,11 @@
+{{/* We are returning the page kind so that we can target pages with CSS based on kind. */}}
+
+{{/* We cannot target css class "404", so use "not-found" instead. */}}
+{{ $kind := .Kind | printf "td-%s" | cond (eq .Kind "404") "not-found" }}
+
+{{ $class := slice $kind }}
+{{ with .Page.Params.body_class }}
+	{{ $class = $class | append . }}
+{{ end }}
+
+{{ return $class }}
