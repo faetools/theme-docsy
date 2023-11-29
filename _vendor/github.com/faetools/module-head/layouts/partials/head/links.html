@@ -29,16 +29,16 @@
 {{ end }}
 
 
-<!--
+{{- /*
 	Reference alternative output formats.
--->
-{{ range .AlternativeOutputFormats -}}
+*/ -}}
+{{- range .AlternativeOutputFormats -}}
 	<link
 		rel="{{ .Rel }}"
 		{{ printf `type="%s"` .MediaType.Type | safeHTMLAttr }}
 		href="{{ .Permalink }}"
 	>
-{{ end -}}
+{{- end -}}
 
 <!--
 	Reference translations.
