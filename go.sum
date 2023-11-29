@@ -1,3 +1,5 @@
+github.com/faetools/font-font-awesome v0.0.0-20231128153755-cddc522ab4ed/go.mod h1:cU5QOpEwEiv+f7fb5HQkxHWvWH6SYMhoaLM5G/vHl6Y=
+github.com/faetools/module-auto-complete v0.0.0-20231128153640-fb4ee7321133/go.mod h1:/ylXKkIkQ9rUckQcdnHxJYHbmO3QI6rQEVIdK2M+a9A=
 github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174 h1:bKfa7gaSGRkdWiq7splZvt1lfknGlMTRgJdL3VQv4Qo=
 github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174/go.mod h1:vt73g4ND3zM4mVGXZzwKPolF/FopLIlpzciE9qnnnj4=
 github.com/faetools/module-bootstrap-base v0.0.0-20231128153724-c02dc6c9db18 h1:2msOF7k5FzgqzpMOT5B+l0ZJPsqvFdqiTlcVCCQCSw0=
@@ -13,7 +15,12 @@ github.com/faetools/module-giphy v0.0.0-20231129104555-5efae72973b4/go.mod h1:nr
 github.com/faetools/module-head v0.0.0-20231129104604-fc846b12c145/go.mod h1:xUYkW/9cBoW+HxNesQVRsgYuILgyJUPZav4uzW/1Y3g=
 github.com/faetools/module-i18n v0.0.0-20231128153558-0016535c4a55/go.mod h1:gVCRFRidOpVudxw7Od8HHoaSv7GUQEed9OCCBqXwj+w=
 github.com/faetools/module-index v0.0.0-20231128153643-651d11de00b8/go.mod h1:KzEU1drkmdoZDWbLo1VqUCYJh9Qr+zsF1GuAPgnCk0w=
+github.com/faetools/module-jquery v0.0.0-20231128153601-059572a01ec7 h1:CGGF2dR06tAQC+OSm5P8EkT4GJWIbIM15cIyn2qt4/o=
+github.com/faetools/module-jquery v0.0.0-20231128153601-059572a01ec7/go.mod h1:tVQUtm80t8NstORruofXTqtcYTcLYMdCKWtlMLs7yfE=
+github.com/faetools/module-js-bundler v0.0.0-20231128153553-d87d1c60f364/go.mod h1:OaJZ/wxd/CsFuRKutcT/38gQEc7rsXybBNRnGcjzGLU=
 github.com/faetools/module-loom v0.0.0-20231128153811-945f95f7587a/go.mod h1:kPH5u8CxOoS56YEP3gn3q0F1r+ShYz5ImJn2UWnbEyI=
+github.com/faetools/module-lunr-search v0.0.0-20231128154315-3bae5353ab7b h1:av0WdkobbO1Qdqa3ZsFe609gbtYcirJAOpftTFWRQ5s=
+github.com/faetools/module-lunr-search v0.0.0-20231128154315-3bae5353ab7b/go.mod h1:/kJag5NA5cHeesshQrxzq0TM0P9sROGDF2qYkm9ZQts=
 github.com/faetools/module-money v0.0.0-20231128153546-e03969111af4/go.mod h1:O80ytUGy3dJW2fZHRXwxK1CTMKmaGR4G/WIA5xnp21A=
 github.com/faetools/module-pagination v0.0.0-20231128153718-13c62ab6058a/go.mod h1:sYIs2yXDv2fp2hM4Jp4WJpM7Nflf3lmdceN5et6CF3A=
 github.com/faetools/module-paypal v0.0.0-20231031001647-1a4da4579300/go.mod h1:YbQAX4jl3iNASWNpZuDV25Gj7gzLYAK9cCvipi52uHA=
