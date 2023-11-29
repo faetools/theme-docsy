@@ -28,3 +28,4 @@
 # github.com/faetools/module-pagination v0.0.0-20231128153718-13c62ab6058a
 # github.com/faetools/module-index v0.0.0-20231128153643-651d11de00b8
 # github.com/faetools/module-i18n v0.0.0-20231128153558-0016535c4a55
+# github.com/faetools/module-bootstrap-base v0.0.0-20231128153724-c02dc6c9db18

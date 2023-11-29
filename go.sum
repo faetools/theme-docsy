@@ -1,10 +1,13 @@
 github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174 h1:bKfa7gaSGRkdWiq7splZvt1lfknGlMTRgJdL3VQv4Qo=
 github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174/go.mod h1:vt73g4ND3zM4mVGXZzwKPolF/FopLIlpzciE9qnnnj4=
+github.com/faetools/module-bootstrap-base v0.0.0-20231128153724-c02dc6c9db18 h1:2msOF7k5FzgqzpMOT5B+l0ZJPsqvFdqiTlcVCCQCSw0=
+github.com/faetools/module-bootstrap-base v0.0.0-20231128153724-c02dc6c9db18/go.mod h1:62G4aNyaj6qz0MpQRAYgU75zKwcqTClvw/57Sqb3mmk=
 github.com/faetools/module-calendly v0.0.0-20230606175604-c9670e55a169/go.mod h1:7VKWQWJ4C7exKTVBxmSXPY8eYjwja9IUXio0bWWbFQk=
 github.com/faetools/module-callout v0.0.0-20231129104500-5c2190e3e3ce/go.mod h1:lypjhz1ZEkmyy/ASwxz1eV2izo62A0ExYNIh07uNDy0=
 github.com/faetools/module-color v0.0.0-20231128153816-0751205d3c62/go.mod h1:XnKn7qv+pHHW+vwa7Fs3ejA1uGbd919dob8cFsj2ncc=
 github.com/faetools/module-columns v0.0.0-20231129104519-7d93d571990d/go.mod h1:KQ6h1CUgYdULyzKCSw6MbH/RijIwQFIcXlFHTJBCrVY=
 github.com/faetools/module-content v0.0.0-20231128153550-ed25ff7e4ec7/go.mod h1:E/tkSof44W1OaqPGLBsIybaIcPBqM98Jyo2hQUOyKEo=
+github.com/faetools/module-css-bundler v0.0.0-20231128153613-4d2e1eef0ae6/go.mod h1:3MB1mx/3ZjWVmjUUeOL2mbSETQJxpFvcSL5cnWKjnns=
 github.com/faetools/module-formspree v0.0.0-20231128155806-fe4be92b1777/go.mod h1:2hrY1ihrPLZkUZdfiObNs6JS+i4l1ru3OYm2TVpYGlI=
 github.com/faetools/module-giphy v0.0.0-20231129104555-5efae72973b4/go.mod h1:nrm1gIW+Ckckpw6+zhpYoIzOvBsVLvoFtYlLAYPehus=
 github.com/faetools/module-head v0.0.0-20231129104604-fc846b12c145/go.mod h1:xUYkW/9cBoW+HxNesQVRsgYuILgyJUPZav4uzW/1Y3g=
