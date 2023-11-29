@@ -1,0 +1,13 @@
+title: Example Docsy Site
+module:
+  imports:
+    - path: github.com/faetools/theme-docsy
+languages:
+  en:
+    params:
+      locale: en_US
+defaultContentLanguage: en
+build:
+  writeStats: true
+timeout: 120s
+taxonomies: {}
