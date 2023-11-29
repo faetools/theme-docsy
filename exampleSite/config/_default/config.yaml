@@ -14,3 +14,4 @@ taxonomies: {}
 params:
   logo:
     - my-logo.png
+  # offlineSearch: true
