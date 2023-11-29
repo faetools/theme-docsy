@@ -56,7 +56,7 @@
     </header>
 
 
-	{{/*  TODO  */}}
+	{{/*  TODO probably incorporate in main */}}
     <div class="container-fluid td-default td-outer">
       <main role="main" class="td-main">
 
@@ -69,12 +69,17 @@
         {{ block "main" . }}{{ end }}
 
 
-		{{/*  TODO  */}}
+		{{/*  TODO probably incorporate in main */}}
       </main>
       {{ partial "footer.html" . }}
     </div>
+	{{/*  TODO: propbably delete  */}}
     {{ partialCached "scripts.html" . }}
 
 
+		{{- /*
+			It's recommended to include the javascript at the bottom of the page before the closing </body> tag.
+		*/ -}}
+		{{- partial "footer/js" $page -}}
 	</body>
 </html>
