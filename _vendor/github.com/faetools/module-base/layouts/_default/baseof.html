@@ -35,10 +35,10 @@
 -->
 <html itemscope itemtype="http://schema.org/WebPage" lang={{ $page.Lang }} class="{{ $htmlClass }}">
 
-	<!--
+	{{- /*
 		The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
-	-->
-	{{ partial "head" $page }}
+	*/ -}}
+	{{- partial "head" $page -}}
 
 	<!--
 		The <body> HTML element represents the content of an HTML document. There can be only one <body> element in a document.
@@ -50,9 +50,31 @@
 		-->
 		{{ partialCached "gtm/body" $page }}
 
-		<!--
+		{{/*  TODO  */}}
+		    <header>
+      {{ partial "navbar.html" . }}
+    </header>
+
+
+	{{/*  TODO  */}}
+    <div class="container-fluid td-default td-outer">
+      <main role="main" class="td-main">
+
+
+				<!--
 			Render inner body based on the layout.
 		-->
-		{{- block "main" $page }}{{- end }}
+		{{/* TODO original: {{- block "main" $page }}{{- end }}  */}}
+
+        {{ block "main" . }}{{ end }}
+
+
+		{{/*  TODO  */}}
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partialCached "scripts.html" . }}
+
+
 	</body>
 </html>
