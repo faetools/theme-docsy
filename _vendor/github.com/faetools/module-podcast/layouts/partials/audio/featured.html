@@ -1,0 +1,91 @@
+<!---
+	This partial returns the featured audio of a page.
+--->
+
+{{ $exts := partial "audio/exts" }}
+
+{{ $p := . }}
+{{ $mediaTypes := $exts }}
+
+{{ if eq (printf "%T" .) "map[string]interface {}" }}
+	{{ $p = .Page }}
+	{{ $mediaTypes = .MediaTypes }}
+{{ end }}
+
+<!--
+	Collect all featured media.
+-->
+{{ $media := slice }}
+{{ with $p.Params.featuredMedia }}
+	{{ $media = $media | append . }}
+{{ end }}
+{{ with $p.Params.featured }}
+	{{ $media = $media | append . }}
+{{ end }}
+
+{{ $audio := dict }}
+
+{{ range $media }}{{ if not $audio.Values }}
+	{{/* Check if it's just the URL or has metadata. */}}
+	{{ $isString := eq (printf "%T" .) "string" }}
+
+	{{/* Parse the URL. */}}
+	{{ $url := "" }}
+	{{ if $isString }}
+		{{ $url = urls.Parse . }}
+	{{ else }}
+		{{ $url = urls.Parse .URL }}
+	{{ end }}
+
+	{{/* Get the name and extension. */}}
+	{{ $name := path.Base $url.Path }}
+	{{ if not $isString }}{{ with .name }}
+		{{ $name = . }}
+	{{ end }}{{ end }}
+
+	{{ $ext := path.Ext $name }}
+
+	{{/* Get the type. */}}
+	{{ $type := "" }}
+	{{ if $isString }}
+		{{ if in $exts $ext }}
+			{{ $type = "audio/mpeg" }}
+		{{ end }}
+	{{ end }}
+
+	{{ if or (in $mediaTypes $ext) (in $mediaTypes $type) }}
+		{{ if $isString }}
+			{{ $audio = dict
+				"Name" $name
+				"URL" $url
+				"Type" $type
+			}}
+		{{ else }}
+			{{ $url := .URL }}
+			{{ if not $url }}
+				{{ $nameEscaped := $name | replaceRE `(\[|\])` `\$1` }}
+				{{ with $.Resources.GetMatch $nameEscaped }}
+					{{ $url = .RelPermalink }}
+				{{ else }}
+					{{ errorf "could not find resource %q in %s" $name $.Page }}
+				{{ end }}
+			{{ end }}
+
+			{{ $audio = dict
+				"URL" $url
+				"Name" $name
+				"Type" .type
+				"Size" .size
+				"Duration" .duration
+			}}
+		{{ end }}
+	{{ end }}
+
+{{ end }}{{ end }}
+
+{{ $audios := slice }}
+{{ with $audio }}
+	{{ $audios = $audios | append . }}
+{{ end }}
+
+{{ return $audios }}

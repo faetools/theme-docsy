@@ -1,3 +1,5 @@
 module github.com/faetools/theme-docsy
 
 go 1.21.4
+
+require github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174 // indirect

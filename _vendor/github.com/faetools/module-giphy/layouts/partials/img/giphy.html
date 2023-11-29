@@ -1,0 +1,41 @@
+{{ $alt := .Alt }}
+{{ $slug := .Slug }}
+
+{{ with site.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
+	{{ with .title }}
+		{{- if not $alt }}{{ $alt = . }}{{ end -}}
+	{{- end -}}
+
+	{{ with .slug }}
+		{{- if not $slug }}{{ $slug = . }}{{ end -}}
+	{{- end -}}
+
+	{{ with .url }}
+		{{- if not $slug }}{{ $slug = .
+			| replaceRE "^.*/([^/]+)$" "$1"
+			| strings.TrimSuffix $.ID
+			| strings.TrimSuffix "-"
+		}}{{ end -}}
+	{{- end -}}
+{{- end }}{{ end }}{{ end }}
+
+{{/* get image if it was downloaded  */}}
+{{- $img := partial "img/find-cached" (dict
+	"ImageName" (print $.ID ".webp")
+	"Page" $.Page
+	"IgnoreErrors" true) -}}
+
+{{ if not $img }}
+	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}
+	{{ $img = resources.GetRemote $link }}
+	{{ with $img.Err }}
+		{{ errorf "getting %s: %v" $link . }}
+	{{ end }}
+{{ end }}
+
+{{ with $slug }}
+	{{/* NOTE: Does not work for some reason at the moment. */}}
+	{{/*  {{ $img = $img | resources.Copy (print . (path.Ext $img.Key)) }}  */}}
+{{ end }}
+
+{{ return $img }}
