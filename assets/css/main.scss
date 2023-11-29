@@ -5,8 +5,8 @@
 @import "variables";
 @import "support/mixins";
 
-// @import "../vendor/bootstrap/scss/bootstrap";
-// @import "support/bootstrap_vers_test";
+@import "bootstrap";
+@import "support/bootstrap_vers_test";
 
 // @import "../vendor/Font-Awesome/scss/fontawesome.scss";
 // @import "../vendor/Font-Awesome/scss/solid.scss";
