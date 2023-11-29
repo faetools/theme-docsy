@@ -11,3 +11,6 @@ build:
   writeStats: true
 timeout: 120s
 taxonomies: {}
+params:
+  logo:
+    - my-logo.png
