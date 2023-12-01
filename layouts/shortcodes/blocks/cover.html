@@ -18,28 +18,28 @@
 
 		{{- if eq $child.Tag "picture" -}}
 			{{ $n = $child -}}
-
-			{{ if $imgSrc }}
-				{{ errorf "shortcodes/blocks/cover: two pictures provided on %s" $.Page }}
-			{{ end }}
-
-			{{- range $n.Children -}}
-				{{ $match := .TagStart | findRESubmatch `src(set|)="([^"]+)` }}
-				{{ if not $match }}
-					{{ warnf "shortcodes/blocks/cover: No src attribute found in %s" .TagStart }}
-				{{ end }}
-				{{ $imgSrc = $imgSrc | append (index (index $match 0) 2) }}
-			{{- end -}}
-
-			{{- range $imgSrc | first 1 -}}
-				<link rel="preload" as="image" href="{{ . }}">
-			{{- end -}}
 		{{- end -}}
 	{{- end -}}
 
-	{{ if ne $n.Tag "picture" }}
-		{{ $nodes = $nodes | append $n }}
-	{{ end }}
+	{{ if eq $n.Tag "picture" }}
+		{{ if $imgSrc }}
+			{{ errorf "shortcodes/blocks/cover: two pictures provided on %s" $.Page }}
+		{{ end }}
+
+		{{- range $n.Children -}}
+			{{ $match := .TagStart | findRESubmatch `src(set|)="([^"]+)` }}
+			{{ if not $match }}
+				{{ warnf "shortcodes/blocks/cover: No src attribute found in %s" .TagStart }}
+			{{ end }}
+			{{ $imgSrc = $imgSrc | append (index (index $match 0) 2) }}
+		{{- end -}}
+
+		{{- range $imgSrc | first 1 -}}
+			<link rel="preload" as="image" href="{{ . }}">
+		{{- end -}}
+	{{- else -}}
+		{{- $nodes = $nodes | append $n -}}
+	{{- end -}}
 {{ end }}
 
 {{- $style := "" -}}
