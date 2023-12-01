@@ -113,7 +113,7 @@ languages:
     params:
       title: Goldydocs
       description: Docsy er operativsystem for skyen
-      languageName: Norsk
+      languageName: Norwegian
       locale: nb_NO
       time_format_default: 02.01.2006
       time_format_blog: 02.01.2006
@@ -122,7 +122,7 @@ languages:
     params:
       title: اسناد گلدی
       description: یک نمونه برای پوسته داکسی
-      languageName: فارسی
+      languageName: Farsi
       locale: fa_IR
       time_format_default: 2006.01.02
       time_format_blog: 2006.01.02

@@ -1,0 +1,144 @@
+{{ $blockID := printf "td-cover-block-%d" .Ordinal -}}
+
+{{- /* Height can be one of: auto, min, med, max, full. */ -}}
+{{- $height := .Get "height" | default "max" -}}
+
+{{ $col_id := .Get "color" | default "dark" -}}
+{{ $image_anchor := .Get "image_anchor" | default "smart" -}}
+{{ $logo_anchor := .Get "logo_anchor" | default "smart" -}}
+
+{{- $inner := dict "Page" .Page "Inner" .Inner | partial "inner-nodes" }}
+
+{{ $imgSrc := slice }}
+{{ $nodes := slice }}
+{{ range $i, $n := $inner }}
+	{{- /* Unwrap paragraph nodes */ -}}
+	{{- if and (eq .Tag "p") (eq (len .Children) 1) -}}
+		{{- $child := index .Children 0 -}}
+
+		{{- if eq $child.Tag "picture" -}}
+			{{ $n = $child -}}
+
+			{{ if $imgSrc }}
+				{{ errorf "shortcodes/blocks/cover: two pictures provided on %s" $.Page }}
+			{{ end }}
+
+			{{- range $n.Children -}}
+				{{ $match := .TagStart | findRESubmatch `src(set|)="([^"]+)` }}
+				{{ if not $match }}
+					{{ warnf "shortcodes/blocks/cover: No src attribute found in %s" .TagStart }}
+				{{ end }}
+				{{ $imgSrc = $imgSrc | append (index (index $match 0) 2) }}
+			{{- end -}}
+
+			{{- range $imgSrc | first 1 -}}
+				<link rel="preload" as="image" href="{{ . }}">
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{ if ne $n.Tag "picture" }}
+		{{ $nodes = $nodes | append $n }}
+	{{ end }}
+{{ end }}
+
+{{- $style := "" -}}
+{{- range $imgSrc -}}
+	{{- $style = $style | printf "background-image:url(%s);%s" . }}
+{{- end -}}
+
+<section id="{{ $blockID }}" class="row td-cover-block td-cover-block--height-{{ $height -}}
+	{{- if not .Site.Params.ui.navbar_translucent_over_cover_disable }} js-td-cover
+  	{{- end }} td-overlay td-overlay--dark -bg-{{ $col_id }}"
+  	{{- with $style -}}
+		{{- trim . ";" | printf ` style="%s"` | safeHTMLAttr -}}
+	{{- end }}>
+	<div class="col-12">
+		<div class="container td-overlay__inner">
+			<div class="text-center">
+
+				{{ with .Get "title" }}
+				<h1 class="display-1 mt-0 mt-md-5 pb-4">
+					{{/*
+						NOTE: Disable logo for now.
+					{{- with partial "img/logo" site -}}
+						{{- partial "img/render" (dict
+							"Image" .
+							"Class" "td-cover-logo"
+							"Alt" (printf "%s Logo" site.Title)
+							"Height" 70
+							"Width" 70) -}}
+					{{- end -}}  */}}
+
+					{{- . | html -}}
+				</h1>
+				{{ end }}
+
+        		{{- with .Get "subtitle" -}}
+				<p class="display-2 text-uppercase mb-0">
+					{{- . | html -}}
+				</p>
+				{{- end -}}
+
+				<div class="pt-3 lead">
+				{{ range $i, $n := $nodes }}
+					{{ if eq .Tag "ul" }}
+						{{- $bullets := slice }}
+						{{- $buttons := slice }}
+
+						{{- range .Children -}}
+							{{- /*
+								Is button if child is a link
+								or if any was a button already (preserve order).
+							*/ -}}
+							{{- $child := index .Children 0 -}}
+							{{- if eq (len .Children) 1 | and (eq $child.Tag "a") | or $buttons -}}
+								{{- $buttons = $buttons | append $child -}}
+							{{- else -}}
+								{{- $bullets = $bullets | append . -}}
+							{{- end -}}
+						{{- end -}}
+
+						{{ with $bullets }}
+							{{- dict "Children" . | merge $n | partial "html-node/render" -}}
+						{{ end }}
+
+						{{ range $i, $btn := $buttons }}
+							{{- $class := "" -}}
+							{{- if eq $i 0 }}{{ $class = "btn btn-lg btn-primary me-3 mb-4 " -}}
+							{{- else if ne $i 0 }}{{ $class = "btn btn-lg btn-secondary me-3 mb-4 " }}{{ end -}}
+
+							{{ with $class }}
+								{{ $start := replace $btn.TagStart ` class="` (printf ` class="%s ` $class) | safeHTML }}
+								{{- $btn = dict "TagStart" $start | merge $btn -}}
+							{{ end }}
+
+							{{- /* Add ms-2 to to end icons */ -}}
+							{{ $lastIdx := sub (len $btn.Children) 1 }}
+							{{ $icon := index $btn.Children $lastIdx }}
+							{{ if eq $icon.Tag "i"}}
+								{{ $start := replace $icon.TagStart ` class="` ` class="ms-2 ` | safeHTML }}
+								{{- $icon = dict "TagStart" $start | merge $icon -}}
+
+								{{ $children := $btn.Children | first $lastIdx | append $icon }}
+								{{- $btn = dict "Children" $children | merge $btn -}}
+							{{ end }}
+
+							{{- partial "html-node/render" $btn -}}
+						{{ end }}
+					{{ else if eq .Tag "p" }}
+						{{- `<p class="lead mt-5">` | safeHTML | dict "TagStart" | merge $n |
+							partial "html-node/render" -}}
+					{{ else }}
+						{{- partial "html-node/render" $n -}}
+					{{ end }}
+				{{ end }}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{{- with .Get "byline" | default "" -}}
+		<div class="byline">{{ . }}</div>
+	{{- end }}
+</section>

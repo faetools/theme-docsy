@@ -76,3 +76,13 @@ other = "If you want to get more involved by contributing to {{ .Site.Title }}, 
 other = "You can find out how to contribute to {{ .Site.Title }} in our"
 [community_guideline]
 other = "Contribution Guidelines"
+
+# Feedback
+[feedback_title]
+other = "بازخورد"
+[feedback_question]
+other = "این صفحه به شما کمک کرد؟"
+[feedback_positive]
+other = "آره"
+[feedback_negative]
+other = "خیر"
