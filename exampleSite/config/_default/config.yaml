@@ -45,8 +45,8 @@ params:
   github_repo: 'https://github.com/google/docsy-example'
   github_project_repo: 'https://github.com/google/docsy'
   github_branch: main
-  gcs_engine_id: d72aa9b2712488cc3
-  # offlineSearch: true # original: false
+  # gcs_engine_id: d72aa9b2712488cc3
+  offlineSearch: true # original: false
   prism_syntax_highlighting: false
   ui:
     breadcrumb_disable: false
@@ -136,6 +136,9 @@ markup:
   highlight:
     style: tango
 outputs:
+  home:
+    - HTML
+    - JSON
   section:
     - HTML
     # - print TODO
