@@ -1,0 +1,13 @@
+{{- define "main" -}}
+
+{{- partial "header" . -}}
+
+<div class="container-fluid td-default td-outer">
+	<main role="main" class="td-main">
+		{{- .Content -}}
+	</main>
+
+	{{- partial "footer" . -}}
+</div>
+
+{{- end -}}

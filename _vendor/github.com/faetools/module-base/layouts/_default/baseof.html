@@ -44,37 +44,19 @@
 		The <body> HTML element represents the content of an HTML document. There can be only one <body> element in a document.
 	-->
 	<body {{- with partial "body/class" $page }} class="{{ delimit . " " }}"{{ end }}>
-		<!--
+		{{- /*
 			Google wants us to place this snippet "immediately after the <body> tag".
 			https://support.google.com/tagmanager/answer/6103696
-		-->
+		*/ -}}
 		{{ partialCached "gtm/body" $page }}
 
-		{{/*  TODO  */}}
-		    <header>
-      {{ partial "navbar.html" . }}
-    </header>
-
-
-	{{/*  TODO probably incorporate in main */}}
-    <div class="container-fluid td-default td-outer">
-      <main role="main" class="td-main">
-
-
-				<!--
+		{{- /*
 			Render inner body based on the layout.
-		-->
-		{{/* TODO original: {{- block "main" $page }}{{- end }}  */}}
+		*/ -}}
+        {{- block "main" $page }}{{ end -}}
 
-        {{ block "main" . }}{{ end }}
-
-
-		{{/*  TODO probably incorporate in main */}}
-      </main>
-      {{ partial "footer.html" . }}
-    </div>
-	{{/*  TODO: propbably delete  */}}
-    {{ partialCached "scripts.html" . }}
+		{{/*  TODO: make part of footer/js  */}}
+		{{ partialCached "scripts.html" . }}
 
 		{{- /*
 			It's recommended to include the javascript at the bottom of the page before the closing </body> tag.
@@ -82,6 +64,6 @@
 		{{- partial "footer/js" $page -}}
 
 		{{- /* Custom additions to the body */ -}}
-		{{- partial "hooks/head-end" . -}}
+		{{- partial "hooks/body-end" . -}}
 	</body>
 </html>
