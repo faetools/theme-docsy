@@ -33,10 +33,9 @@
 		</a>
 
 		{{- $p := . -}}
-		{{- with site.Menus.main -}}
 		<div class="td-navbar-nav-scroll ms-md-auto" id="main_navbar">
 			<ul class="navbar-nav">
-				{{- range . -}}
+				{{- range site.Menus.main -}}
 				<li class="nav-item">
 					{{- $active := or ($p.IsMenuCurrent "main" .) ($p.HasMenuCurrent "main" .) -}}
 					{{- with .Page -}}
@@ -54,7 +53,7 @@
 
 				{{- if site.Params.versions -}}
 				<li class="nav-item dropdown d-none d-lg-block">
-					{{ partial "navbar/version-selector" $p -}}
+					{{ partial "navbar/version-selector" . -}}
 				</li>
 				{{- end -}}
 
@@ -65,7 +64,6 @@
 				{{- end -}}
 			</ul>
 		</div>
-		{{- end -}}
 
 		<div class="d-none d-lg-block">
 			{{ partial "search-input" . }}
