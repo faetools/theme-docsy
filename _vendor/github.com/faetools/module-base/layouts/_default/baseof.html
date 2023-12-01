@@ -80,5 +80,8 @@
 			It's recommended to include the javascript at the bottom of the page before the closing </body> tag.
 		*/ -}}
 		{{- partial "footer/js" $page -}}
+
+		{{- /* Custom additions to the body */ -}}
+		{{- partial "hooks/head-end" . -}}
 	</body>
 </html>

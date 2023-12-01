@@ -193,4 +193,7 @@
 
 	<!-- TODO phase out in favor of JS bundler -->
 	{{ partial "inject/tex" . }}
+
+	{{- /* Custom additions to the head */ -}}
+	{{- partial "hooks/head-end" . -}}
 </head>
