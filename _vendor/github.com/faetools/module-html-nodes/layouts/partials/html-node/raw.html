@@ -1,0 +1,7 @@
+{{ $m := . | safeHTML | dict "Data" }}
+
+{{ if partial "html-node/tags" $m.Data }}
+	{{ $m = merge $m (dict "Raw" true) }}
+{{ end }}
+
+{{ return $m }}

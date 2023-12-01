@@ -1,0 +1,13 @@
+{{/* Initialize the nodes. */}}
+{{ $nodes := . | replaceRE `[\n\t]+` `` | partial "html-node/raw" | slice }}
+
+{{/* Create branch nodes */}}
+{{ $nodes = partial "html-node/branches" $nodes }}
+
+{{/* Create parent nodes */}}
+{{ $nodes = partial "html-node/wrap" $nodes }}
+
+{{/* Check if we parsed correctly and do cleanup */}}
+{{ $nodes = partial "html-node/clean" $nodes }}
+
+{{ return $nodes }}

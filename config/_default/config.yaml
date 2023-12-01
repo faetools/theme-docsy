@@ -5,3 +5,4 @@ module:
     - path: github.com/faetools/font-font-awesome
     - path: github.com/faetools/module-jquery # needed for lunr-search but maybe also other modules
     - path: github.com/faetools/module-lunr-search
+    - path: github.com/faetools/module-html-nodes

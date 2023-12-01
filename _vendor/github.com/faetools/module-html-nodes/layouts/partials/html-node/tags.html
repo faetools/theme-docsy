@@ -1,0 +1,9 @@
+{{ $tags := slice }}
+
+{{ range . | findRE `</{0,1}([^>/ ]+)`| uniq }}
+	{{ $tags = . | strings.TrimPrefix "<" | strings.TrimPrefix "/" | slice | append $tags }}
+{{ end }}
+
+{{ $tags = uniq $tags }}
+
+{{ return $tags }}

@@ -32,3 +32,4 @@
 # github.com/faetools/module-jquery v0.0.0-20231128153601-059572a01ec7
 # github.com/faetools/module-lunr-search v0.0.0-20231128154315-3bae5353ab7b
 # github.com/faetools/module-auto-complete v0.0.0-20231128153640-fb4ee7321133
+# github.com/faetools/module-html-nodes v0.0.0-20231129104204-9c33c2365177

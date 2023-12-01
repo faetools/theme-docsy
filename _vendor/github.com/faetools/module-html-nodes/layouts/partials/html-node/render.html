@@ -1,0 +1,9 @@
+{{- .TagStart -}}
+
+{{- .Data -}}
+
+{{- range .Children -}}
+	{{- partial "html-node/render" . -}}
+{{- end -}}
+
+{{- .TagEnd -}}

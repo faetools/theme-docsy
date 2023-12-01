@@ -13,6 +13,8 @@ github.com/faetools/module-css-bundler v0.0.0-20231128153613-4d2e1eef0ae6/go.mod
 github.com/faetools/module-formspree v0.0.0-20231128155806-fe4be92b1777/go.mod h1:2hrY1ihrPLZkUZdfiObNs6JS+i4l1ru3OYm2TVpYGlI=
 github.com/faetools/module-giphy v0.0.0-20231129104555-5efae72973b4/go.mod h1:nrm1gIW+Ckckpw6+zhpYoIzOvBsVLvoFtYlLAYPehus=
 github.com/faetools/module-head v0.0.0-20231129104604-fc846b12c145/go.mod h1:xUYkW/9cBoW+HxNesQVRsgYuILgyJUPZav4uzW/1Y3g=
+github.com/faetools/module-html-nodes v0.0.0-20231129104204-9c33c2365177 h1:z4d9F61opB4yC/ZaxDNnUwQSR+wxVEcsvfL/jwzoJx0=
+github.com/faetools/module-html-nodes v0.0.0-20231129104204-9c33c2365177/go.mod h1:mhZrJ6HTlHLItg5+1yVPJPQ7XihZcM++h82385s+fJE=
 github.com/faetools/module-i18n v0.0.0-20231128153558-0016535c4a55/go.mod h1:gVCRFRidOpVudxw7Od8HHoaSv7GUQEed9OCCBqXwj+w=
 github.com/faetools/module-index v0.0.0-20231128153643-651d11de00b8/go.mod h1:KzEU1drkmdoZDWbLo1VqUCYJh9Qr+zsF1GuAPgnCk0w=
 github.com/faetools/module-jquery v0.0.0-20231128153601-059572a01ec7 h1:CGGF2dR06tAQC+OSm5P8EkT4GJWIbIM15cIyn2qt4/o=
