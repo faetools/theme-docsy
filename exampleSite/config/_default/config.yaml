@@ -13,5 +13,9 @@ timeout: 120s
 taxonomies: {}
 params:
   logo:
+    - my-logo.svg
     - my-logo.png
   # offlineSearch: true
+  ui:
+    # navbar_translucent_over_cover_disable: true
+    # navbar_logo: false
