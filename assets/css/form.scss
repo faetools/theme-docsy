@@ -31,7 +31,11 @@ form {
 	}
 
 	main & section.tos {
+		h3 {
+			color: red;
+		}
+
 		padding: 1rem;
-		background: #ed6a5a;
+		border: 1px solid;
 	}
 }
