@@ -27,6 +27,11 @@ form {
 			flex-wrap: nowrap;
 			--min: initial;
 		}
+
+		label {
+			width: fit-content;
+			flex: initial;
+		}
 	}
 
 	.checkbox {
