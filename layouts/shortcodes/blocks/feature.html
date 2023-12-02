@@ -5,12 +5,16 @@
 	<div class="mb-4 h1">
   		<i class="{{ if not (or (hasPrefix $icon "fas ") (hasPrefix $icon "fab ")) }}fas {{ end }}{{ $icon }}"></i>
 	</div>
+	{{ with .Get "title" -}}
 	<h4 class="h3">
-		{{- .Get "title" | markdownify -}}
+		{{- . | markdownify -}}
 	</h4>
+	{{- end -}}
+	{{- with .Inner -}}
 	<div class="mb-0">
-		{{- .Inner -}}
+		{{- . -}}
 	</div>
+	{{- end -}}
 	{{- with .Get "url" -}}
 	<p><a href="{{ . }}">
 		{{- with $url_text -}}
