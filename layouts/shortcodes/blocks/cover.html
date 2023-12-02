@@ -1,17 +1,17 @@
-{{ $blockID := printf "td-cover-block-%d" .Ordinal -}}
+{{- $blockID := printf "td-cover-block-%d" .Ordinal -}}
 
 {{- /* Height can be one of: auto, min, med, max, full. */ -}}
 {{- $height := .Get "height" | default "max" -}}
 
-{{ $col_id := .Get "color" | default "dark" -}}
-{{ $image_anchor := .Get "image_anchor" | default "smart" -}}
-{{ $logo_anchor := .Get "logo_anchor" | default "smart" -}}
+{{- $col_id := .Get "color" | default "dark" -}}
+{{- $image_anchor := .Get "image_anchor" | default "smart" -}}
+{{- $logo_anchor := .Get "logo_anchor" | default "smart" -}}
 
 {{- $inner := dict "Page" .Page "Inner" .Inner | partial "inner-nodes" }}
 
-{{ $imgSrc := slice }}
-{{ $nodes := slice }}
-{{ range $i, $n := $inner }}
+{{- $imgSrc := slice -}}
+{{- $nodes := slice -}}
+{{- range $i, $n := $inner -}}
 	{{- /* Unwrap paragraph nodes */ -}}
 	{{- if and (eq .Tag "p") (eq (len .Children) 1) -}}
 		{{- $child := index .Children 0 -}}
@@ -21,17 +21,17 @@
 		{{- end -}}
 	{{- end -}}
 
-	{{ if eq $n.Tag "picture" }}
-		{{ if $imgSrc }}
+	{{- if eq $n.Tag "picture" -}}
+		{{- if $imgSrc -}}
 			{{ errorf "shortcodes/blocks/cover: two pictures provided on %s" $.Page }}
-		{{ end }}
+		{{- end -}}
 
 		{{- range $n.Children -}}
-			{{ $match := .TagStart | findRESubmatch `src(set|)="([^"]+)` }}
-			{{ if not $match }}
-				{{ warnf "shortcodes/blocks/cover: No src attribute found in %s" .TagStart }}
-			{{ end }}
-			{{ $imgSrc = $imgSrc | append (index (index $match 0) 2) }}
+			{{- $match := .TagStart | findRESubmatch `src(set|)="([^"]+)` -}}
+			{{- if not $match -}}
+				{{ warnf "shortcodes/blocks/cover: No src attribute found in %s" .TagStart -}}
+			{{- end -}}
+			{{- $imgSrc = $imgSrc | append (index (index $match 0) 2) -}}
 		{{- end -}}
 
 		{{- range $imgSrc | first 1 -}}
@@ -56,8 +56,7 @@
 	<div class="col-12">
 		<div class="container td-overlay__inner">
 			<div class="text-center">
-
-				{{ with .Get "title" }}
+				{{- with .Get "title" -}}
 				<h1 class="display-1 mt-0 mt-md-5 pb-4">
 					{{/*
 						NOTE: Disable logo for now.
@@ -68,11 +67,11 @@
 							"Alt" (printf "%s Logo" site.Title)
 							"Height" 70
 							"Width" 70) -}}
-					{{- end -}}  */}}
+					{{- end -}}  */ -}}
 
 					{{- . | html -}}
 				</h1>
-				{{ end }}
+				{{- end -}}
 
         		{{- with .Get "subtitle" -}}
 				<p class="display-2 text-uppercase mb-0">
@@ -81,8 +80,8 @@
 				{{- end -}}
 
 				<div class="pt-3 lead">
-				{{ range $i, $n := $nodes }}
-					{{ if eq .Tag "ul" }}
+				{{- range $i, $n := $nodes -}}
+					{{- if eq .Tag "ul" -}}
 						{{- $bullets := slice }}
 						{{- $buttons := slice }}
 
@@ -126,13 +125,13 @@
 
 							{{- partial "html-node/render" $btn -}}
 						{{ end }}
-					{{ else if eq .Tag "p" }}
+					{{- else if eq .Tag "p" -}}
 						{{- `<p class="lead mt-5">` | safeHTML | dict "TagStart" | merge $n |
 							partial "html-node/render" -}}
-					{{ else }}
+					{{- else -}}
 						{{- partial "html-node/render" $n -}}
-					{{ end }}
-				{{ end }}
+					{{- end -}}
+				{{- end -}}
 				</div>
 			</div>
 		</div>
