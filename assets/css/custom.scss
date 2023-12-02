@@ -41,3 +41,7 @@ section {
 	bottom: 0;
 	background-color: rgba(0, 0, 0, 0.7);
 }
+
+.td-outer {
+	background: $secondary; // no white band if content height not large
+}
