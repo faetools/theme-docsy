@@ -12,3 +12,22 @@
 footer .row {
 	justify-content: center;
 }
+
+
+// TODO remove this in favor of .text-center and
+// markup:
+//   goldmark:
+//     parser:
+//       attribute:
+//         block: true
+section {
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		text-align: center;
+	}
+}
