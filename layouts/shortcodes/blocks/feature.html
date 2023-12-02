@@ -16,12 +16,14 @@
 	</div>
 	{{- end -}}
 	{{- with .Get "url" -}}
-	<p><a href="{{ . }}">
+	<p>
+		<a href="{{ . }}">
 		{{- with $url_text -}}
 			{{- $url_text -}}
 		{{- else -}}
-			{{- T "ui_read_more" -}}
-		{{- end }} …</a>
+			{{- T "ui_read_more" }}…
+		{{- end -}}
+		</a>
 	</p>
 	{{- end -}}
 </div>
