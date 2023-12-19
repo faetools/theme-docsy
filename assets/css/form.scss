@@ -48,4 +48,22 @@ form {
 		padding: 1rem;
 		border: 1px solid;
 	}
+
+	// indicate which fields are required
+	label {
+
+		&:has(+ input:required),
+		&:has(+ textarea:required) {
+			&::after {
+				content: '*';
+				color: red;
+			}
+
+		}
+
+		// +input,
+		// +textarea {
+		// 	&:required {}
+		// }
+	}
 }
