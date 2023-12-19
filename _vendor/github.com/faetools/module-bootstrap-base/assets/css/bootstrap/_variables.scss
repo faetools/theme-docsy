@@ -675,8 +675,8 @@ $display-line-height: $headings-line-height !default;
 // scss-docs-end display-headings
 
 // scss-docs-start type-variables
-$lead-font-size: $h4-font-size !default; // NOTE: was $font-size-base * 1.25
-$lead-font-weight: 500 !default; // NOTE: was 300
+$lead-font-size: $font-size-base * 1.25 !default;
+$lead-font-weight: 300 !default;
 
 $small-font-size: .875em !default;
 
