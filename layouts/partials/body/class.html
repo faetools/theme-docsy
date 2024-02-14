@@ -4,10 +4,15 @@
 {{ $kind := .Kind | printf "td-%s" | cond (eq .Kind "404") "not-found" }}
 
 {{ $class := slice $kind }}
+
+{{ if .Slug  }}
+	{{ $class = $class | append (printf "%s-%s" .Kind .Slug) }}
+{{ else if and (not .IsHome) (ne .Kind "404") }}
+	{{ errorf "partials/body/class: page %s has empty slug" . }}
+{{ end }}
+
 {{ with .Page.Params.body_class }}
 	{{ $class = $class | append . }}
 {{ end }}
-
-{{ $class = $class | append (printf "%s-%s" .Kind .Slug) }}
 
 {{ return $class }}
