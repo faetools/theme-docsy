@@ -1,12 +1,12 @@
 module github.com/faetools/theme-docsy
 
-go 1.21.4
+go 1.22.0
 
 require (
-	github.com/faetools/dygo v0.0.32 // indirect
-	github.com/faetools/module-base v0.0.0-20231201231432-5d551d1a5c2a // indirect
-	github.com/faetools/module-bootstrap-base v0.0.0-20231201231032-95ac9dec0fc8 // indirect
-	github.com/faetools/module-html-nodes v0.0.0-20231201230908-530d7c106d43 // indirect
-	github.com/faetools/module-jquery v0.0.0-20231201230919-b3fe2a87a31c // indirect
-	github.com/faetools/module-lunr-search v0.0.0-20231201231007-72f84f5fecdf // indirect
+	github.com/faetools/module-base v0.0.0-20240201124012-625c88e41c79 // indirect
+	github.com/faetools/module-bootstrap-base v0.0.0-20231219154802-d94e853fe939 // indirect
+	github.com/faetools/module-bots v0.0.0-20240201131317-2953117a4bb9 // indirect
+	github.com/faetools/module-html-nodes v0.0.0-20231219154424-430c0b34b1f9 // indirect
+	github.com/faetools/module-jquery v0.0.0-20231219154445-e9159dc9346b // indirect
+	github.com/faetools/module-lunr-search v0.0.0-20240113161518-f310eecd67bf // indirect
 )
