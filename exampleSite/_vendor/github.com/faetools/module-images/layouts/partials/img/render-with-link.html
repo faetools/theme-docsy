@@ -1,0 +1,4 @@
+{{- $m := . | merge (dict "DisableFeatherlight" true) -}}
+{{- $txt := partial "img/render" $m -}}
+{{- $m = . | merge (dict "Text" $txt) -}}
+{{- partial "a" $m -}}

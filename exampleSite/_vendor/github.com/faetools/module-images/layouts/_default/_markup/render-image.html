@@ -1,0 +1,12 @@
+{{- partial "img/render" (dict
+	"Page" .Page.Page
+	"Title" .Title
+	"Text" .Text
+	"PlainText" .PlainText
+	"ImageName" .Destination
+	"IsBlock" .IsBlock
+	"Ordinal" .Ordinal
+	"Class" .Attributes.class
+	"Width" .Attributes.width
+	"Height" .Attributes.height
+) -}}

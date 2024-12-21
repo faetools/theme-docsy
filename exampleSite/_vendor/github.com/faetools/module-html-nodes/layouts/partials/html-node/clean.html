@@ -1,0 +1,16 @@
+{{ $nodes := slice }}
+
+{{ range $n := . }}
+	{{/* Check if there are still raw nodes. */}}
+	{{ if .Raw }}
+		{{ warnf "html-node/clean: found raw node: %#v" . }}
+		{{ $n = merge $n (dict "Data" (printf "RAW: %#v" $n)) }}
+	{{ end }}
+
+	{{/* Check or initialize children field. */}}
+	{{ $n = merge $n (dict "Children" (partial "html-node/clean" .Children)) }}
+
+	{{ $nodes = $nodes | append $n }}
+{{ end }}
+
+{{ return $nodes }}

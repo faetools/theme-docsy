@@ -1,0 +1,14 @@
+{{ $tp := printf "%T" . }}
+{{ $str := print . }}
+
+{{ if eq $tp (printf "%T" dict) }}
+	{{ $tp = "dict" }}
+{{ else if eq $tp "*resources.resourceAdapter" }}
+	{{ $tp = .ResourceType }}
+{{ else if or (findRE `^Site\(.*\)$` $str) (eq $tp "*page.siteWrapper") }}
+	{{ $tp = "site" }}
+	{{ else if or (findRE `^Page\(.*\)$` $str) (eq $tp "*hugolib.pageState") }}
+	{{ $tp = "page" }}
+{{ end }}
+
+{{ return $tp }}

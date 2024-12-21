@@ -1,0 +1,299 @@
+<!--
+	This partial will bundle all css, sass, and scss files into minified files.
+
+	It will collect all style files with an additional .tpl suffix and execute them as templates with the site as input.
+
+	In `assets/config`, you may put any configuration files that will be prepended to each style file before css.Sass is called, so you can define colors, values etc. there.
+
+	It checks if you have style files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
+
+	Note:
+	- If you care about order: We will start with the config files and then go alphabetically. So you can name your files accordingly so they are in the order you desire.
+	- We don't need to worry about Google Fonts because we are using postcss-font-magician.
+-->
+
+<!-- Initialize scratches, media types, flag. -->
+{{ $collections := newScratch }}
+{{ $configs := newScratch }}
+{{ $media := slice "main" "dark" "tablet" "desktop" "print" "noscript" }}
+{{ $hasTemplates := false }}
+
+<!-- Start with config files -->
+{{ range $ext := slice "css" "scss" "sass" }}
+	{{ $matches := resources.Match (printf "{%s/,css/,}config/*.%s.tpl" $ext $ext) }}
+
+	{{ with $matches }}
+		{{/* Prefix with aaa so it is the first after sorting. */}}
+		{{ $path := printf "aaa-config.%s.%s" site.Language $ext }}
+
+		<!-- Execute as template so we can load style options. -->
+		{{ $config := . | resources.Concat $path | resources.ExecuteAsTemplate $path site }}
+		{{ $hasTemplates = true }}
+
+		{{ $matches = slice $config }}
+	{{ end }}
+
+	{{ $matches = $matches | append (resources.Match (printf "{css/,%s/,}{config/,mixins/}*.%s" $ext $ext)) }}
+	{{ $matches = $matches | append (resources.Match (printf "{css/,%s/,}{config,variables,mixins}.%s" $ext $ext)) }}
+
+	{{ $matches = sort $matches "Key" }}
+
+	{{ with $matches }}
+		{{ $path := printf "config.%s.%s" site.Language $ext }}
+		{{ $config := . | resources.Concat $path }}
+
+		<!-- Save to scratch. -->
+		{{ $configs.Set (print "." $ext) $config }}
+	{{ end }}
+{{ end }}
+
+<!-- Find all folders that could be named after a shortcode. -->
+{{ $dirs := slice }}
+<!-- Must contain a style file. -->
+{{ range resources.Match "**.{css,scss,sass}{,.tpl}" }}
+	<!-- Get top folder or one directly under a folder named after a style type. -->
+	{{ range findRE "^/(css/|scss/|sass/|)(shortcodes/|)([^/]*)/" .Key }}
+		{{ $dirs = $dirs | append (replaceRE "^(/css|/scss|/sass|)(/shortcodes|)/(.*)/" "$3" .) }}
+	{{ end }}
+{{ end }}
+
+<!-- Check how often a supposed shortcode is used. -->
+{{ $shortcodes := slice }}
+{{ $singleUseShortcodes := slice }}
+{{ $texUsed := false }}
+{{ range $sc := uniq $dirs }}
+	{{ $numUses := 0 }}
+	{{ range site.Pages }}{{ if .HasShortcode $sc }}
+		{{ $numUses = $numUses | add 1 }}
+	{{ end }}{{ end }}
+
+	{{ if and (eq $sc "tex") (gt $numUses 0) }}
+		{{ $texUsed = true }}
+	{{ end }}
+
+	{{ if eq $numUses 1 }}
+		{{ $singleUseShortcodes = $singleUseShortcodes | append $sc }}
+	{{ else if gt $numUses 1 }}
+		{{ $shortcodes = $shortcodes | append (printf "%s/,shortcodes/%s/" $sc $sc) }}
+	{{ end }}
+{{ end }}
+
+<!-- Add empty string for styles not related to a shortcode. -->
+{{ $shortcodes = $shortcodes | append "" }}
+
+<!-- Construct pattern of how the top folder(s) will look like. -->
+{{ $top := printf "{css/,scss/,sass/,}{%s}" (delimit $shortcodes ",") }}
+{{ $top2 := printf "{%s}{css/,scss/,sass/,}" (delimit $shortcodes ",") }}
+
+<!-- Append all top files to main. -->
+
+{{ $filename := "[!_]*.{css,scss,sass}{,.tpl}" }}
+
+{{ with resources.Match (print $top $filename) |
+	append (resources.Match (print $top2 $filename)) }}
+	{{ $collections.Set "main" . }}
+{{ end }}
+
+<!-- Append all single use shortcode files. -->
+{{ range $sc := $singleUseShortcodes }}
+	{{ $pattern1 := printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}%s" $sc $sc $filename }}
+	{{ $pattern2 := printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}%s" $sc $sc $filename }}
+	{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
+		{{ $collections.Add (print "main-" $sc) . }}
+	{{ end }}
+{{ end }}
+
+<!-- Append all files in assets or respective folders for the medium. -->
+{{ range $medium := $media }}
+	{{ with resources.Match (printf "%s%s/%s" $top $medium $filename) |
+		append (resources.Match (printf "%s%s/%s" $top2 $medium $filename)) }}
+		{{ $collections.Add $medium . }}
+	{{ end }}
+
+	{{ range $sc := $singleUseShortcodes }}
+		{{ $pattern1 := printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}%s/%s" $sc $sc $medium $filename }}
+		{{ $pattern2 := printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}%s/%s" $sc $sc $medium $filename }}
+
+		{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
+			{{ $collections.Add (print $medium "-" $sc) . }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ $converted := newScratch }}
+
+<!-- Convert all files to CSS. -->
+{{ range $key, $files := $collections.Values }}
+	{{ $converted.Set $key slice }}
+
+	{{/*
+		We are making sure $files are unique by key and sorted by key.
+		Unfortunately, Hugo's uniq and sort functions do not work on slices of resources.
+	*/}}
+
+	{{/* Makes files unique and sort them by key. */}}
+	{{ $s := newScratch }}
+	{{ range $files }}
+		{{ $s.SetInMap "files" .Key . }}
+	{{ end }}
+
+	{{ range $s.GetSortedMapValues "files" }}
+		{{ $path := .Key }}
+		{{ $style := . }}
+
+		{{ $isTemplate := eq ".tpl" (path.Ext $path) }}
+		{{ $hasTemplates = $hasTemplates | or $isTemplate }}
+
+		{{/*
+			Add the language to the path if this or the config file is a template
+			so we can have different styles for different languages.
+		*/}}
+		{{ if $hasTemplates }}
+			<!--
+				Transform foo.css.tpl (or foo.css with a template config) into foo-en.css.
+				This ensures the template is executed once per website.
+			-->
+			{{ $path = $path | strings.TrimSuffix ".tpl" }}
+			{{ $ext := path.Ext $path }}
+			{{ $path = printf "%s-%s%s" (strings.TrimSuffix $ext $path) site.Language $ext }}
+		{{ end }}
+
+		{{ if $isTemplate }}
+			<!-- Execute as template so we can load style options. -->
+			{{ $style = $style | resources.ExecuteAsTemplate $path site }}
+		{{ end }}
+
+		<!-- Prepend the config related to the file type. -->
+		{{ with $configs.Get (path.Ext $path) }}
+			{{ if eq $style.MediaType .MediaType }}
+				{{ $style = slice . $style | resources.Concat $path }}
+			{{ else }}
+				{{/* Prevent the error "Concat must be of the same Media Type" */}}
+				{{ $style = print .Content $style.Content | resources.FromString $path }}
+			{{ end }}
+		{{ end }}
+
+		<!-- Turn result into CSS. -->
+		{{ $options := dict
+			"targetPath" (printf "/to-css%s.css" $path)
+			"enableSourceMap" (not hugo.IsProduction) }}
+		{{ $css := $style | css.Sass $options }}
+
+		<!--
+			Check if conversion was successfull.
+			It's not possible to check $css.ResourceType since it does not change even after applying css.Sass when it goes wrong.
+		-->
+		{{ if eq (path.Ext $css.Key) ".css" }}
+			{{ $converted.Add $key $css }}
+		{{ else }}
+			{{ errorf "there was an error converting %s to css, you probably don't have the extended version of Hugo or the file is faulty" . }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ $out := newScratch }}
+
+<!-- Bundle all CSS files. -->
+{{ range $key, $files := $converted.Values }}
+	<!-- Construct a short bundle name. -->
+	{{ $bundleNameFormat := "$1$2.css" }}
+	{{ if $hasTemplates }}
+		{{ $bundleNameFormat = printf "$1.%s$2.css" site.Language }}
+	{{ end }}
+
+	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" $bundleNameFormat $key }}
+	{{ if not . }}
+		{{ errorf "no files for %s" $key }}
+	{{ end }}
+
+	{{ $bundle := . | resources.Concat $bundleName }}
+
+	<!-- Check if we actually have content. -->
+	{{ if ne (len $bundle.Content) 0 }}
+		<!-- Optimize CSS as much as possible. -->
+		{{ $options := dict }}
+		{{ if $texUsed }}
+			{{ $options = dict "config" "katex-postcss.config.js" }}
+		{{ end }}
+
+		{{ if not site.Params.skippostcss }}
+			{{ $bundle = $bundle | css.PostCSS $options }}
+		{{ else }}
+			{{ warnf "skipping PostCSS" }}
+		{{ end }}
+
+		<!--
+			Make any errors appear right away.
+			If you get an error here it means PostCSS has failed.
+		-->
+		{{ $c := $bundle.Content }}
+
+		<!--
+			Check if any variables weren't resolved.
+		-->
+		{{ range findRE `\$[\w-]+` $c }}
+			{{ warnf "found unresolved variable in %s: %s" $bundle.Key . }}
+		{{ end }}
+	{{ end }}
+
+	<!-- Check if CSS was fully purged, only minify and set in scratch if not. -->
+	{{ if and $bundle (gt (len $bundle.Content) 0) }}
+		{{/*
+			NOTE: Minification removes comments and unnecessary whitespace
+			but comments starting with an exclamation mark
+			are kept which usually contains the license.
+			See https://github.com/tdewolff/minify#css for more details.
+		*/}}
+		{{ $bundle = $bundle | minify | resources.Fingerprint "sha256" }}
+
+		<!-- Get all URLs contained in the bundle. -->
+		{{ $urls := slice }}
+		{{ range findRE `url\(([^)]+)\)` $bundle.Content }}
+			{{ $url := . |
+				strings.TrimPrefix "url(" |
+				strings.TrimSuffix ")" }}
+			{{ $url = trim $url "\"\"" }}
+			{{ $url = trim $url "'" }}
+
+		{{ if not (hasPrefix $url "data:") }}
+			{{ $assetName := $url |
+				replaceRE `(#|\?).*$` "" |
+				relURL }}
+
+			{{ $asset := resources.Get $assetName }}
+			{{ with $asset }}
+				{{/* Explicitly publish the resource so we can reference it in the css. */}}
+				{{ .Publish }}
+				{{ $url = relURL $url }}
+			{{ else }}
+				{{ $u := urls.Parse $url }}
+				{{ $ext := path.Ext $u.Path }}
+				{{/*
+					We have to exclude certain media types that Hugo does not know
+					until this is resolved: https://github.com/gohugoio/hugo/issues/10286
+				*/}}
+				{{ $blacklist := slice ".eot" ".woff" ".woff2" }}
+
+				{{ if and $u.Host (not (in $blacklist $ext)) }}
+					{{ $asset = resources.GetRemote $url }}
+					{{ with $asset.Err }}
+						{{ errorf "getting %s: %v" $url . }}
+					{{ end }}
+				{{ end }}
+			{{ end }}
+
+			{{ if $asset }}
+				{{ $urls = $urls | append (dict "url" $url "type" $asset.MediaType) }}
+			{{ else }}
+				{{ errorf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
+			{{ end }}
+		{{ end }}{{ end }}
+
+		{{ $medium := index (split $key "-") 0 }}
+		{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+		{{ $out.Set $key (dict "medium" $medium "sc" $sc "bundle" $bundle "urls" $urls) }}
+	{{ end }}
+{{ end }}
+
+{{ return $out.Values }}

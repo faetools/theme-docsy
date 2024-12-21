@@ -1,0 +1,15 @@
+{{- $col_id := .Get "color" | default .Ordinal -}}
+{{- $height := .Get "height" | default "auto"  -}}
+{{- $type   := .Get "type" | default "container" -}}
+
+<div>
+	<a id="td-block-{{ .Ordinal }}" class="td-offset-anchor"></a>
+</div>
+
+<section class="row td-box td-box--{{ $col_id }} td-box--height-{{ $height }}">
+	<div class="col">
+		<div class="{{ $type }}">
+			{{- partial "nested-inner" (dict "Page" .Page "Inner" .Inner) -}}
+		</div>
+	</div>
+</section>

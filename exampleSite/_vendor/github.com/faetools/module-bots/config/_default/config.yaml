@@ -1,0 +1,6 @@
+outputFormats:
+  txt:
+    mediaType: text/plain
+    baseName: txt
+    suffixes:
+      - txt

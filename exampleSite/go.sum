@@ -1,1 +1,6 @@
-github.com/faetools/module-base v0.0.0-20231129104643-0b6d4a71b174/go.mod h1:vt73g4ND3zM4mVGXZzwKPolF/FopLIlpzciE9qnnnj4=
+github.com/FortAwesome/Font-Awesome v0.0.0-20230327165841-0698449d50f2/go.mod h1:IUgezN/MFpCDIlFezw3L8j83oeiIuYoj28Miwr/KUYo=
+github.com/faetools/dygo v0.0.32 h1:OORSaRnyVrSBkxDM+Ksa6X1Ksv0oE4q5g3rWC+5cBW0=
+github.com/faetools/dygo v0.0.32/go.mod h1:I8gYTMtd1wujqb9k89FQd8PE+JbRSlufhA032zsR048=
+github.com/google/docsy v0.8.0 h1:RgHyKRTo8YwScMThrf01Ky2yCGpUS1hpkspwNv6szT4=
+github.com/google/docsy v0.8.0/go.mod h1:FqTNN2T7pWEGW8dc+v5hQ5VF29W5uaL00PQ1LdVw5F8=
+github.com/twbs/bootstrap v5.2.3+incompatible/go.mod h1:fZTSrkpSf0/HkL0IIJzvVspTt1r9zuf7XlZau8kpcY0=

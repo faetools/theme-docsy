@@ -1,0 +1,16 @@
+{{- define "main" -}}
+
+{{- partial "header" . -}}
+
+<div class="container-fluid td-default td-outer">
+	<main role="main" class="td-main">
+		<div class="td-content">
+			<h1>Not found</h1>
+			<p>Oops! This page doesn't exist. Try going back to the <a href="{{ site.Home.RelPermalink }}">home page</a>.</p>
+		</div>
+	</main>
+
+	{{- partial "footer" . -}}
+</div>
+
+{{- end -}}

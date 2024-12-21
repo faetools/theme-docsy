@@ -1,0 +1,101 @@
+{{/* Create parent nodes */}}
+{{ $nodes := slice }}
+
+{{ $pre  := "" }}
+{{ $children := slice }}
+{{ $changed := false }}
+
+{{ range . }}
+	{{ if .Raw }}
+		{{/* Is unparsed content */}}
+		{{ if or (not $pre) (not $children) }}
+			{{/* Nothing yet defined or no nodes defined, start anew */}}
+
+			{{/* Add unused nodes */}}
+			{{ with $pre  }}{{ $nodes = $nodes | append . }}{{ end }}
+			{{ with $children }}{{ $nodes = $nodes | append . }}{{ end }}
+
+			{{/* Reinit pre and sub nodes */}}
+			{{ $pre = . }}
+			{{ $children = slice }}
+		{{ else }}
+			{{/* We have a pre and a node, now also post */}}
+			{{ $post := . }}
+			{{ $done := false }}
+
+			{{ range partial "html-node/tags" $pre.Data }}{{ if not $done }}
+				{{ $preRes  := $pre.Data  | findRESubmatch (printf `(?U)^(.*)<%s([^>]*)>([^<]*)$` .) }}
+				{{ $postRes := $post.Data | findRESubmatch (printf `^([^<]*)</%s>(.*)$` .) }}
+
+				{{ with $preRes  }}{{ $preRes  = index . 0 }}{{ end }}
+				{{ with $postRes }}{{ $postRes = index . 0 }}{{ end }}
+
+				{{ if and $preRes $postRes }}
+					{{/* Add the text before the match */}}
+					{{ with index $preRes 1 }}
+						{{ $nodes = $nodes | append (partial "html-node/raw" .) }}
+					{{ end }}
+
+					{{/* If need be, prepend a raw child node */}}
+					{{ with index $preRes 3 }}
+						{{ $children = partial "html-node/raw" . | slice | append $children }}
+					{{ end }}
+
+					{{/* If need be, append a raw child node */}}
+					{{ with index $postRes 1 }}
+						{{ $children = $children | append (slice (partial "html-node/raw" .)) }}
+					{{ end }}
+
+					{{/* Add the new node */}}
+					{{ $nodes = $nodes | append (partial "html-node/new" (dict
+						"Tag" .
+						"AttrRaw" (index $preRes 2)
+						"Children" $children
+					)) }}
+
+					{{/* Reinit pre and children nodes */}}
+					{{ $pre = dict }}
+					{{ $children = slice }}
+
+					{{/* The text after the match could be the new pre node */}}
+					{{ with index $postRes 2 }}
+						{{ $pre = partial "html-node/raw" . }}
+					{{ end }}
+
+					{{ $changed = true }}
+					{{ $done = true }}
+				{{ end }}
+			{{ end }}{{ end }}
+
+			{{ if not $done }}
+				{{/* Add unused nodes */}}
+				{{ $nodes = $nodes | append $pre }}
+				{{ $nodes = $nodes | append $children }}
+
+				{{/* Reinit pre and children nodes */}}
+				{{ $pre = $post }}
+				{{ $children = slice }}
+			{{ end }}
+		{{ end }}
+	{{ else }}
+		{{/* Is parsed node */}}
+		{{ if $pre }}
+			{{/* Save to list of (potential) child nodes */}}
+			{{ $children = $children | append . }}
+		{{ else }}
+			{{/* Add to the list */}}
+			{{ $nodes = $nodes | append . }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{/* Add unused nodes */}}
+{{ with $pre      }}{{ $nodes = $nodes | append . }}{{ end }}
+{{ with $children }}{{ $nodes = $nodes | append . }}{{ end }}
+
+{{ if $changed }}
+	{{/* Recursively call this partial with the new nodes */}}
+	{{ $nodes = partial "html-node/wrap" $nodes }}
+{{ end }}
+
+{{ return $nodes }}

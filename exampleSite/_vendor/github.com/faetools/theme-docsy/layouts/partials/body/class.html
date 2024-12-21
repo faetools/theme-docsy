@@ -1,0 +1,29 @@
+{{/* We are returning the page kind so that we can target pages with CSS based on kind. */}}
+
+{{/* We cannot target css class "404", so use "not-found" instead. */}}
+{{ $kind := .Kind | printf "td-%s" | cond (eq .Kind "404") "not-found" }}
+
+{{ $class := slice $kind }}
+
+{{ if .Slug  }}
+	{{/* for e.g. td-blog, might be defined narrower */}}
+	{{ $class = $class | append (printf "td-%s" .Slug) }}
+	{{ $class = $class | append (printf "%s-%s" .Kind .Slug) }}
+{{ else if .IsHome }}
+	{{ $class = $class | append "td-home" }}
+{{ else if .IsPage }}
+	{{ errorf "partials/body/class: page %s has empty slug" . }}
+{{ else if eq .Kind "taxonomy" }}
+	{{ $class = $class | append (printf "td-%s" .Data.Plural) }}
+{{ else if eq .Kind "term" }}
+	{{ $class = $class | append (printf "td-%s" .Data.Plural) }}
+	{{ $class = $class | append (printf "td-%s" .Data.Term) }}
+{{ else if ne .Kind "404" }}
+	{{ errorf "partials/body/class: content %s has unknown kind %q" . .Kind }}
+{{ end }}
+
+{{ with .Page.Params.body_class }}
+	{{ $class = $class | append . }}
+{{ end }}
+
+{{ return $class }}

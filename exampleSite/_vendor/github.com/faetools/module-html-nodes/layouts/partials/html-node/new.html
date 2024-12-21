@@ -1,0 +1,10 @@
+{{ $selfClosing := .SelfClosing | default false }}
+
+{{ return (dict
+	"TagStart" (printf "<%s%s>" .Tag .AttrRaw | safeHTML)
+	"TagEnd" (cond $selfClosing "" (printf "</%s>" .Tag) | safeHTML)
+	"Tag" .Tag
+	"Data" (.Data | default "" | safeHTML)
+	"Children" (.Children | default slice)
+	"SelfClosing" $selfClosing
+) }}
