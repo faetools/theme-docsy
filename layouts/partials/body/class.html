@@ -12,12 +12,14 @@
 {{ else if .IsHome }}
 	{{ $class = $class | append "td-home" }}
 {{ else if .IsPage }}
-	{{ errorf "partials/body/class: page %s has empty slug" . }}
+	{{/*  {{ errorf "partials/body/class: page %s has empty slug" . }}  */}}
 {{ else if eq .Kind "taxonomy" }}
 	{{ $class = $class | append (printf "td-%s" .Data.Plural) }}
 {{ else if eq .Kind "term" }}
 	{{ $class = $class | append (printf "td-%s" .Data.Plural) }}
 	{{ $class = $class | append (printf "td-%s" .Data.Term) }}
+{{ else if eq .Kind "section" }}
+	{{/*  TODO  */}}
 {{ else if ne .Kind "404" }}
 	{{ errorf "partials/body/class: content %s has unknown kind %q" . .Kind }}
 {{ end }}

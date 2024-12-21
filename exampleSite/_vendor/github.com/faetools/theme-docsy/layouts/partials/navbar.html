@@ -57,7 +57,7 @@
 				</li>
 				{{- end -}}
 
-				{{ if site.IsMultiLingual -}}
+				{{ if hugo.IsMultilingual -}}
 				<li class="nav-item dropdown d-none d-lg-block">
 					{{ partial "navbar/lang-selector" . -}}
 				</li>

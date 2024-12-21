@@ -30,7 +30,7 @@
       {{- if .Site.Params.ui.sidebar_menu_foldable }} foldable-nav{{ end -}}
       " id="td-section-nav">
     	{{- if (gt (len .Site.Home.Translations) 0) -}}
-			{{ errorf "partials/sidebar-tree: test navbar lang selector" }}
+			{{/*  {{ errorf "partials/sidebar-tree: test navbar lang selector" }}  */}}
 			<div class="td-sidebar-nav__section nav-item dropdown d-block d-lg-none">
 				{{ partial "navbar/lang-selector" . }}
 			</div>

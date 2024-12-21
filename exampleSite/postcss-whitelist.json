@@ -2,7 +2,10 @@
   "htmlElements": {
     "tags": [],
     "classes": [
-      "fa-pause"
+      "autocomplete-suggestion",
+      "autocomplete-suggestions",
+      "fa-pause",
+      "selected"
     ],
     "ids": []
   }
