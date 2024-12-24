@@ -6,5 +6,5 @@ github.com/faetools/module-html-nodes v0.0.0-20241221194445-8caa33895f03 h1:hEUk
 github.com/faetools/module-html-nodes v0.0.0-20241221194445-8caa33895f03/go.mod h1:3iZQo7gtbZJgfkwLRy3kuQGu8UhCDxFonDZ3YY4tAts=
 github.com/faetools/module-jquery v0.0.0-20241221194457-162b1a08f39c h1:rbhEs1iwIi++/3lWkhQla0kIjlvKETpa8bZx3HhhRtA=
 github.com/faetools/module-jquery v0.0.0-20241221194457-162b1a08f39c/go.mod h1:aldkCBmLjL5bly3XXxlxtSt93F57f/4nihJg/LdTi0U=
-github.com/faetools/module-lunr-search v0.0.0-20241221194556-e35af77142bf h1:nY+TvkpppU7sJu8oz+Q7k+8VvkUzgB60LuUctu2KN/A=
-github.com/faetools/module-lunr-search v0.0.0-20241221194556-e35af77142bf/go.mod h1:ZWLldkuCVclWjMjqFv59ST2RfU239TRxfjak8HZn2/o=
+github.com/faetools/module-lunr-search v0.0.0-20241224003806-91653d4feace h1:Y6TnU4PoguBLf+vAiOFwszvixYjFa645TlFegqwUJb8=
+github.com/faetools/module-lunr-search v0.0.0-20241224003806-91653d4feace/go.mod h1:KgQ2lTEinVG7z97M+8GeE1R3VVEMBEHbMkx1bdKN0Ns=
