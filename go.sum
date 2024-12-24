@@ -1,10 +1,10 @@
-github.com/faetools/module-base v0.0.0-20241221194939-9b66474d7112 h1:Sqr+1JsCWQZx7DCmopf/bA3bf4CuEXILzQPsiiM8e4k=
-github.com/faetools/module-base v0.0.0-20241221194939-9b66474d7112/go.mod h1:ibMPYthk85+q91XuKcG0fromJPyzbIHe0R8/RWeH6i8=
-github.com/faetools/module-bootstrap-base v0.0.0-20241221194623-097f585e99d1 h1:+CpMLL5iWvBxa+c+yo95CQ6qA+Zknd4oMdm0dVd+4ag=
-github.com/faetools/module-bootstrap-base v0.0.0-20241221194623-097f585e99d1/go.mod h1:XTHecfFqOUC5kLcwxBAW3sVKWTEi6WkoIEbLVS3adNY=
+github.com/faetools/module-base v0.0.0-20241224010110-7c23f3b7a8aa h1:L6NZB6mSCYAqDhdfjdVadQ/4C7A53MuAgzx+Miusm0Y=
+github.com/faetools/module-base v0.0.0-20241224010110-7c23f3b7a8aa/go.mod h1:isuCmPCxep+pxxYxYwza/fMtTLS71lnsQjypyzrE8Ns=
+github.com/faetools/module-bootstrap-base v0.0.0-20241224005537-b61de89b271d h1:ufu9tCZQdnI6JuzvR59ymSXHvsXDajUJwY6g94WYc9w=
+github.com/faetools/module-bootstrap-base v0.0.0-20241224005537-b61de89b271d/go.mod h1:1W2L8vldF0dA2R8qkt44YWyKKAni/hfRb3GhfxOuFZM=
 github.com/faetools/module-html-nodes v0.0.0-20241221194445-8caa33895f03 h1:hEUknMjUxI6GauPk7gkWMU/BU4Br1duk27D0aUmUIZ0=
 github.com/faetools/module-html-nodes v0.0.0-20241221194445-8caa33895f03/go.mod h1:3iZQo7gtbZJgfkwLRy3kuQGu8UhCDxFonDZ3YY4tAts=
 github.com/faetools/module-jquery v0.0.0-20241221194457-162b1a08f39c h1:rbhEs1iwIi++/3lWkhQla0kIjlvKETpa8bZx3HhhRtA=
 github.com/faetools/module-jquery v0.0.0-20241221194457-162b1a08f39c/go.mod h1:aldkCBmLjL5bly3XXxlxtSt93F57f/4nihJg/LdTi0U=
-github.com/faetools/module-lunr-search v0.0.0-20241224003806-91653d4feace h1:Y6TnU4PoguBLf+vAiOFwszvixYjFa645TlFegqwUJb8=
-github.com/faetools/module-lunr-search v0.0.0-20241224003806-91653d4feace/go.mod h1:KgQ2lTEinVG7z97M+8GeE1R3VVEMBEHbMkx1bdKN0Ns=
+github.com/faetools/module-lunr-search v0.0.0-20241224005456-8ab27fe4596e h1:fjTK5AZShF3ypdwGCsRR6PBv/LQxjdqMOThfZkx7L1Y=
+github.com/faetools/module-lunr-search v0.0.0-20241224005456-8ab27fe4596e/go.mod h1:okDLJUnuXaSulI5ZoSK0P2u4vJ3rdAVpzZ6oktYbJRY=
