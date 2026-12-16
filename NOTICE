@@ -1,0 +1,5 @@
+theme-docsy is adapted from Docsy (https://github.com/google/docsy), a Hugo
+theme for technical documentation, and modified for the faetools modules.
+
+Docsy is licensed under the Apache License, Version 2.0. A copy of that
+license is in LICENSE-docsy.
