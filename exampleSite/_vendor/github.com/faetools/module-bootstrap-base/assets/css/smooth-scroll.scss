@@ -1,0 +1,7 @@
+// Bootstrap 6 leaves smooth scrolling off. Turn it on, except on pages with long
+// forms: the popup of a required field does not show with smooth scrolling.
+@media (prefers-reduced-motion: no-preference) {
+	html:not(:has(form > *:nth-child(7))) {
+		scroll-behavior: smooth;
+	}
+}

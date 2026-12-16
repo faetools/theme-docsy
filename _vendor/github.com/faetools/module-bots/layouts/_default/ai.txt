@@ -6,7 +6,7 @@
 {{- $blockExts := slice -}}
 {{- $allowRoot := false -}}
 
-{{- range $tp, $exts := site.Data.ai.extensions -}}
+{{- range $tp, $exts := hugo.Data.ai.extensions -}}
   {{- /* Allow text and code by default. */ -}}
   {{- $ok := $tp | in (slice "text" "code") -}}
   {{- $ok = $ok | or ($tp | in $allow) -}}
