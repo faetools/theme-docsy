@@ -6,16 +6,16 @@
 
 <div class="container-fluid td-outer">
 	<div class="td-main">
-		<div class="row flex-xl-nowrap">
-			<aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+		<div class="row xl:flex-nowrap">
+			<aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
            		{{ partial "sidebar.html" . }}
 			</aside>
-			<aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+			<aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
 				{{ partial "page-meta-links.html" . }}
 				{{ partial "toc.html" . }}
 				{{ partial "taxonomy_terms_clouds.html" . }}
 			</aside>
-			<main class="col-12 col-md-9 col-xl-8 ps-md-5" role="main">
+			<main class="col-12 md:col-9 xl:col-8 md:ps-5" role="main">
 				{{ partial "version-banner.html" . }}
             	{{ if not .Site.Params.ui.breadcrumb_disable }}
 					{{ partial "breadcrumb.html" . }}

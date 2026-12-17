@@ -1,0 +1,26 @@
+// Docsy's type, where it differs from Bootstrap's.
+
+@use "../variables" as *;
+
+@layer custom {
+  h3,
+  .h3 {
+    font-size: $h3-font-size;
+  }
+
+  h4,
+  .h4 {
+    font-size: $h4-font-size;
+  }
+
+  h5,
+  .h5 {
+    font-size: $h5-font-size;
+  }
+
+  // Bootstrap 6 dropped .lead, which Docsy's layouts and shortcodes use.
+  .lead {
+    font-size: $lead-font-size;
+    font-weight: $lead-font-weight;
+  }
+}

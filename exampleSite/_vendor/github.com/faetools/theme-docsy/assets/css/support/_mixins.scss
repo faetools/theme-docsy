@@ -1,5 +1,7 @@
 // Mixins
 
+@use "sass:selector";
+
 @mixin link-variant($parent, $color, $hover-color, $underline: false) {
   #{$parent} {
     color: $color;
@@ -15,7 +17,7 @@
 }
 
 @mixin optional-at-root($sel) {
-  @at-root #{if(sass(not &): $sel; else: selector-append(&, $sel))} {
+  @at-root #{if(sass(not &): $sel; else: selector.append(&, $sel))} {
     @content;
   }
 }

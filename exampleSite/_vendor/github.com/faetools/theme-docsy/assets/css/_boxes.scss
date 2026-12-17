@@ -1,11 +1,19 @@
 // Boxes on the home page and similar: .td-box
 
+@use "sass:color";
+@use "sass:list";
+@use "variables" as *;
+@use "table";
+@use "bootstrap/layout/breakpoints" as *;
+@use "support/functions" as *;
+@use "support/mixins" as *;
+
 // box-variant creates the main style for a colored section
 @mixin box-variant($parent, $color-name, $color-value) {
   $text-color: color-contrast($color-value);
-  $link-color: mix($blue, $text-color, lightness($color-value));
+  $link-color: color.mix($blue, $text-color, color.channel($color-value, "lightness", $space: hsl));
   $link-hover-color: if(
-    sass(color-contrast($link-color) == $color-contrast-light): shade-color($link-color, $link-shade-percentage);
+    sass(color-contrast($link-color) == #fff): shade-color($link-color, $link-shade-percentage);
     else: tint-color($link-color, $link-shade-percentage)
   );
 
@@ -76,42 +84,41 @@
   }
 }
 
-@include td-box-height-modifiers(".td-box");
+@layer custom {
+  @include td-box-height-modifiers(".td-box");
 
-// Styling for section boxes
-.td-box {
-  .row {
-    padding-left: 5vw;
-    padding-right: 5vw;
+  // Styling for section boxes
+  .td-box {
+    .row {
+      padding-left: 5vw;
+      padding-right: 5vw;
+    }
+    table {
+      @extend .td-table;
+    }
   }
-  table {
-    @extend .td-table;
+
+  // Styling for community page link boxes
+
+  .td-box.linkbox {
+    padding: 5vh 5vw;
   }
-}
 
-// Styling for community page link boxes
+  // This allows "painting by numbers"
+  @for $i from 1 through list.length($td-box-colors) {
+    @include box-variant(".td-box", $i - 1, list.nth($td-box-colors, $i));
+  }
 
-.td-box.linkbox {
-  padding: 5vh 5vw;
-}
+  // Same as above with all the theme color names.
+  @each $color, $value in $colors {
+    @include box-variant(".td-box", $color, $value);
+  }
 
-// This allows "painting by numbers"
-@for $i from 1 through length($td-box-colors) {
-  $c: nth($td-box-colors, $i);
-  $name: $i - 1;
+  @each $color, $value in $theme-colors {
+    @include box-variant(".td-box", $color, $value);
+  }
 
-  @include box-variant(".td-box", $name, $c);
-}
-
-// Same as above with all the theme color names.
-@each $color, $value in $colors {
-  @include box-variant(".td-box", $color, $value);
-}
-
-@each $color, $value in $theme-colors {
-  @include box-variant(".td-box", $color, $value);
-}
-
-@each $color, $value in $grays {
-  @include box-variant(".td-box", $color, $value);
+  @each $color, $value in $grays {
+    @include box-variant(".td-box", $color, $value);
+  }
 }
