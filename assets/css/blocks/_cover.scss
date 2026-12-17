@@ -1,25 +1,39 @@
 // A cover block is a full size cover with a fixed background for smaller screens.
 
-@include td-box-height-modifiers(".td-cover-block");
+@use "../boxes" as *;
+@use "../bootstrap/bootstrap";
+@use "../bootstrap/layout/breakpoints" as *;
 
-.td-cover-logo {
-  margin-right: 0.5em;
-}
+@layer custom {
+  @include td-box-height-modifiers(".td-cover-block");
 
-.td-cover-block {
-  position: relative;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  background: {
-    repeat: no-repeat;
-    position: 50% 0;
-    size: cover;
+  .td-cover-logo {
+    margin-right: 0.5em;
   }
 
-  & > .byline {
-    @extend .small;
-    position: absolute;
-    bottom: 2px;
-    right: 4px;
+  .td-cover-block {
+    position: relative;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background: {
+      repeat: no-repeat;
+      position: 50% 0;
+      size: cover;
+    }
+
+    // Bootstrap 5's .display-1 shrank further on small screens than .fs-6xl,
+    // a utility, which only !important overrides from this layer.
+    .fs-6xl {
+      @include media-breakpoint-down(xl) {
+        font-size: var(--font-size-5xl) !important;
+      }
+    }
+
+    & > .byline {
+      @extend .small;
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+    }
   }
 }

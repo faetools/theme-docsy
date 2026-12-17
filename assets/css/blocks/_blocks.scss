@@ -1,7 +1,9 @@
-@import "cover";
+@use "cover";
 
-.td-bg-arrow {
-  &-wrapper {
-    position: relative;
+@layer custom {
+  .td-bg-arrow {
+    &-wrapper {
+      position: relative;
+    }
   }
 }

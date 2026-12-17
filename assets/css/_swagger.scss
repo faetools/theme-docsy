@@ -1,3 +1,5 @@
-.swagger-ui .info .title small pre {
-   background: #7d8492;
+@layer custom {
+  .swagger-ui .info .title small pre {
+    background: #7d8492;
+  }
 }
