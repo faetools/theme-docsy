@@ -2,10 +2,33 @@
   "htmlElements": {
     "tags": [],
     "classes": [
+      "active",
       "autocomplete-suggestion",
       "autocomplete-suggestions",
+      "bottom",
+      "bs-tooltip-auto",
+      "bs-tooltip-bottom",
+      "bs-tooltip-end",
+      "bs-tooltip-start",
+      "bs-tooltip-top",
+      "dark",
+      "data-bs-menu-constrained",
+      "data-bs-menu-stacked",
+      "data-bs-placement",
+      "data-bs-theme",
       "fa-pause",
-      "selected"
+      "hiding",
+      "left",
+      "light",
+      "menu-back",
+      "right",
+      "selected",
+      "show",
+      "submenu",
+      "tooltip",
+      "tooltip-arrow",
+      "tooltip-inner",
+      "top"
     ],
     "ids": []
   }
