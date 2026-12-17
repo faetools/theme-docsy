@@ -1,16 +1,15 @@
 {{- /* TODO: this should be a menu  */ -}}
-<div class="dropdown">
-	<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    	{{- site.Params.version_menu -}}
-  	</a>
-  <ul class="dropdown-menu">
-    {{- $path := "" -}}
-    {{- if site.Params.version_menu_pagelinks -}}
-		{{ $path = .Page.RelPermalink -}}
-    {{- end -}}
+<a class="nav-link td-menu-toggle" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">
+  {{- site.Params.version_menu -}}
+</a>
 
-    {{- range site.Params.versions -}}
-		<li><a class="dropdown-item" href="{{ .url }}{{ $path }}">{{ .version }}</a></li>
-    {{- end -}}
-  </ul>
+<div class="menu">
+  {{- $path := "" -}}
+  {{- if site.Params.version_menu_pagelinks -}}
+    {{ $path = .Page.RelPermalink -}}
+  {{- end -}}
+
+  {{- range site.Params.versions -}}
+  <a class="menu-item" href="{{ .url }}{{ $path }}">{{ .version }}</a>
+  {{- end -}}
 </div>

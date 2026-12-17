@@ -1,29 +1,29 @@
-.td-blog {
-  .td-rss-button {
-    @extend .btn;
-    @extend .btn-info;
-    @extend .btn-lg;
+@use "sass:map";
+@use "variables" as *;
+@use "bootstrap/bootstrap";
 
+@layer custom {
+  // The template makes it a large button, shown from lg up.
+  .td-rss-button {
     border-radius: 2rem;
     float: right;
-
-    display: none;
-    @extend .d-lg-block;
   }
 
-  &-posts-list {
-    @extend .list-unstyled;
-    margin-top: map-get($spacers, 4) !important;
+  .td-blog {
 
-    &__item {
-      display: flex;
-      align-items: flex-start;
-      margin-bottom: map-get($spacers, 4) !important;
+    &-posts-list {
+      @extend .list-unstyled;
+      margin-top: map.get($spacers, 4) !important;
 
-      &__body {
-        flex: 1;
+      &__item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: map.get($spacers, 4) !important;
+
+        &__body {
+          flex: 1;
+        }
       }
     }
-
   }
 }

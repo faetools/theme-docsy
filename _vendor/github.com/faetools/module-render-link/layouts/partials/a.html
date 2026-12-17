@@ -49,7 +49,7 @@
 	{{- end -}}
 {{- end -}}
 
-{{- if and $external (not $dynamic) (not $email) }}{{ with site.Data.links -}}
+{{- if and $external (not $dynamic) (not $email) }}{{ with hugo.Data.links -}}
 	{{- with index . $.Destination }}{{ with .data -}}
 		{{- if .doNotLink -}}
 			{{- $doNotLink = true -}}

@@ -7,12 +7,12 @@
 	{{- partial "header" . -}}
     <div class="container-fluid td-outer">
       <div class="td-main">
-        <div class="row flex-xl-nowrap">
-          <div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+        <div class="row xl:flex-nowrap">
+          <div class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
           </div>
-          <div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+          <div class="d-none xl:d-block xl:col-2 td-toc print:d-none">
           </div>
-          <main class="col-12 col-md-9 col-xl-8 ps-md-5 pe-md-4" role="main">
+          <main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
             {{ block "main" . }}{{ end }}
           </main>
         </div>

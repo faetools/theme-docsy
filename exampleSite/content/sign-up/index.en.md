@@ -50,7 +50,7 @@ title: Sign Up
 	<p>Minors must be 14 years or older to join.</p>
 </section>
 
-<input type="submit" class="submit btn btn-lg btn-primary me-3 mb-4" value="Send">
+<input type="submit" class="submit btn btn-lg btn-solid theme-primary me-3 mb-4" value="Send">
 ```
 
 {{< /formspree >}}

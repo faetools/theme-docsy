@@ -3,9 +3,9 @@
     (not site.Params.ui.navbar_translucent_over_cover_disable)
 -}}
 
-<nav class="td-navbar navbar-dark js-navbar-scroll
-            {{- if $cover }} td-navbar-cover {{- end }}">
-	<div class="container-fluid flex-column flex-md-row">
+<nav class="td-navbar navbar navbar-expand js-navbar-scroll
+            {{- if $cover }} td-navbar-cover {{- end }}" data-bs-theme="dark">
+	<div class="container-fluid flex-column md:flex-row">
 		{{- /* Clickable logo and site title */ -}}
 		<a class="navbar-brand" href="{{ site.Home.RelPermalink }}">
 
@@ -33,7 +33,7 @@
 		</a>
 
 		{{- $p := . -}}
-		<div class="td-navbar-nav-scroll ms-md-auto" id="main_navbar">
+		<div class="td-navbar-nav-scroll md:ms-auto" id="main_navbar">
 			<ul class="navbar-nav">
 				{{- range site.Menus.main -}}
 				<li class="nav-item">
@@ -52,13 +52,13 @@
 				{{- end -}}
 
 				{{- if site.Params.versions -}}
-				<li class="nav-item dropdown d-none d-lg-block">
+				<li class="nav-item d-none lg:d-block">
 					{{ partial "navbar/version-selector" . -}}
 				</li>
 				{{- end -}}
 
 				{{ if hugo.IsMultilingual -}}
-				<li class="nav-item dropdown d-none d-lg-block">
+				<li class="nav-item d-none lg:d-block">
 					{{ partial "navbar/lang-selector" . -}}
 				</li>
 				{{- end -}}
@@ -67,7 +67,7 @@
 
 		{{/*
 		NOTE: disabled for now
-			<div class="d-none d-lg-block">
+			<div class="d-none lg:d-block">
 			{{ partial "search" . }}
 		</div>  */}}
 	</div>

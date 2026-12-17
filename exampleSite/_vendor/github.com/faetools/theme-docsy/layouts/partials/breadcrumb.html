@@ -20,12 +20,13 @@
     {{ template "breadcrumbnav" (dict "p1" .p1.Site.Home "p2" .p2 )  -}}
   {{ end -}}
   {{ $isActive :=  eq .p1 .p2 }}
-  <li class="breadcrumb-item{{ if $isActive }} active{{ end }}"
+  <li class="breadcrumb-item"
       {{- if $isActive }} aria-current="page"{{ end }}>
-    {{ if $isActive -}}
-      {{ .p1.LinkTitle -}}
-    {{ else -}}
-      <a href="{{ .p1.RelPermalink }}">{{ .p1.LinkTitle }}</a>
-    {{- end -}}
+    <a class="breadcrumb-link{{ if $isActive }} active{{ end }}" href="{{ .p1.RelPermalink }}">
+      {{- .p1.LinkTitle -}}
+    </a>
   </li>
+  {{- if not $isActive }}
+  <li class="breadcrumb-divider"></li>
+  {{- end }}
 {{- end -}}

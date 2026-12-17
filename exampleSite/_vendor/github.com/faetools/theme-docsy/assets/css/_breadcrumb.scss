@@ -1,13 +1,14 @@
 // Breadcrumb
 
-.td-breadcrumbs {
-  @media print {
-    display: none !important;
-  }
+@layer custom {
+  .td-breadcrumbs {
+    @media print {
+      display: none !important;
+    }
 
-  .breadcrumb {
-    background: inherit;
-    padding-left: 0;
-    padding-top: 0;
+    // Align the first crumb's text, not its padding, with the content.
+    .breadcrumb {
+      margin-inline-start: calc(-1 * var(--breadcrumb-link-padding-x));
+    }
   }
 }

@@ -1,7 +1,7 @@
 {{/*  TODO  */}}
 
 {{ if and (.GitInfo) (.Site.Params.github_repo) -}}
-<div class="text-muted mt-5 pt-3 border-top">
+<div class="fg-3 mt-5 pt-3 border-top">
   {{ $format := .Site.Params.time_format_default | default "02.01.2006" }}
   {{ T "post_last_mod" }} {{ .Lastmod.Format $format -}}
   {{ with .GitInfo }}: {{/* Trim WS */ -}}

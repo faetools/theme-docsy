@@ -1,0 +1,101 @@
+// Color functions for Docsy's palette, which is in Sass colors.
+// Bootstrap 6 has its own, but they load its config, which _bootstrap.scss
+// still has to configure.
+
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+
+// tint-color mixes a color with white.
+@function tint-color($color, $weight) {
+  @return color.mix(#fff, $color, $weight);
+}
+
+// shade-color mixes a color with black.
+@function shade-color($color, $weight) {
+  @return color.mix(#000, $color, $weight);
+}
+
+// luminance is the relative luminance of a color, as WCAG defines it.
+@function luminance($color) {
+  $sum: 0;
+  $weights: (
+    "red": 0.2126,
+    "green": 0.7152,
+    "blue": 0.0722,
+  );
+
+  @each $channel, $weight in $weights {
+    $value: math.div(color.channel($color, $channel, $space: rgb), 255);
+    $value: if(
+      sass($value <= 0.04045): math.div($value, 12.92);
+      else: math.pow(math.div($value + 0.055, 1.055), 2.4)
+    );
+    $sum: $sum + $value * $weight;
+  }
+
+  @return $sum;
+}
+
+// contrast-ratio is the WCAG contrast ratio between two colors.
+@function contrast-ratio($background, $foreground) {
+  $l1: luminance($background);
+  $l2: luminance($foreground);
+
+  @return math.div(math.max($l1, $l2) + 0.05, math.min($l1, $l2) + 0.05);
+}
+
+// color-contrast picks white or black, whichever reads better on a background,
+// preferring white where it reaches the minimum ratio, as Bootstrap does.
+@function color-contrast($background, $min-contrast-ratio: 4.5) {
+  $light: #fff;
+  $dark: #000;
+
+  @if contrast-ratio($background, $light) >= $min-contrast-ratio {
+    @return $light;
+  }
+
+  @if contrast-ratio($background, $dark) >= contrast-ratio($background, $light) {
+    @return $dark;
+  }
+
+  @return $light;
+}
+
+// readable-shade darkens a color until it reads on white, for text.
+@function readable-shade($color, $weight: 20%) {
+  $shade: shade-color($color, $weight);
+
+  @if $weight < 80% and contrast-ratio($shade, #fff) < 4.5 {
+    @return readable-shade($color, $weight + 10%);
+  }
+
+  @return $shade;
+}
+
+// bootstrap-theme-color is the token map Bootstrap 6 needs for a theme color.
+// Docsy has no dark mode, so each token is one Sass color.
+@function bootstrap-theme-color($color) {
+  @return (
+    "base": $color,
+    "fg": readable-shade($color),
+    "fg-emphasis": shade-color($color, 60%),
+    "bg": $color,
+    "bg-subtle": tint-color($color, 80%),
+    "bg-muted": tint-color($color, 60%),
+    "border": tint-color($color, 40%),
+    "focus-ring": tint-color($color, 50%),
+    "contrast": color-contrast($color),
+  );
+}
+
+// bootstrap-theme-colors maps each of Docsy's theme colors to its tokens.
+@function bootstrap-theme-colors($colors) {
+  $result: ();
+
+  @each $name, $color in $colors {
+    $result: map.set($result, $name, bootstrap-theme-color($color));
+  }
+
+  @return $result;
+}
