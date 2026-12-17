@@ -4,18 +4,18 @@
 
 <div class="container-fluid td-outer">
     <div class="td-main">
-		<div class="row flex-xl-nowrap">
-            <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+		<div class="row xl:flex-nowrap">
+            <aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
                 {{- partial "sidebar" . -}}
             </aside>
-            <aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+            <aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
                 {{- partial "page-meta-links" . -}}
                 {{- partial "toc" . -}}
                 {{- partial "taxonomy_terms_clouds" . -}}
             </aside>
-            <main class="col-12 col-md-9 col-xl-8 ps-md-5 pe-md-4" role="main">
+            <main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
                 {{- with .CurrentSection.OutputFormats.Get "rss" -}}
-                <a class="td-rss-button" title="RSS" href="{{ .RelPermalink | safeURL }}" target="_blank" rel="noopener">
+                <a class="td-rss-button btn btn-solid btn-lg theme-info d-none lg:d-block" title="RSS" href="{{ .RelPermalink | safeURL }}" target="_blank" rel="noopener">
                     <i class="fa-solid fa-rss" aria-hidden="true"></i>
                 </a>
                 {{- end -}}
@@ -42,8 +42,8 @@
                                     <div class="td-blog-posts-list__body">
                                         <h5 class="mt-0 mb-1"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h5>
 
-                                        <p class="mb-2 mb-md-3">
-                                            <small class="text-muted">
+                                        <p class="mb-2 md:mb-3">
+                                            <small class="fg-3">
                                                 {{- .Date.Format ($.Param "time_format_blog" | default "Monday, January 2") -}} 
                                                 {{/* {{ T "ui_in"}} {{ .CurrentSection.LinkTitle -}}  */}}
                                             </small>
@@ -60,7 +60,7 @@
                                             {{- partial "img/render" (dict
                                                 "Page" $p
                                                 "Image" .default
-                                                "Class" "float-start me-3 pt-1 d-none d-md-block"
+                                                "Class" "float-start me-3 pt-1 d-none md:d-block"
                                                 "Width" 250
                                                 "Height" 125
                                             ) -}}

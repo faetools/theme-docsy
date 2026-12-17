@@ -14,12 +14,12 @@
 		{{ errorf "partials/sidebar-tree: test search enabled" }}
 		<form class="td-sidebar__search d-flex align-items-center">
 			{{ partial "search" . }}
-			<button class="btn btn-link td-sidebar__toggle d-md-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
+			<button class="btn btn-link td-sidebar__toggle md:d-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
 		</form>
 	{{- else -}}
 		<div id="content-mobile">
 			<form class="td-sidebar__search d-flex align-items-center">
-				<button class="btn btn-link td-sidebar__toggle d-md-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
+				<button class="btn btn-link td-sidebar__toggle md:d-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
 			</form>
 		</div>
 		<div id="content-desktop"></div>
@@ -31,7 +31,7 @@
       " id="td-section-nav">
     	{{- if (gt (len .Site.Home.Translations) 0) -}}
 			{{/*  {{ errorf "partials/sidebar-tree: test navbar lang selector" }}  */}}
-			<div class="td-sidebar-nav__section nav-item dropdown d-block d-lg-none">
+			<div class="td-sidebar-nav__section nav-item d-block lg:d-none">
 				{{ partial "navbar/lang-selector" . }}
 			</div>
 		{{- end -}}
@@ -42,7 +42,7 @@
 		{{ $ulShow := .Site.Params.ui.ul_show | default 1 -}}
 		{{ $sidebarMenuTruncate := .Site.Params.ui.sidebar_menu_truncate | default 50 -}}
 
-		<ul class="td-sidebar-nav__section pe-md-3 ul-{{ $ulNr }}">
+		<ul class="td-sidebar-nav__section md:pe-3 ul-{{ $ulNr }}">
 			{{ template "section-tree-nav-section" (dict "page" . "section" $navRoot "shouldDelayActive" $shouldDelayActive "sidebarMenuTruncate" $sidebarMenuTruncate "ulNr" $ulNr "ulShow" (add $ulShow 1)) }}
     	</ul>
   </nav>
