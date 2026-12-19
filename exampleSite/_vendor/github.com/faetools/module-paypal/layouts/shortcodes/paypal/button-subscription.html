@@ -19,9 +19,12 @@
 		Download PayPal SDK to check if the client ID is valid.
 		NOTE: We ran into problems using a local copy of the the SDK.
 	*/}}
-	{{ with (resources.GetRemote $sdkSrc).Err }}{{ if ne .Data.StatusCode 200 }}
-		{{ errorf "Couldn't fetch PayPal SDK from %s, got %s with body:\n%s" $sdkSrc .Data.Status .Data.Body }}
-	{{ end }}{{ end }}
+	{{ with try (resources.GetRemote $sdkSrc) }}
+		{{/* Hugo can't name the SDK's media type, application/javascript, but only an answer of 200 gets it that far. */}}
+		{{ with .Err }}{{ if not (strings.Contains . "failed to resolve media type") }}
+			{{ errorf "Couldn't fetch the PayPal SDK from %s, is params.paypal.clientID right? %s" $sdkSrc . }}
+		{{ end }}{{ end }}
+	{{ end }}
 
 	<script
 		src="{{ $sdkSrc }}"

@@ -46,13 +46,13 @@
 {{ end }}
 
 {{ with partialCached "get/social" . .Lang }}{{ with .twitter }}
-	{{ if (eq .Site.Author .Author) }}
+	{{ if (eq .Site.Params.author .Author) }}
 		<!--
 			@username for the content creator / author.
 		-->
 		<meta name="twitter:creator" content="@{{ .id }}">
 	{{ else }}
-		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Author }}
+		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Params.author }}
 	{{ end }}
 
 	<!--

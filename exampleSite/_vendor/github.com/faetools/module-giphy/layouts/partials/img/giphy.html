@@ -1,7 +1,7 @@
 {{ $alt := .Alt }}
 {{ $slug := .Slug }}
 
-{{ with site.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
+{{ with hugo.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
 	{{ with .title }}
 		{{- if not $alt }}{{ $alt = . }}{{ end -}}
 	{{- end -}}
@@ -27,9 +27,12 @@
 
 {{ if not $img }}
 	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}
-	{{ $img = resources.GetRemote $link }}
-	{{ with $img.Err }}
-		{{ errorf "getting %s: %v" $link . }}
+	{{ with try (resources.GetRemote $link) }}
+		{{ with .Err }}
+			{{ errorf "getting %s: %v" $link . }}
+		{{ else }}
+			{{ $img = .Value }}
+		{{ end }}
 	{{ end }}
 {{ end }}
 

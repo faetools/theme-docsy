@@ -275,9 +275,12 @@
 				{{ $blacklist := slice ".eot" ".woff" ".woff2" }}
 
 				{{ if and $u.Host (not (in $blacklist $ext)) }}
-					{{ $asset = resources.GetRemote $url }}
-					{{ with $asset.Err }}
-						{{ errorf "getting %s: %v" $url . }}
+					{{ with try (resources.GetRemote $url) }}
+						{{ with .Err }}
+							{{ errorf "getting %s: %v" $url . }}
+						{{ else }}
+							{{ $asset = .Value }}
+						{{ end }}
 					{{ end }}
 				{{ end }}
 			{{ end }}

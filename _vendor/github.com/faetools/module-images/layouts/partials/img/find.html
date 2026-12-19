@@ -39,12 +39,12 @@
 
 {{/* Get the image from remote if it is a URL. */}}
 {{ if not $img }}{{ if (urls.Parse .ImageName).Scheme }}
-	{{ with resources.GetRemote .ImageName }}
+	{{ with try (resources.GetRemote .ImageName) }}
 		{{ with .Err }}
-    		{{ errorf "img/find: fetching %q on %s: %v" $.ImageName $.Page . }}
-  		{{ else }}
-    		{{ $img = . }}
-  		{{ end }}
+			{{ errorf "img/find: fetching %q on %s: %v" $.ImageName $.Page . }}
+		{{ else }}
+			{{ $img = .Value }}
+		{{ end }}
 	{{ end }}
 {{ end }}{{ end }}
 

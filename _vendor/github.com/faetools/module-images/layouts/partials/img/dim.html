@@ -39,7 +39,8 @@
 {{ $tp := $in.Image.MediaType.SubType }}
 {{ $out := dict }}
 
-{{ if $tp | in (slice "svg" "x-icon") }}
+{{/* Hugo 0.172 names .ico image/vnd.microsoft.icon; older versions image/x-icon. */}}
+{{ if $tp | in (slice "svg" "x-icon" "vnd.microsoft.icon") }}
 {{/*
   Section: Special case of SVG.
   Explanation: Do nothing if only the image was given so that this partial can be called via `{{ with partial "img/dim" $img }}` and have the inner part only be executed if the dimensions can be determined.

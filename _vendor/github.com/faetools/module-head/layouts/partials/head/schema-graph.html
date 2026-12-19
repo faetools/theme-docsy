@@ -603,7 +603,7 @@
 	If the website is available in multiple languages, then output an array of inLanguage values.
 */}}
 {{ if hugo.IsMultilingual }}
-	{{ range site.Sites }}
+	{{ range hugo.Sites }}
 		{{ $l := replace (.Params.locale | default .Language.Lang) "_" "-" }}
 		{{ $website.Add "inLanguage" (slice $l) }}
 	{{ end }}
