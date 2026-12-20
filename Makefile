@@ -19,7 +19,7 @@ endif
 PATH_SEP := $(if $(findstring ;,$(PATH)),;,:)
 export PATH := $(TOOL_BIN)$(PATH_SEP)$(PATH)
 
-.PHONY: all ci ready test fix deps generate verify tools
+.PHONY: all ci ready test fix fmt deps generate verify tools
 
 # Everything there is to check.
 all: ci
@@ -28,7 +28,7 @@ all: ci
 ci: ready verify
 
 # After any change. Needs the network only for modules and npm packages not cached yet.
-ready: generate fix test
+ready: generate fix fmt test
 
 # Builds the example site, failing at the first warning.
 test:
@@ -37,6 +37,10 @@ test:
 # Rewrites what Hugo deprecated in the templates.
 fix:
 	devtool hugo fix
+
+# Formats the templates, keeping what they render.
+fmt:
+	devtool hugo fmt
 
 # Moves every module to its latest version.
 deps:
@@ -50,7 +54,8 @@ generate:
 verify: generate
 	git diff --exit-code
 
-# Installs Hugo and devtool into $(go env GOPATH)/bin.
+# Installs Hugo, gotmplfmt and devtool into $(go env GOPATH)/bin.
 tools:
 	go install github.com/gohugoio/hugo@latest
+	go install github.com/gohugoio/gotmplfmt@latest
 	go install github.com/MarkRosemaker/devtool@latest

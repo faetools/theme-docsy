@@ -1,9 +1,10 @@
 {
 	"coverage": 58.4,
-	"devtoolVersion": "v0.0.0-20261219224534-1020025743dd",
+	"devtoolVersion": "v0.0.0-20261220022647-bfde78b7c3fa",
 	"kind": "hugo",
 	"private": true,
 	"tools": {
+		"gotmplfmt": "v0.5.0",
 		"hugo": "v0.172.4",
 		"sass": "v2.2.0",
 		"sass-migrator": "v2.7.0"
