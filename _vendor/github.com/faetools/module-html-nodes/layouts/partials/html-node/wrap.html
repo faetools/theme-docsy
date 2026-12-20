@@ -1,7 +1,7 @@
 {{/* Create parent nodes */}}
 {{ $nodes := slice }}
 
-{{ $pre  := "" }}
+{{ $pre := "" }}
 {{ $children := slice }}
 {{ $changed := false }}
 
@@ -12,7 +12,7 @@
 			{{/* Nothing yet defined or no nodes defined, start anew */}}
 
 			{{/* Add unused nodes */}}
-			{{ with $pre  }}{{ $nodes = $nodes | append . }}{{ end }}
+			{{ with $pre }}{{ $nodes = $nodes | append . }}{{ end }}
 			{{ with $children }}{{ $nodes = $nodes | append . }}{{ end }}
 
 			{{/* Reinit pre and sub nodes */}}
@@ -23,49 +23,53 @@
 			{{ $post := . }}
 			{{ $done := false }}
 
-			{{ range partial "html-node/tags" $pre.Data }}{{ if not $done }}
-				{{ $preRes  := $pre.Data  | findRESubmatch (printf `(?U)^(.*)<%s([^>]*)>([^<]*)$` .) }}
-				{{ $postRes := $post.Data | findRESubmatch (printf `^([^<]*)</%s>(.*)$` .) }}
+			{{ range partial "html-node/tags" $pre.Data }}
+				{{- if not $done }}
+					{{ $preRes := $pre.Data | findRESubmatch (printf `(?U)^(.*)<%s([^>]*)>([^<]*)$` .) }}
+					{{ $postRes := $post.Data | findRESubmatch (printf `^([^<]*)</%s>(.*)$` .) }}
 
-				{{ with $preRes  }}{{ $preRes  = index . 0 }}{{ end }}
-				{{ with $postRes }}{{ $postRes = index . 0 }}{{ end }}
+					{{ with $preRes }}{{ $preRes = index . 0 }}{{ end }}
+					{{ with $postRes }}{{ $postRes = index . 0 }}{{ end }}
 
-				{{ if and $preRes $postRes }}
-					{{/* Add the text before the match */}}
-					{{ with index $preRes 1 }}
-						{{ $nodes = $nodes | append (partial "html-node/raw" .) }}
+					{{ if and $preRes $postRes }}
+						{{/* Add the text before the match */}}
+						{{ with index $preRes 1 }}
+							{{ $nodes = $nodes | append (partial "html-node/raw" .) }}
+						{{ end }}
+
+						{{/* If need be, prepend a raw child node */}}
+						{{ with index $preRes 3 }}
+							{{ $children = partial "html-node/raw" . | slice | append $children }}
+						{{ end }}
+
+						{{/* If need be, append a raw child node */}}
+						{{ with index $postRes 1 }}
+							{{ $children = $children | append (slice (partial "html-node/raw" .)) }}
+						{{ end }}
+
+						{{/* Add the new node */}}
+						{{ $nodes = $nodes | append (partial "html-node/new" (dict
+							"Tag" .
+							"AttrRaw" (index $preRes 2)
+							"Children" $children
+						)
+						)
+						}}
+
+						{{/* Reinit pre and children nodes */}}
+						{{ $pre = dict }}
+						{{ $children = slice }}
+
+						{{/* The text after the match could be the new pre node */}}
+						{{ with index $postRes 2 }}
+							{{ $pre = partial "html-node/raw" . }}
+						{{ end }}
+
+						{{ $changed = true }}
+						{{ $done = true }}
 					{{ end }}
-
-					{{/* If need be, prepend a raw child node */}}
-					{{ with index $preRes 3 }}
-						{{ $children = partial "html-node/raw" . | slice | append $children }}
-					{{ end }}
-
-					{{/* If need be, append a raw child node */}}
-					{{ with index $postRes 1 }}
-						{{ $children = $children | append (slice (partial "html-node/raw" .)) }}
-					{{ end }}
-
-					{{/* Add the new node */}}
-					{{ $nodes = $nodes | append (partial "html-node/new" (dict
-						"Tag" .
-						"AttrRaw" (index $preRes 2)
-						"Children" $children
-					)) }}
-
-					{{/* Reinit pre and children nodes */}}
-					{{ $pre = dict }}
-					{{ $children = slice }}
-
-					{{/* The text after the match could be the new pre node */}}
-					{{ with index $postRes 2 }}
-						{{ $pre = partial "html-node/raw" . }}
-					{{ end }}
-
-					{{ $changed = true }}
-					{{ $done = true }}
 				{{ end }}
-			{{ end }}{{ end }}
+			{{- end }}
 
 			{{ if not $done }}
 				{{/* Add unused nodes */}}
@@ -90,7 +94,7 @@
 {{ end }}
 
 {{/* Add unused nodes */}}
-{{ with $pre      }}{{ $nodes = $nodes | append . }}{{ end }}
+{{ with $pre }}{{ $nodes = $nodes | append . }}{{ end }}
 {{ with $children }}{{ $nodes = $nodes | append . }}{{ end }}
 
 {{ if $changed }}

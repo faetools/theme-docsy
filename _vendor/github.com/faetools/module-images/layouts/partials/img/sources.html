@@ -62,7 +62,7 @@
 	{{- end -}}
 
 	{{ $params := dict "Image" $in.Image }}
-	{{ with $in.Width  }}{{ $params = merge $params (dict "Width"  .) }}{{ end }}
+	{{ with $in.Width }}{{ $params = merge $params (dict "Width" .) }}{{ end }}
 	{{ with $in.Height }}{{ $params = merge $params (dict "Height" .) }}{{ end }}
 
 	{{ range $types }}

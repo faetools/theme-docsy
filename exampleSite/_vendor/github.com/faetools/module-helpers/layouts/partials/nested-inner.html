@@ -11,7 +11,7 @@
 {{/* Minify any HTML so that we don't incorrectly split it up */}}
 {{ $inner := .Inner }}
 {{ range findRE `<[^>]+>` $inner }}
-	{{ $inner = replace $inner . (replaceRE `\s+` " " .)}}
+	{{ $inner = replace $inner . (replaceRE `\s+` " " .) }}
 {{ end }}
 
 {{ range split $inner "\n\n" }}

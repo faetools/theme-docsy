@@ -3,7 +3,7 @@
 
 {{- with .Get "height" -}}
 	{{- if . | in (slice "auto" "min" "med" "max" "full") | not -}}
-    	{{ errorf "shortcode 'lead': parameter height is %q, must be one of 'auto', 'min', 'med', 'max' or 'full'." . -}}
+		{{ errorf "shortcode 'lead': parameter height is %q, must be one of 'auto', 'min', 'med', 'max' or 'full'." . -}}
 	{{- end -}}
 {{- end -}}
 

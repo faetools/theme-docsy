@@ -4,11 +4,11 @@
 {{ $class := .class | default "ms-3" }}
 {{ $image := ($p.Resources.ByType "image").GetMatch "**featured*" }}
 {{ with $image }}
-{{ $image := .Fill (printf "%dx%d" $w $h ) }}
-<figure class="{{ $class }}" style="width: {{ $image.Width }}px">
-<img src="{{ $image.RelPermalink }}" alt="Featured Image for {{ $p.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
-{{ with $image.Params.byline }}
- <figcaption class="mt-2 md:mt-0"><small class="fg-3">{{ . | html }}</small></figcaption>
-{{ end }}
-</figure>
+	{{ $image := .Fill (printf "%dx%d" $w $h) }}
+	<figure class="{{ $class }}" style="width: {{ $image.Width }}px">
+		<img src="{{ $image.RelPermalink }}" alt="Featured Image for {{ $p.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+		{{ with $image.Params.byline }}
+			<figcaption class="mt-2 md:mt-0"><small class="fg-3">{{ . | html }}</small></figcaption>
+		{{ end }}
+	</figure>
 {{ end }}

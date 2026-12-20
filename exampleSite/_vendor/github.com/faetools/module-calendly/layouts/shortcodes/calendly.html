@@ -1,6 +1,6 @@
 {{ $url := .Get "url" | default (.Get 0) }}
 {{ if not $url }}
-  {{ errorf "calendly shortcode on %s requires a url" .Page }}
+	{{ errorf "calendly shortcode on %s requires a url" .Page }}
 {{ end }}
 
 <!-- Calendly inline widget begin -->

@@ -2,4 +2,6 @@
 {{- $key := .Get 1 | default (.Get "publishable-key") -}}
 
 {{- partial "stripe/pricing-table" (dict "Page" .Page
-	"ID" $id "Key" $key) -}}
+	"ID" $id "Key" $key
+)
+-}}

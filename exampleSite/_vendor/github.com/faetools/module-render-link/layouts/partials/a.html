@@ -19,23 +19,27 @@
 
 {{- /* try to find the page */ -}}
 {{- $slug := trim $dest "/" -}}
-{{- if and $dest (not $external) }}{{ with or
-	(where site.Pages "Permalink" $dest)
-	(where site.Pages "RelPermalink" (print "/" site.Language $dest))
-	(where site.Pages "RelPermalink" $dest)
-	(where site.Pages "RelPermalink" (print $dest "/"))
-	(where site.Pages "Slug" $slug)
-	(where site.Pages "Aliases" "intersect" (slice $slug))
-	(where site.Pages "Params.id" $slug)
-}}{{ with index . 0 -}}
-	{{- $page = . -}}
-	{{- $dest = .RelPermalink -}}
+{{- if and $dest (not $external) }}
+	{{- with or
+		(where site.Pages "Permalink" $dest)
+		(where site.Pages "RelPermalink" (print "/" site.Language $dest))
+		(where site.Pages "RelPermalink" $dest)
+		(where site.Pages "RelPermalink" (print $dest "/"))
+		(where site.Pages "Slug" $slug)
+		(where site.Pages "Aliases" "intersect" (slice $slug))
+		(where site.Pages "Params.id" $slug)
+	}}
+		{{- with index . 0 -}}
+			{{- $page = . -}}
+			{{- $dest = .RelPermalink -}}
 
-	{{- /* set the title according to the defined link title */ -}}
-	{{- if not $title -}}
-		{{- $title = .LinkTitle -}}
-	{{- end -}}
-{{- end }}{{ end }}{{ end -}}
+			{{- /* set the title according to the defined link title */ -}}
+			{{- if not $title -}}
+				{{- $title = .LinkTitle -}}
+			{{- end -}}
+		{{- end }}
+	{{- end }}
+{{- end -}}
 
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}
@@ -49,22 +53,28 @@
 	{{- end -}}
 {{- end -}}
 
-{{- if and $external (not $dynamic) (not $email) }}{{ with hugo.Data.links -}}
-	{{- with index . $.Destination }}{{ with .data -}}
-		{{- if .doNotLink -}}
-			{{- $doNotLink = true -}}
-			{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
+{{- if and $external (not $dynamic) (not $email) }}
+	{{- with hugo.Data.links -}}
+		{{- with index . $.Destination }}
+			{{- with .data -}}
+				{{- if .doNotLink -}}
+					{{- $doNotLink = true -}}
+					{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
+				{{- end -}}
+
+				{{- /* set the title according to the web page itself */ -}}
+				{{- if not $title }}{{ $title = .title }}{{ end -}}
+
+				{{- /* was redirected, send people to the right link. */ -}}
+				{{- with .location }}{{ $dest = . }}{{ end -}}
+			{{- end }}
+		{{- else }}
+			{{- if not $page -}}
+				{{- warnf "external link %q does not appear in the link data" $.Destination -}}
+			{{- end }}
 		{{- end -}}
-
-		{{- /* set the title according to the web page itself */ -}}
-		{{- if not $title }}{{ $title = .title }}{{ end -}}
-
-		{{- /* was redirected, send people to the right link. */ -}}
-		{{- with .location }}{{ $dest = . }}{{ end -}}
-	{{- end }}{{ else }}{{ if not $page -}}
-		{{- warnf "external link %q does not appear in the link data" $.Destination -}}
-	{{- end }}{{ end -}}
-{{- end }}{{ end -}}
+	{{- end }}
+{{- end -}}
 
 {{- if or $doNotLink (and $email (.Text | in .Destination)) -}}
 	{{- .Text | safeHTML -}}
@@ -109,25 +119,16 @@
 				{{- printf ` href="%s"` . | safeHTMLAttr -}}
 			{{- else }} href="{{ . }}"
 			{{- end -}}
-		{{- end -}}
-
-		{{- /* Add the title we have determined */ -}}
-		{{- with $title }} title="{{ . }}"{{ end -}}
-
-		{{- /* Add all classes for custom styling */ -}}
-		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}
-
-		{{- with $target }} target="{{ . }}"{{ end -}}
-		{{- with $rel }} rel="{{ . }}"{{ end -}}
+		{{- end -}}{{- /* Add the title we have determined */ -}}
+		{{- with $title }} title="{{ . }}"{{ end -}}{{- /* Add all classes for custom styling */ -}}
+		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}{{- with $target }} target="{{ . }}"{{ end -}}{{- with $rel }} rel="{{ . }}"{{ end -}}
 		{{- with .Download }}
 			{{- if or (eq . "true") (eq . true) }} download
 			{{- else }} download="{{ . }}"
 			{{- end -}}
-		{{- end -}}
-
-	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
+		{{- end -}}{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
 	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}
 
-	{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
+		{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
 	</a>
 {{- end -}}

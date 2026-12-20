@@ -3,14 +3,14 @@
 {{ $highlight := default "" ($.Get "highlight") -}}
 
 <div class="td-card card border me-4">
-  {{ with $.Get "header" -}}
-    <div class="card-header bg-white">
-      {{ . | markdownify -}}
-    </div>
-  {{ end -}}
-  <div class="card-body code p-0 m-0">
-    {{ with $.Inner -}}
-      {{ highlight . $lang $highlight -}}
-    {{ end -}}
-  </div>
+	{{ with $.Get "header" -}}
+		<div class="card-header bg-white">
+			{{ . | markdownify -}}
+		</div>
+	{{ end -}}
+	<div class="card-body code p-0 m-0">
+		{{ with $.Inner -}}
+			{{ highlight . $lang $highlight -}}
+		{{ end -}}
+	</div>
 </div>

@@ -24,7 +24,6 @@
 	{{ errorf "img/alt: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
-{{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt |
-	default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}
+{{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt | default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}
 
 {{ return $alt }}

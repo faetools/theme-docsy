@@ -1,6 +1,6 @@
 {{ $tags := slice }}
 
-{{ range . | findRE `</{0,1}([^>/ ]+)`| uniq }}
+{{ range . | findRE `</{0,1}([^>/ ]+)` | uniq }}
 	{{ $tags = . | strings.TrimPrefix "<" | strings.TrimPrefix "/" | slice | append $tags }}
 {{ end }}
 

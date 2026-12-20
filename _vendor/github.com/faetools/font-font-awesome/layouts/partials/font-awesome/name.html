@@ -1,11 +1,4 @@
-{{ $name := trim . " " |
-	lower |
-	strings.TrimPrefix "fas " |
-	strings.TrimPrefix "fab " |
-	strings.TrimPrefix "fa-solid " |
-	strings.TrimPrefix "fa-brands " |
-	strings.TrimPrefix "fa-" |
-	replaceRE " " "-" }}
+{{ $name := trim . " " | lower | strings.TrimPrefix "fas " | strings.TrimPrefix "fab " | strings.TrimPrefix "fa-solid " | strings.TrimPrefix "fa-brands " | strings.TrimPrefix "fa-" | replaceRE " " "-" }}
 
 {{ if ne $name "o" }}
 	{{ $name = $name | strings.TrimSuffix "-o" }}
@@ -16,7 +9,5 @@
 {{ end }}
 
 {{ $name = printf "fa-%s" $name }}
-
-
 
 {{ return $name }}

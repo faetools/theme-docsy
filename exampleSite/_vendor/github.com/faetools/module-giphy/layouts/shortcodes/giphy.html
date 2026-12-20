@@ -1,5 +1,5 @@
 {{ $id := .Get 0 | default (.Get "id") | default (.Get "name") | replaceRE ".*-" "" }}
-{{ $name := .Get "name" | default (.Get "id") | default (.Get 0)  | replaceRE ".*/" "" }}
+{{ $name := .Get "name" | default (.Get "id") | default (.Get 0) | replaceRE ".*/" "" }}
 {{ $source := .Get "source" | default (print "https://giphy.com/gifs/" $name) }}
 {{ $alt := .Get "alt" }}
 {{ $slug := .Get "slug" }}
@@ -19,13 +19,13 @@
 {{ end }}
 
 <figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
-    <img src="{{ $img.RelPermalink }}"
-        class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
+	<img src="{{ $img.RelPermalink }}"
+		class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
 		{{ with $alt }} alt="{{ . }}"{{ end }}
-        {{ with $w }}width="{{ . }}"{{ end }}
-        {{ with $h }}height="{{ . }}"{{ end }}
-        /> <!-- Closing img tag -->
-    {{/*  <figcaption class=source>
+		{{ with $w }}width="{{ . }}"{{ end }}
+		{{ with $h }}height="{{ . }}"{{ end }}
+	/> <!-- Closing img tag -->
+	{{/*  <figcaption class=source>
         <p><a href="{{ $source }}" title="GIPHY Source" target=_blank>via GIPHY</a></p>
     </figcaption>  */}}
 </figure>

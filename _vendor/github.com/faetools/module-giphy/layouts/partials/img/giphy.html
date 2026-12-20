@@ -1,29 +1,32 @@
 {{ $alt := .Alt }}
 {{ $slug := .Slug }}
 
-{{ with hugo.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
-	{{ with .title }}
-		{{- if not $alt }}{{ $alt = . }}{{ end -}}
-	{{- end -}}
+{{ with hugo.Data.giphy -}}
+	{{ with index . $.ID -}}
+		{{ with .data }}
+			{{ with .title }}
+				{{- if not $alt }}{{ $alt = . }}{{ end -}}
+			{{- end -}}
 
-	{{ with .slug }}
-		{{- if not $slug }}{{ $slug = . }}{{ end -}}
-	{{- end -}}
+			{{ with .slug }}
+				{{- if not $slug }}{{ $slug = . }}{{ end -}}
+			{{- end -}}
 
-	{{ with .url }}
-		{{- if not $slug }}{{ $slug = .
-			| replaceRE "^.*/([^/]+)$" "$1"
-			| strings.TrimSuffix $.ID
-			| strings.TrimSuffix "-"
-		}}{{ end -}}
-	{{- end -}}
-{{- end }}{{ end }}{{ end }}
+			{{ with .url }}
+				{{- if not $slug }}{{ $slug = . | replaceRE "^.*/([^/]+)$" "$1" | strings.TrimSuffix $.ID | strings.TrimSuffix "-" }}
+				{{- end -}}
+			{{- end -}}
+		{{- end }}
+	{{- end }}
+{{- end }}
 
 {{/* get image if it was downloaded  */}}
 {{- $img := partial "img/find-cached" (dict
 	"ImageName" (print $.ID ".webp")
 	"Page" $.Page
-	"IgnoreErrors" true) -}}
+	"IgnoreErrors" true
+)
+-}}
 
 {{ if not $img }}
 	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}

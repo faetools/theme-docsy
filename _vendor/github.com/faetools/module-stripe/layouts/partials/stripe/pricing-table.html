@@ -12,9 +12,7 @@
 	{{- else -}}
 		{{ errorf "stripe/pricing-table id not defined on %s" .Page.Path }}
 	{{- end -}}
-
 	{{- with .Key }} publishable-key="{{ . }}"
 	{{- else -}}
 		{{- errorf "stripe/pricing-table publishable-key not defined on %s" .Page.Path -}}
-	{{- end -}}
-></stripe-pricing-table>
+	{{- end -}}></stripe-pricing-table>

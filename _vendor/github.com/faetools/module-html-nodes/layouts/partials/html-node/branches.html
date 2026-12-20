@@ -5,52 +5,68 @@
 {{ range . }}
 	{{ $n := . }}
 
-	{{ if not .TagStart }}{{ with .Data }}
-		{{ $done := false }}
-		{{ $raw := . }}
+	{{ if not .TagStart }}
+		{{- with .Data }}
+			{{ $done := false }}
+			{{ $raw := . }}
 
-		{{ range partial "html-node/tags" $raw }}{{ if not $done }}
-			{{ $tagName := . }}
+			{{ range partial "html-node/tags" $raw }}
+				{{- if not $done }}
+					{{ $tagName := . }}
 
-			{{ $selfClosing := . | in (slice "br" "source" "img" "input" "hr") }}
+					{{ $selfClosing := . | in (slice "br" "source" "img" "input" "hr") }}
 
-			{{/* We only search for tags that don't have tags inside them */}}
-			{{ $pattern := printf `^(.*)<%s([^>]*)>([^<]*)(</%s>)(.*)$` . . }}
-			{{ if $selfClosing }}
-				{{ $pattern = printf `^(.*)<%s([^>]*)>()()(.*)$` . }}
+					{{/* We only search for tags that don't have tags inside them */}}
+					{{ $pattern := printf `^(.*)<%s([^>]*)>([^<]*)(</%s>)(.*)$` . . }}
+					{{ if $selfClosing }}
+						{{ $pattern = printf `^(.*)<%s([^>]*)>()()(.*)$` . }}
+					{{ end }}
+
+					{{ with $raw | findRESubmatch $pattern }}
+						{{- with index . 0 }}
+							{{/* Recursively call this partial with the text before the match */}}
+							{{ with index . 1 }}
+								{{- with partial "html-node/branches" (slice
+									(partial "html-node/raw" .)
+								)
+								}}
+									{{ $nodes = $nodes | append . }}
+								{{ end }}
+							{{- end }}
+
+							{{/* Add the new node */}}
+							{{ $nodes = $nodes | append (partial "html-node/new" (dict
+								"Tag" $tagName
+								"AttrRaw" (index . 2)
+								"Data" (index . 3)
+								"SelfClosing" $selfClosing
+							)
+							)
+							}}
+
+							{{/* Recursively call this partial with the text before the match */}}
+							{{ with index . 5 }}
+								{{- with partial "html-node/branches" (slice
+									(partial "html-node/raw" .)
+								)
+								}}
+									{{ $nodes = $nodes | append . }}
+								{{ end }}
+							{{- end }}
+
+							{{ $done = true }}
+							{{ $changed = false }}
+						{{ end }}
+					{{- end }}
+				{{ end }}
+			{{- end }}
+
+			{{ if not $done }}
+				{{/* We didn't find any tags, so just append the raw node */}}
+				{{ $nodes = $nodes | append $n }}
 			{{ end }}
-
-			{{ with $raw | findRESubmatch $pattern }}{{ with index . 0 }}
-				{{/* Recursively call this partial with the text before the match */}}
-				{{ with index . 1 }}{{ with partial "html-node/branches" (slice (
-					partial "html-node/raw" .)) }}
-					{{ $nodes = $nodes | append . }}
-				{{ end }}{{ end }}
-
-				{{/* Add the new node */}}
-				{{ $nodes = $nodes | append (partial "html-node/new" (dict
-					"Tag" $tagName
-					"AttrRaw" (index . 2)
-					"Data" (index . 3)
-					"SelfClosing" $selfClosing
-				)) }}
-
-				{{/* Recursively call this partial with the text before the match */}}
-				{{ with index . 5 }}{{ with partial "html-node/branches" (slice (
-				 	partial "html-node/raw" .)) }}
-					{{ $nodes = $nodes | append . }}
-				{{ end }}{{ end }}
-
-				{{ $done = true }}
-				{{ $changed = false }}
-			{{ end }}{{ end }}
-		{{ end }}{{ end }}
-
-		{{ if not $done }}
-			{{/* We didn't find any tags, so just append the raw node */}}
-			{{ $nodes = $nodes | append $n }}
 		{{ end }}
-	{{ end }}{{ else }}
+	{{- else }}
 		{{/* Just append the already parsed node */}}
 		{{ $nodes = $nodes | append $n }}
 	{{ end }}

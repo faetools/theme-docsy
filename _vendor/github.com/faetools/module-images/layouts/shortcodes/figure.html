@@ -1,12 +1,8 @@
 <!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html)
 -->
 <figure
-	{{- with .Get "id" }} id="{{ . }}"{{ end -}}
-	{{- with .Get "class" }} class="{{ . }}"{{ end -}}
-	>
-	{{- $alt := .Get "alt" |
-		default (.Get "caption" | markdownify | plainify) |
-		default (.Get "title") -}}
+	{{- with .Get "id" }} id="{{ . }}"{{ end -}}{{- with .Get "class" }} class="{{ . }}"{{ end -}}>
+	{{- $alt := .Get "alt" | default (.Get "caption" | markdownify | plainify) | default (.Get "title") -}}
 
 	{{/*
 		Render the image HTML.
@@ -23,7 +19,8 @@
 		"Ordinal" -1
 		"Width" (.Get "width")
 		"Height" (.Get "height")
-	) -}}
+	)
+	-}}
 
 	{{- with .Get "link" -}}
 		{{/* Link the image */}}
@@ -34,15 +31,15 @@
 			"PlainText" (plainify $imgHTML)
 			"Target" ($.Get "target")
 			"Rel" ($.Get "rel")
-		) -}}
+		)
+		-}}
 	{{- else -}}
 		{{- $imgHTML -}}
 	{{- end -}}
 
-    {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
-        <figcaption
-			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}
-			>
+	{{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
+		<figcaption
+			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}>
 			{{- $caption := "" -}}
 
 			{{/* Start with the title in markdown format */}}
@@ -63,13 +60,7 @@
 				Render the caption as markdown,
 				remove superflous newlines since they don't work well with partial "a".
 			*/}}
-			{{- $caption = $caption |
-				replaceRE `<br>\s*` "\n" |
-				markdownify |
-				replaceRE `<br>\s*` `<br>`|
-				replaceRE ">\n<" "><"|
-				replaceRE "\n$" "" |
-				safeHTML -}}
+			{{- $caption = $caption | replaceRE `<br>\s*` "\n" | markdownify | replaceRE `<br>\s*` `<br>` | replaceRE ">\n<" "><" | replaceRE "\n$" "" | safeHTML -}}
 			{{- $multilineCaption := hasPrefix $caption "<" -}}
 
 			{{- if not $multilineCaption -}}
@@ -85,7 +76,8 @@
 						"Destination" $captionLink
 						"Text" .
 						"PlainText" (plainify .)
-					) -}}
+					)
+					-}}
 				{{- else -}}
 					{{- . -}}
 				{{- end -}}
@@ -109,19 +101,20 @@
 						"Destination" $link
 						"Text" .
 						"PlainText" (plainify .)
-					) -}}
+					)
+					-}}
 				{{- else -}}
 					{{- . -}}
 				{{- end -}}
 
 				{{- if $multilineCaption -}}
-					</p>
+				</p>
 				{{- end -}}
 			{{- end -}}
 
 			{{- if not $multilineCaption -}}
-				</p>
+			</p>
 			{{- end -}}
-        </figcaption>
-    {{- end -}}
+		</figcaption>
+	{{- end -}}
 </figure>{{ "" -}}

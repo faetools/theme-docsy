@@ -16,16 +16,10 @@
 	{{ $url := urls.Parse $link }}
 
 	{{/* Extract the ID out of the link */}}
-	{{ $id := $url.Path |
-		strings.TrimSuffix "/" |
-		replaceRE `^.*\/` "" |
-		strings.TrimPrefix "@" }}
+	{{ $id := $url.Path | strings.TrimSuffix "/" | replaceRE `^.*\/` "" | strings.TrimPrefix "@" }}
 
 	{{/* Get the name of the service */}}
-	{{ $name := $url.Host |
-		replaceRE `^(www\.|api\.|)` "" |
-		replaceRE `\..*$` "" |
-		title }}
+	{{ $name := $url.Host | replaceRE `^(www\.|api\.|)` "" | replaceRE `\..*$` "" | title }}
 	{{ if eq $url.Host "t.me" }}{{ $name = "Telegram" }}{{ end }}
 
 	{{ $icon := partial "font-awesome/classes" $name }}

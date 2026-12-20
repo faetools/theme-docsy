@@ -3,8 +3,8 @@
 {{ $shouldCache := ge (len .Site.Pages) $sidebarCacheLimit -}}
 {{ $sidebarCacheTypeRoot := .Site.Params.ui.sidebar_cache_type_root | default false -}}
 {{ if $shouldCache -}}
-  {{ errorf "partials/sidebar: caching not implemented yet"}}
-  {{ $mid := printf "m-%s" (.RelPermalink | anchorize) }}
+	{{ errorf "partials/sidebar: caching not implemented yet" }}
+	{{ $mid := printf "m-%s" (.RelPermalink | anchorize) }}
   <script>
     $(function() {
     $("#td-section-nav a").removeClass("active");
@@ -18,7 +18,7 @@
     $("#td-sidebar-menu").toggleClass("d-none");
     });
   </script>
-  {{ partialCached "sidebar-tree" . .FirstSection.RelPermalink }}
+	{{ partialCached "sidebar-tree" . .FirstSection.RelPermalink }}
 {{ else -}}
-  {{ partial "sidebar-tree" . }}
+	{{ partial "sidebar-tree" . }}
 {{- end }}

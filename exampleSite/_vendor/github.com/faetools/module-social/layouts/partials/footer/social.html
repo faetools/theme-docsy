@@ -1,17 +1,19 @@
-{{ with partialCached "get/social" site }}{{ with .byWeight }}
-<ul {{ with $.Class }}class="{{ . }}"{{ end }}>
-	{{ range . }}
-	<li>
-		<a
-			href="{{ .followURL }}"
-			aria-label="{{ .name }} link"
-			target="_blank">
-			<i class="{{ .icon_class }}"></i>
-			{{ if $.AddLabel }}
-			<span class="label">{{ .name }}</span>
+{{ with partialCached "get/social" site }}
+	{{- with .byWeight }}
+		<ul {{ with $.Class }}class="{{ . }}"{{ end }}>
+			{{ range . }}
+				<li>
+					<a
+						href="{{ .followURL }}"
+						aria-label="{{ .name }} link"
+						target="_blank">
+						<i class="{{ .icon_class }}"></i>
+						{{ if $.AddLabel }}
+							<span class="label">{{ .name }}</span>
+						{{ end }}
+					</a>
+				</li>
 			{{ end }}
-		</a>
-	</li>
+		</ul>
 	{{ end }}
-</ul>
-{{ end }}{{ end }}
+{{- end }}

@@ -1,5 +1,5 @@
 <!--
-    This partial generates a description for the page that is good for SEO.
+This partial generates a description for the page that is good for SEO.
 -->
 
 <!-- We always want to take the seo description or description if available. -->
@@ -13,7 +13,7 @@
 	{{ if not .IsPage }}
 		{{ $description = .Site.Params.description }}
 
-	<!-- For regular pages, we take the summary. -->
+		<!-- For regular pages, we take the summary. -->
 	{{ else }}
 		{{ $description = .Summary | replaceRE "\\s+" " " | htmlUnescape | truncate (sub $maxDescrLen 9) }}
 	{{ end }}

@@ -57,12 +57,12 @@
 {{- /* Check if featherlight is installed. */ -}}
 {{- $featherlight := and (not .NoFeatherlight) (not .DisableFeatherlight) (resources.GetMatch "/js/{jquery-,}featherlight.js") -}}
 {{- if $featherlight -}}
-<a href="{{ $img.RelPermalink }}" data-featherlight="image">
+	<a href="{{ $img.RelPermalink }}" data-featherlight="image">
 {{- end -}}
 
 <picture class="{{ $class }}">
 	{{- /* Start with user defined dimensions. */ -}}
-	{{- $width  := .Width -}}
+	{{- $width := .Width -}}
 	{{- $height := .Height -}}
 
 	{{- /* If the image is not SVG, we can get the actual dimensions of the image. */ -}}
@@ -72,20 +72,16 @@
 	{{- end -}}
 
 	{{- /* Suggest other sources that may be more efficient. */ -}}
-	{{- range $i, $src := $imgs -}}{{- if ne $i 0 -}}
-  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
-	{{- end -}}{{- end -}}
+	{{- range $i, $src := $imgs -}}
+		{{- if ne $i 0 -}}
+			<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
+		{{- end -}}
+	{{- end -}}
 
 	<img
-		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}
-		{{- with .Title }} title="{{ . }}"{{ end -}}
-		{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}
-		{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}
-		{{- with $width }} width="{{ . }}"{{ end -}}
-		{{- with $height }} height="{{ . }}"{{ end -}}
-	>{{ "" -}}
+		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}{{- with .Title }} title="{{ . }}"{{ end -}}{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}{{- with $width }} width="{{ . }}"{{ end -}}{{- with $height }} height="{{ . }}"{{ end -}}>{{ "" -}}
 </picture>
 
 {{- if $featherlight -}}
-</a>
+	</a>
 {{- end -}}

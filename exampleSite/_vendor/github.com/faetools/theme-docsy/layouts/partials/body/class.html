@@ -5,7 +5,7 @@
 
 {{ $class := slice $kind }}
 
-{{ if .Slug  }}
+{{ if .Slug }}
 	{{/* for e.g. td-blog, might be defined narrower */}}
 	{{ $class = $class | append (printf "td-%s" .Slug) }}
 	{{ $class = $class | append (printf "%s-%s" .Kind .Slug) }}
