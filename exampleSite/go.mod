@@ -7,7 +7,7 @@ replace github.com/faetools/theme-docsy => ../
 require (
 	github.com/faetools/font-font-awesome v0.0.0-20261219231034-54d21ace0e75 // indirect
 	github.com/faetools/module-auto-complete v0.0.0-20261219231041-d46843d61657 // indirect
-	github.com/faetools/module-base v0.0.0-20261219232402-6589efe25915 // indirect
+	github.com/faetools/module-base v0.0.0-20261220002428-a8296dfdb097 // indirect
 	github.com/faetools/module-bootstrap-base v0.0.0-20261219231023-92bfaf5a5202 // indirect
 	github.com/faetools/module-bots v0.0.0-20261219050402-e79825842b77 // indirect
 	github.com/faetools/module-calendly v0.0.0-20261219050359-9bc7d295407c // indirect
@@ -30,7 +30,7 @@ require (
 	github.com/faetools/module-katex v0.0.0-20261219231011-8874bdc9f4c7 // indirect
 	github.com/faetools/module-loom v0.0.0-20261219231037-e920ef4fb240 // indirect
 	github.com/faetools/module-lunr-search v0.0.0-20261219231227-a963480df72f // indirect
-	github.com/faetools/module-money v0.0.0-20241221194441-642194b47d9f // indirect
+	github.com/faetools/module-money v0.0.0-20261220001730-b46abfecf150 // indirect
 	github.com/faetools/module-pagination v0.0.0-20261219231000-e6b5d41cd9b3 // indirect
 	github.com/faetools/module-paypal v0.0.0-20261219170447-c9f2ac7341d0 // indirect
 	github.com/faetools/module-podcast v0.0.0-20261219231217-cdc70e235275 // indirect

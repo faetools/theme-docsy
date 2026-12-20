@@ -10,6 +10,8 @@ github.com/faetools/module-base v0.0.0-20241224010110-7c23f3b7a8aa h1:L6NZB6mSCY
 github.com/faetools/module-base v0.0.0-20241224010110-7c23f3b7a8aa/go.mod h1:isuCmPCxep+pxxYxYwza/fMtTLS71lnsQjypyzrE8Ns=
 github.com/faetools/module-base v0.0.0-20261219232402-6589efe25915 h1:IdeGtR2tyYG7EptdH/wNPJmHZ0R6Kuwp2gcEn6/Z66M=
 github.com/faetools/module-base v0.0.0-20261219232402-6589efe25915/go.mod h1:uzdqwCkGJUpwNRY6fUgZeM5sgRJI+jUMWFtFJ2S5TYo=
+github.com/faetools/module-base v0.0.0-20261220002428-a8296dfdb097 h1:v5ZUI+UHF2qJVEAiCNooe1izROqE5UaTmocII5f+gAw=
+github.com/faetools/module-base v0.0.0-20261220002428-a8296dfdb097/go.mod h1:t8squnwTG72Arfl681IgFMrHSSpNu+iVdz0HPqToPwU=
 github.com/faetools/module-bootstrap-base v0.0.0-20261216210950-e6253a7602b1 h1:Rul6oAP3PuUvEH4I42Mr5rHvhCDsdYXCECVl3Bockac=
 github.com/faetools/module-bootstrap-base v0.0.0-20261216210950-e6253a7602b1/go.mod h1:rkaLW+5xMnKVGZ3U5T6kmh0mUF62FdMn9YIPX/nSjDQ=
 github.com/faetools/module-bootstrap-base v0.0.0-20261219231023-92bfaf5a5202 h1:j4A4kzGQC510dV76ad3LyQ96oyHnOjkgfchVPj/I9Ts=
@@ -100,6 +102,8 @@ github.com/faetools/module-lunr-search v0.0.0-20261219231227-a963480df72f h1:8fi
 github.com/faetools/module-lunr-search v0.0.0-20261219231227-a963480df72f/go.mod h1:osVoYYKW+DOgoj8YoxG4gWZ0dRktJ1iRTMP11pvEW/M=
 github.com/faetools/module-money v0.0.0-20241221194441-642194b47d9f h1:I2uAnfYPvU2QRSX4Zp2v2vFUOYMyAYzr4pQprBM/s2k=
 github.com/faetools/module-money v0.0.0-20241221194441-642194b47d9f/go.mod h1:4Bj4YuO42My/pgl/MlUlpZso7VnJvZ9nVTWrf5R2KtM=
+github.com/faetools/module-money v0.0.0-20261220001730-b46abfecf150 h1:1vXdgREWYQ8FybSf2zOoYA/ye8Uo4RiDDxrzDoJPg5g=
+github.com/faetools/module-money v0.0.0-20261220001730-b46abfecf150/go.mod h1:4Bj4YuO42My/pgl/MlUlpZso7VnJvZ9nVTWrf5R2KtM=
 github.com/faetools/module-pagination v0.0.0-20241224005532-147c35dfae59 h1:HNLcO/16ed1O1vXGXPLSIMeziV2oEbv+ALAXvBEcUfY=
 github.com/faetools/module-pagination v0.0.0-20241224005532-147c35dfae59/go.mod h1:iwmqJE66Er84kzk2gB/568DUGpa9HcPv9gEP07MDq5s=
 github.com/faetools/module-pagination v0.0.0-20261219231000-e6b5d41cd9b3 h1:I4zmS1ichbs2ZTJIcBaL7UNnltLjEtePsXivZGTY/co=
