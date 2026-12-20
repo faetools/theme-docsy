@@ -2,8 +2,8 @@
 
 {{ $tpl := printf "print/page-heading-%s.html" .Page.Type }}
 {{ if templates.Exists (printf "partials/%s" $tpl) }}
-  {{ partial $tpl . }}
+	{{ partial $tpl . }}
 {{ else -}}
-<h1 class="title">{{ .Title }}</h1>
-{{ with .Page.Description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
+	<h1 class="title">{{ .Title }}</h1>
+	{{ with .Page.Description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
 {{ end }}

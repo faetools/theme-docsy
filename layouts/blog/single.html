@@ -3,29 +3,29 @@
 {{- partial "header" . -}}
 
 <div class="container-fluid td-outer">
-    <div class="td-main">
+	<div class="td-main">
 		<div class="row xl:flex-nowrap">
-            <aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
-                {{- partial "sidebar" . -}}
-            </aside>
-            <aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
-                {{- partial "page-meta-links" . -}}
-                {{- partial "toc" . -}}
-                {{- partial "taxonomy_terms_clouds" . -}}
-            </aside>
-            <main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
-                {{/*  {{- with .CurrentSection.OutputFormats.Get "rss" -}}
+			<aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
+				{{- partial "sidebar" . -}}
+			</aside>
+			<aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
+				{{- partial "page-meta-links" . -}}
+				{{- partial "toc" . -}}
+				{{- partial "taxonomy_terms_clouds" . -}}
+			</aside>
+			<main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
+				{{/*  {{- with .CurrentSection.OutputFormats.Get "rss" -}}
                 <a class="td-rss-button" title="RSS" href="{{ .RelPermalink | safeURL }}" target="_blank" rel="noopener">
                     <i class="fa-solid fa-rss" aria-hidden="true"></i>
                 </a>
                 {{- end -}}  */}}
 
-                {{/* Main Block */}}
-                {{ .Render "content" }}
-                {{/* END Main Block */}}
-            </main>
-        </div>
-    </div>
+				{{/* Main Block */}}
+				{{ .Render "content" }}
+				{{/* END Main Block */}}
+			</main>
+		</div>
+	</div>
 
 	{{- partial "footer" . -}}
 </div>

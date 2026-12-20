@@ -2,17 +2,17 @@
 {{- $p := cond (gt (len .Translations) 0) . site.Home -}}
 
 <a class="nav-link td-menu-toggle" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">
-  {{- $p.Language.Params.LanguageName -}}
+	{{- $p.Language.Params.LanguageName -}}
 </a>
 
 <div class="menu">
-  {{- range $p.Translations -}}
-  <a class="menu-item" href="{{ .RelPermalink }}">
-    {{- with $.Language.Params.LanguageName }}
-      {{- T . -}}
-    {{- else }}
-      {{ errorf "languageName not defined for %s" $.Language }}
-    {{- end -}}
-  </a>
-  {{- end -}}
+	{{- range $p.Translations -}}
+		<a class="menu-item" href="{{ .RelPermalink }}">
+			{{- with $.Language.Params.LanguageName }}
+				{{- T . -}}
+			{{- else }}
+				{{ errorf "languageName not defined for %s" $.Language }}
+			{{- end -}}
+		</a>
+	{{- end -}}
 </div>

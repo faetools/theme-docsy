@@ -1,34 +1,36 @@
 {{ $cover := and
-    (.HasShortcode "blocks/cover")
-    (not site.Params.ui.navbar_translucent_over_cover_disable)
+	(.HasShortcode "blocks/cover")
+	(not site.Params.ui.navbar_translucent_over_cover_disable)
 -}}
 
 <nav class="td-navbar navbar navbar-expand js-navbar-scroll
-            {{- if $cover }} td-navbar-cover {{- end }}" data-bs-theme="dark">
+{{- if $cover }} td-navbar-cover {{- end }}" data-bs-theme="dark">
 	<div class="container-fluid flex-column md:flex-row">
 		{{- /* Clickable logo and site title */ -}}
 		<a class="navbar-brand" href="{{ site.Home.RelPermalink }}">
 
 			{{- /* Render the logo in the top left */ -}}
 			{{- if ne site.Params.ui.navbar_logo false -}}
-			{{- with partial "img/logo" site -}}
-			<span class="navbar-brand__logo navbar-logo">
-				{{- if eq .MediaType.SubType "svg" }}
-					{{ ( . | minify).Content | safeHTML -}}
-				{{- else }}
-					{{ partial "img/render" (dict
-						"Image" .
-						"Height" 30
-						"Alt" site.Title) -}}
+				{{- with partial "img/logo" site -}}
+					<span class="navbar-brand__logo navbar-logo">
+						{{- if eq .MediaType.SubType "svg" }}
+							{{ (. | minify).Content | safeHTML -}}
+						{{- else }}
+							{{ partial "img/render" (dict
+								"Image" .
+								"Height" 30
+								"Alt" site.Title
+							)
+							-}}
+						{{- end -}}
+					</span>
 				{{- end -}}
-			</span>
-			{{- end -}}
 			{{- end -}}
 
 			{{- with site.Title -}}
-			<span class="navbar-brand__name">
-				{{- . -}}
-			</span>
+				<span class="navbar-brand__name">
+					{{- . -}}
+				</span>
 			{{- end -}}
 		</a>
 
@@ -36,31 +38,33 @@
 		<div class="td-navbar-nav-scroll md:ms-auto" id="main_navbar">
 			<ul class="navbar-nav">
 				{{- range site.Menus.main -}}
-				<li class="nav-item">
-					{{- $active := or ($p.IsMenuCurrent "main" .) ($p.HasMenuCurrent "main" .) -}}
-					{{- with .Page -}}
-						{{- $active = or $active ($.IsDescendant .) -}}
-					{{- end -}}
+					<li class="nav-item">
+						{{- $active := or ($p.IsMenuCurrent "main" .) ($p.HasMenuCurrent "main" .) -}}
+						{{- with .Page -}}
+							{{- $active = or $active ($.IsDescendant .) -}}
+						{{- end -}}
 
-					{{- $class := "nav-link" | cond $active "nav-link active" }}
+						{{- $class := "nav-link" | cond $active "nav-link active" }}
 
-					{{- partial "a" (dict
-						"Destination" .URL
-						"Text" (printf "%s<span>%s</span>%s" .Pre .Name .Post)
-						"Class" $class) -}}
-				</li>
+						{{- partial "a" (dict
+							"Destination" .URL
+							"Text" (printf "%s<span>%s</span>%s" .Pre .Name .Post)
+							"Class" $class
+						)
+						-}}
+					</li>
 				{{- end -}}
 
 				{{- if site.Params.versions -}}
-				<li class="nav-item d-none lg:d-block">
-					{{ partial "navbar/version-selector" . -}}
-				</li>
+					<li class="nav-item d-none lg:d-block">
+						{{ partial "navbar/version-selector" . -}}
+					</li>
 				{{- end -}}
 
 				{{ if hugo.IsMultilingual -}}
-				<li class="nav-item d-none lg:d-block">
-					{{ partial "navbar/lang-selector" . -}}
-				</li>
+					<li class="nav-item d-none lg:d-block">
+						{{ partial "navbar/lang-selector" . -}}
+					</li>
 				{{- end -}}
 			</ul>
 		</div>

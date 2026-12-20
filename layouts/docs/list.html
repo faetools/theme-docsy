@@ -6,7 +6,7 @@
 	<div class="td-main">
 		<div class="row xl:flex-nowrap">
 			<aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
-           		{{ partial "sidebar.html" . }}
+				{{ partial "sidebar.html" . }}
 			</aside>
 			<aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
 				{{ partial "page-meta-links.html" . }}
@@ -15,7 +15,7 @@
 			</aside>
 			<main class="col-12 md:col-9 xl:col-8 md:ps-5" role="main">
 				{{ partial "version-banner.html" . }}
-            	{{ if not .Site.Params.ui.breadcrumb_disable }}
+				{{ if not .Site.Params.ui.breadcrumb_disable }}
 					{{ partial "breadcrumb.html" . }}
 				{{ end }}
 
@@ -23,7 +23,7 @@
 					<h1>{{ .Title }}</h1>
 
 					{{- with .Description -}}
-					<div class="lead">{{ . | markdownify }}</div>
+						<div class="lead">{{ . | markdownify }}</div>
 					{{- end -}}
 
 					<header class="article-meta">
@@ -42,12 +42,11 @@
 						<br />
 						{{- partial "disqus-comment.html" . -}}
 					{{- end -}}
-					
+
 					{{- partial "page-meta-lastmod.html" . -}}
 				</div>
-    	</main>
-    </div>
-</div>
-{{ partial "footer" . }}
-
+			</main>
+		</div>
+	</div>
+	{{ partial "footer" . }}
 {{ end -}}

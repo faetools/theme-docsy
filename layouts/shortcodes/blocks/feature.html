@@ -3,27 +3,27 @@
 
 <div class="lg:col-4 mb-5 lg:mb-0 text-center">
 	<div class="mb-4 h1">
-  		<i class="{{ if not (or (hasPrefix $icon "fas ") (hasPrefix $icon "fab ")) }}fas {{ end }}{{ $icon }}"></i>
+		<i class="{{ if not (or (hasPrefix $icon "fas ") (hasPrefix $icon "fab ")) }}fas {{ end }}{{ $icon }}"></i>
 	</div>
 	{{ with .Get "title" -}}
-	<h4 class="h3">
-		{{- . | markdownify -}}
-	</h4>
+		<h4 class="h3">
+			{{- . | markdownify -}}
+		</h4>
 	{{- end -}}
 	{{- with .Inner -}}
-	<div class="mb-0">
-		{{- . -}}
-	</div>
+		<div class="mb-0">
+			{{- . -}}
+		</div>
 	{{- end -}}
 	{{- with .Get "url" -}}
-	<p>
-		<a href="{{ . }}">
-		{{- with $url_text -}}
-			{{- $url_text -}}
-		{{- else -}}
-			{{- T "ui_read_more" }}…
-		{{- end -}}
-		</a>
-	</p>
+		<p>
+			<a href="{{ . }}">
+				{{- with $url_text -}}
+					{{- $url_text -}}
+				{{- else -}}
+					{{- T "ui_read_more" }}…
+				{{- end -}}
+			</a>
+		</p>
 	{{- end -}}
 </div>
