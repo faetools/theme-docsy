@@ -19,7 +19,7 @@ endif
 PATH_SEP := $(if $(findstring ;,$(PATH)),;,:)
 export PATH := $(TOOL_BIN)$(PATH_SEP)$(PATH)
 
-.PHONY: all ci ready test fix fmt deps generate verify tools
+.PHONY: all ci ready test fix fmt vet deps generate verify tools
 
 # Everything there is to check.
 all: ci
@@ -28,7 +28,7 @@ all: ci
 ci: ready verify
 
 # After any change. Needs the network only for modules and npm packages not cached yet.
-ready: generate fix fmt test
+ready: generate fix fmt vet test
 
 # Builds the example site, failing at the first warning.
 test:
@@ -41,6 +41,10 @@ fix:
 # Formats the templates, keeping what they render.
 fmt:
 	devtool hugo fmt
+
+# Reports what in the templates Hugo finds only when it renders them.
+vet:
+	devtool hugo vet
 
 # Moves every module to its latest version.
 deps:
