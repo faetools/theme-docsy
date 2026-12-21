@@ -126,7 +126,7 @@
 		<!--
 		Content Security Policy TODO
 		-->
-		{{ if templates.Exists "head/csp" }}
+		{{ if templates.Exists "_partials/head/csp.html" }}
 			{{ partialCached "head/csp" . }}
 		{{ end }}
 
