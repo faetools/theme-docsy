@@ -1,10 +1,10 @@
 {{- /*
 print/content-blog renders the blog post Page in the printable version of its
 section: its title, description, author and date, in the site's
-time_format_blog, which has no default here, and its content, starting a new
-printed page where DoPageBreak. print/content renders it for pages of type
-blog, with its own parameters; unlike print/content, it leaves the title
-unnumbered.
+time_format_blog (default "Monday, January 2 2006", as blog/content), and its
+content, starting a new printed page where DoPageBreak. print/content renders
+it for pages of type blog, with its own parameters; unlike print/content, it
+leaves the title unnumbered.
 
 Page        page.Page
 DoPageBreak bool  optional
@@ -17,7 +17,7 @@ DoPageBreak bool  optional
 		<div class="td-byline mb-4">
 			{{ with .Params.author }}{{ T "post_byline_by" }} <b>{{ . | markdownify }}</b> |{{ end }}
 			{{ if .Date }}
-				<time datetime="{{ .Date.Format "2006-01-02" }}" class="fg-3">{{ .Date.Format .Site.Params.time_format_blog }}</time>
+				<time datetime="{{ .Date.Format "2006-01-02" }}" class="fg-3">{{ .Date.Format (.Site.Params.time_format_blog | default "Monday, January 2 2006") }}</time>
 			{{ end }}
 		</div>
 		{{ .Content }}

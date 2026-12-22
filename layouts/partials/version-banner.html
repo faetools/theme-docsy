@@ -18,8 +18,8 @@ If yes, display a banner. -->
 				documentation is no longer actively maintained. The site that you are
 				currently viewing is an archived snapshot.
 				{{ with $latest_version }}For up-to-date documentation, see the
-					<a href="{{ $latest_version | safeURL }}" target="_blank">latest version</a>.</p>
-				{{ end }}
+					<a href="{{ $latest_version | safeURL }}" target="_blank">latest version</a>.
+				{{- end }}</p>
 		{{ end }}
 	</div>
 {{ end }}

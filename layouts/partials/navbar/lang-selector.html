@@ -2,24 +2,26 @@
 navbar/lang-selector renders a dropdown menu of languages: its toggle shows
 the languageName of the page's language, and its items link directly to the
 page's translations or, where it has none, to those of the home page. Each
-item shows the languageName of the page's own language, translated; where
-that is not set, it is an error.
+item shows the languageName of its translation's language; where that is
+not set, it is an error. Each name is translated into the page's language,
+as module-i18n and the theme's i18n files translate the names of
+languages.
 
 . page.Page
 */ -}}
 {{- $p := cond (gt (len .Translations) 0) . site.Home -}}
 
 <a class="nav-link td-menu-toggle" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">
-	{{- $p.Language.Params.LanguageName -}}
+	{{- T $p.Language.Params.LanguageName -}}
 </a>
 
 <div class="menu">
 	{{- range $p.Translations -}}
 		<a class="menu-item" href="{{ .RelPermalink }}">
-			{{- with $.Language.Params.LanguageName }}
+			{{- with .Language.Params.LanguageName }}
 				{{- T . -}}
 			{{- else }}
-				{{ errorf "languageName not defined for %s" $.Language }}
+				{{ errorf "languageName not defined for %s" .Language }}
 			{{- end -}}
 		</a>
 	{{- end -}}

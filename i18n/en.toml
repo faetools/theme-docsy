@@ -88,3 +88,9 @@ other = "Was this page helpful?"
 other = "Yes"
 [feedback_negative]
 other = "No"
+[English]
+other = "English"
+[Farsi]
+other = "Farsi"
+[Norwegian]
+other = "Norwegian"
