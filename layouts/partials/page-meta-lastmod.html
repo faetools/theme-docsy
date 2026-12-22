@@ -1,4 +1,11 @@
-{{/*  TODO  */}}
+{{/*
+page-meta-lastmod renders when the page was last modified, in the site's
+time_format_default (02.01.2006 by default), and the subject and abbreviated
+hash of the last commit to it, linking to that commit in the site's
+github_repo, where the page has Git info and the site sets github_repo.
+
+. page.Page
+*/}}
 
 {{ if and (.GitInfo) (.Site.Params.github_repo) -}}
 	<div class="fg-3 mt-5 pt-3 border-top">

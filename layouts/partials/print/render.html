@@ -1,3 +1,18 @@
+{{- /*
+print/render renders the printable version of the page's section: a note,
+hidden in print, with links to print it and back to the regular page; the
+heading, from print/page-heading; unless the print.disable_toc param, a
+numbered table of contents of the section's pages and subsections, from
+print/toc-li; the page's content; then each page and subsection, its own
+pages and subsections after it, from print/content.
+
+Pages and subsections go by weight, without those that set no_print. In each
+section, each starts a new printed page but the first, which starts one only
+where the section's own content runs over the site's
+print.section_break_wordcount words (default 50).
+
+. page.Page
+*/ -}}
 {{ define "recurse-toc" }}
 {{ $s := .section }}
 {{ $psid := .psid }}

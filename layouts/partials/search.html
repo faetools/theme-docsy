@@ -1,3 +1,10 @@
+{{- /*
+search renders the theme's offline search box, in place of the one of
+module-lunr-search: a search input that tells the offline search script
+where the site's search index is, the home page's JSON output, and how many
+results to show at most, the site's offlineSearchMaxResults (default 10).
+Where the home page has no JSON output, the build fails.
+*/ -}}
 {{ $idx := index (where site.Home.AlternativeOutputFormats "MediaType.SubType" "json") 0 -}}
 {{- if not $idx -}}
 	{{ errorf "search: index.json not found" }}

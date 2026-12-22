@@ -1,4 +1,12 @@
-{{- /* Link directly to translation of the page or the home page */ -}}
+{{- /*
+navbar/lang-selector renders a dropdown menu of languages: its toggle shows
+the languageName of the page's language, and its items link directly to the
+page's translations or, where it has none, to those of the home page. Each
+item shows the languageName of the page's own language, translated; where
+that is not set, it is an error.
+
+. page.Page
+*/ -}}
 {{- $p := cond (gt (len .Translations) 0) . site.Home -}}
 
 <a class="nav-link td-menu-toggle" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">

@@ -1,4 +1,13 @@
-{{/*  TODO  */}}
+{{/*
+section-index renders the pages directly under the page, by weight, without
+those of type search or that set hide_summary: nothing where the page sets
+no_list or has none, a list of links where it sets simple_list, else each
+page's title, as a link, with its description. A link goes to the page's
+manualLink or manualLinkRelref where it sets one, with its manualLinkTitle
+and manualLinkTarget.
+
+. page.Page
+*/}}
 
 <div class="section-index">
 	{{ $parent := .Page }}

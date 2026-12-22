@@ -1,3 +1,14 @@
+{{- /*
+print/content-blog renders the blog post Page in the printable version of its
+section: its title, description, author and date, in the site's
+time_format_blog, which has no default here, and its content, starting a new
+printed page where DoPageBreak. print/content renders it for pages of type
+blog, with its own parameters; unlike print/content, it leaves the title
+unnumbered.
+
+Page        page.Page
+DoPageBreak bool  optional
+*/ -}}
 {{ $break := cond .DoPageBreak "page-break-before: always" "" }}
 {{ with .Page }}
 	<div class="td-content" style="{{ $break }}">

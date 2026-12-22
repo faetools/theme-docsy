@@ -1,4 +1,14 @@
-{{/*  TODO  */}}
+{{/*
+print/content renders Page in the printable version of its section: where
+there is a partial print/content-TYPE for the page's type, that partial,
+given the same parameters; else, starting a new printed page where
+DoPageBreak, the page's title, numbered PageNum, its description and its
+content.
+
+Page        page.Page
+PageNum     string
+DoPageBreak bool  optional
+*/}}
 
 {{ $tpl := printf "print/content-%s.html" .Page.Type }}
 

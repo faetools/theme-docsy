@@ -1,3 +1,12 @@
+{{- /*
+render-codeblock-chem renders a chem code block as a chemical formula for
+KaTeX's mhchem extension to typeset: its content, unescaped, between the
+display delimiters of the site's katex.options (the first pair with display
+true, else $$), in a div of class chem. It sets hasmhchem in the page's
+Store.
+
+. hooks.CodeblockContext
+*/ -}}
 {{ .Page.Store.Set "hasmhchem" true -}}
 
 {{/* set default delimiters */ -}}

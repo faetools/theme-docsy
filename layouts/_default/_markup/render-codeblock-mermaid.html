@@ -1,3 +1,10 @@
+{{- /*
+render-codeblock-mermaid renders a mermaid code block as a diagram for
+Mermaid to draw: its content, escaped, in a pre of class mermaid. It sets
+hasmermaid in the page's Store.
+
+. hooks.CodeblockContext
+*/ -}}
 {{ .Page.Store.Set "hasmermaid" true -}}
 
 <pre class="mermaid">

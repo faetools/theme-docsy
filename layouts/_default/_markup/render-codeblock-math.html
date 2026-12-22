@@ -1,3 +1,11 @@
+{{- /*
+render-codeblock-math renders a math code block as an equation for KaTeX to
+typeset: its content, unescaped, between the display delimiters of the
+site's katex.options (the first pair with display true, else $$), in a div
+of class math. It sets hasKaTeX in the page's Store.
+
+. hooks.CodeblockContext
+*/ -}}
 {{ .Page.Store.Set "hasKaTeX" true -}}
 
 {{/* set default delimiters */ -}}

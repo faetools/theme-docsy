@@ -1,4 +1,11 @@
-{{/*  TODO  */}}
+{{/*
+taxonomy_terms_article renders the terms of the taxonomy taxo that the page
+context has, each linking to its term page, under the taxonomy's name, or
+nothing where it has none.
+
+context page.Page
+taxo    string
+*/}}
 
 {{ $context := .context -}}
 {{ $taxo := .taxo -}}
