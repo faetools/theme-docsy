@@ -1,6 +1,12 @@
-<!---
-This partial returns the featured image of a page.
---->
+{{/*
+img/featured returns the featured image of a page, the first image its
+featuredMedia or featured parameter names, as a map of the original, of
+default, facebook and twitter, each compressed for where it is shown, and of
+alt, its name made readable.
+
+.       page.Page
+returns map[string]any
+*/}}
 
 <!--
 Collect all featured media.

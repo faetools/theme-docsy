@@ -1,13 +1,13 @@
 {{/*
-  Purpose: Find an image by image name and return the image object.
+img/find returns the image ImageName names: a resource of Page, of the site's
+assets where Page is the home page, or of one of Page's translations, or,
+where ImageName is a URL, the image there. Where there is none, it returns
+nil and warns, unless IgnoreErrors.
 
-  Input Parameters:
-    - Page (required): The current page context.
-    - ImageName (required): The name of the image to find.
-	- IgnoreErrors (optional): If not set to true, will give a warning if the image was not found.
-
-  Output:
-    Returns an image object representing the found image.
+Page         page.Page
+ImageName    string
+IgnoreErrors bool       optional
+returns      resource.Resource
 */}}
 
 {{/* Required Parameters Check */}}

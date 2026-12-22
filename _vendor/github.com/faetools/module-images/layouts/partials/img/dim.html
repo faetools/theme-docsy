@@ -1,15 +1,17 @@
 {{/*
-  Purpose: Calculate the ideal dimensions for an image.
+img/dim returns the dimensions to show an image at, given alone or as Image,
+as a map of Width, Height and String, as "300x200". Without Width and Height,
+it shrinks the image to fit MaxWidth, 1500 by default, and MaxHeight, 900 by
+default, and never enlarges it. With both, it takes each unless the image is
+smaller. With one, it works out the other by the image's ratio. For an SVG or
+an ICO it returns an empty map, and fails where Width or Height is given.
 
-  Input Parameters:
-    - Image (required): The image object. Must have the properties Width and Height. May be the only input parameter.
-	- Width (optional): The desired image width. If not set, defaults to the width of the image or maximum possible width.
-	- Height (optional): The desired image height. If not set, defaults to the height of the image or maximum possible height.
-	- MaxWidth (optional): The maximum image width. If not set, defaults to 1500.
-	- MaxHeight (optional): The maximum image height. If not set, defaults to 900.
-
-  Output:
-    Returns the calculated dimensions as a dictionary with keys Width, Height, String (equal to "{Width}x{Height}").
+Image     resource.Resource
+Width     any  optional
+Height    any  optional
+MaxWidth  int  optional
+MaxHeight int  optional
+returns   map[string]any
 */}}
 
 {{/*

@@ -1,17 +1,18 @@
 {{/*
-  Purpose: Performs a step in the compression of an image.
+img/compress-step fills Image to Dimensions at Quality, in Format, and, calling
+itself with each new bound, narrows MinQuality and MaxQuality down to the best
+quality that keeps the image within MaxFileSize bytes. Compressed is the best
+image so far, which it passes itself.
 
-  Input Parameters:
-    - Image (required): The original image object.
-	- Dimensions (required): The desired image dimensions.
-	- Quality (required): The desired image quality.
-	- Format (required): The desired image format.
-	- MaxFileSize (required): The maximum file size in bytes.
-	- MinQuality (required): The minimum quality to use.
-	- MaxQuality (required): The maximum quality to use.
-
-  Output:
-    Returns the compressed image.
+Image       images.ImageResource
+Dimensions  map[string]any
+Quality     int
+Format      string
+MaxFileSize int
+MinQuality  int
+MaxQuality  int
+Compressed  images.ImageResource  optional
+returns     images.ImageResource
 */}}
 
 {{/* Required Parameters Checks */}}
