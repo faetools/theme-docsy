@@ -5,4 +5,4 @@
 
 ## Additional Information
 
-- [**Template Reference**](docs/reference.md): the partials and render hooks, as their contracts document them.
+- [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
