@@ -1,4 +1,13 @@
+{{- /*
+scripts renders nothing for now: the scripts it has for the page, for KaTeX
+and mhchem, Mermaid, Markmap and PlantUML where the site or page needs them,
+the theme's bundled JavaScript with Bootstrap and search, Prism or
+click-to-copy, Algolia DocSearch, tab persistence and the hooks/body-end
+partial, are switched off. It defines the template algolia/scripts, which
+loads DocSearch for the Algolia settings it is given.
 
+. page.Page
+*/}}
 {{ if false }}
 	{{ $needKaTeX := or .Site.Params.katex.enable .Params.math .Params.chem -}}
 	{{ $needmhchem := or .Site.Params.katex.mhchem.enable .Params.chem -}}

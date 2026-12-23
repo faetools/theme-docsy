@@ -1,4 +1,12 @@
-{{/* The "active" toggle here may delay rendering, so we only cache this side bar menu for bigger sites. */ -}}
+{{- /*
+sidebar renders the page's section navigation, sidebar-tree. As marking the
+active page there may delay rendering, it is meant to cache the tree per
+first section for bigger sites, with ui.sidebar_cache_limit pages or more
+(default 2000), and mark the active page with a script; but caching is not
+implemented yet, and there it fails the build.
+
+. page.Page
+*/ -}}
 {{ $sidebarCacheLimit := .Site.Params.ui.sidebar_cache_limit | default 2000 -}}
 {{ $shouldCache := ge (len .Site.Pages) $sidebarCacheLimit -}}
 {{ $sidebarCacheTypeRoot := .Site.Params.ui.sidebar_cache_type_root | default false -}}

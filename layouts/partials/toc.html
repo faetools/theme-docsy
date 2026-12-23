@@ -1,4 +1,9 @@
-{{/*  TODO  */}}
+{{/*
+toc renders the page's table of contents, unless the page sets notoc or the
+table is empty.
+
+. page.Page
+*/}}
 
 {{ if not .Params.notoc -}}
 	{{ with .TableOfContents -}}

@@ -1,3 +1,11 @@
+{{- /*
+footer renders the site's footer: the icons of the site's links.user and of
+links.developer, left and right, and, between them on wider screens, the
+site's copyright with the current year, a link to its privacy_policy, and,
+unless ui.footer_about_disable, a link to its about page where it has one.
+
+. page.Page
+*/ -}}
 {{ $links := .Site.Params.links -}}
 
 <footer class="td-footer row print:d-none">

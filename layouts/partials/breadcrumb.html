@@ -1,4 +1,12 @@
-{{/*  TODO  */}}
+{{/*
+breadcrumb renders the breadcrumb trail of a page: a link to each of its
+ancestors below the home page, then to the page itself, marked as the
+current page. The home page heads the trail only where the page's parents do
+not lead to it. Where the page's parent is the home page, or it has none,
+the trail has the class td-breadcrumbs__single.
+
+. page.Page
+*/}}
 
 {{ $isSingle := true -}}
 {{ with .Parent -}}

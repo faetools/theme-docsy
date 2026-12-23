@@ -1,1 +1,8 @@
+{{- /*
+html/class returns the classes of the html tag of a page: no-js, the class
+the theme's print and swagger base layouts give it too. It does not read the
+page the base layout gives it.
+
+returns []string
+*/ -}}
 {{ return (slice "no-js") }}

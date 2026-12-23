@@ -1,4 +1,13 @@
-{{- /* TODO: this should be a menu  */ -}}
+{{- /*
+navbar/version-selector renders a dropdown menu of the site's versions: its
+toggle shows the site's version_menu, and an item for each of its versions
+shows the version and links to its url, followed by the page's path where
+the site sets version_menu_pagelinks.
+
+TODO: this should be a menu.
+
+. page.Page
+*/ -}}
 <a class="nav-link td-menu-toggle" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">
 	{{- site.Params.version_menu -}}
 </a>

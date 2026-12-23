@@ -1,4 +1,15 @@
-{{/* We are returning the page kind so that we can target pages with CSS based on kind. */}}
+{{/*
+body/class returns the classes of the body tag of a page, so that CSS can
+target pages by kind and more: td-KIND, or not-found for the 404 page, as
+CSS cannot target the class 404; then, where the page has a slug, td-SLUG
+and KIND-SLUG, else td-home for the home page, td-PLURAL for a taxonomy, and
+td-PLURAL and td-TERM for a term; then the classes of the page's body_class
+parameter. A page without a slug of a kind other than these, page and
+section is an error.
+
+.       page.Page
+returns []string
+*/}}
 
 {{/* We cannot target css class "404", so use "not-found" instead. */}}
 {{ $kind := .Kind | printf "td-%s" | cond (eq .Kind "404") "not-found" }}

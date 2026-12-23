@@ -3,5 +3,9 @@ Est. reading time:
 minutes:
   one: minutt
   other: minutter
+English:
+  other: Engelsk
+Farsi:
+  other: Persisk
 Norwegian:
   other: Norsk

@@ -1,4 +1,24 @@
-{{- /* We cache this partial for bigger sites and set the active class client side. */ -}}
+{{- /*
+sidebar-tree renders the page's section navigation: the tree of sections and
+pages, by weight, from the home page where it is of type docs and the page
+does not set toc_root, else from the page's first section, with the page and
+the path to it marked active; above it, the language selector where the
+site has translations, and a button that toggles the tree on small screens.
+
+Under each section it lists at most the site's ui.sidebar_menu_truncate
+pages (default 50), without those that set toc_hide, and links each to its
+manualLink or manualLinkRelref where set. Where ui.sidebar_menu_compact, it
+collapses all but the first ui.ul_show levels under the root (default 1) and
+the entries around the page; where ui.sidebar_menu_foldable, every section
+below the root folds instead, open on the path to the page.
+
+It is meant to be cached for bigger sites, with ui.sidebar_cache_limit pages
+or more (default 2000), and to have the active class set client side, but
+there it fails the build, as that case is untested. Its search box is
+switched off.
+
+. page.Page
+*/ -}}
 {{- $sidebarCacheLimit := .Site.Params.ui.sidebar_cache_limit | default 2000 -}}
 {{- $shouldDelayActive := ge (len .Site.Pages) $sidebarCacheLimit -}}
 

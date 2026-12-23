@@ -1,18 +1,15 @@
-{{ .Page.Store.Set "hasKaTeX" true -}}
+{{- /*
+render-codeblock-math renders a math code block as a display equation:
+transform.ToMath typesets its content, LaTeX, at build time as MathML, which
+browsers render without a script or style sheet, in a div of class math. A
+block KaTeX cannot typeset fails the build, naming the block's position.
 
-{{/* set default delimiters */ -}}
-{{ $delimiter_left := "$$" -}}
-{{ $delimiter_right := "$$" -}}
-
-{{/* override delimiters if set in config file */ -}}
-{{ with $.Page.Site.Params.katex.options.delimiters -}}
-	{{ range first 1 (where . "display" true) -}}
-		{{ $delimiter_left = index . "left" -}}
-		{{ $delimiter_right = index . "right" -}}
-	{{ end -}}
-{{ end -}}
-
-{{/* output of equation */}}
-<div class="math">{{ $delimiter_left -}}
-	{{ .Inner | safeHTML -}}
-	{{ $delimiter_right }}</div>{{ "" -}}
+. hooks.CodeblockContext
+*/ -}}
+{{- with try (transform.ToMath .Inner (dict "displayMode" true)) }}
+	{{- with .Err }}
+		{{- errorf "%s: math block: %s" $.Position . }}
+	{{- else -}}
+		<div class="math">{{ .Value }}</div>
+	{{- end }}
+{{- end -}}
