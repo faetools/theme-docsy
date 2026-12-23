@@ -1,3 +1,27 @@
+{{- /*
+figure renders the image src, as img/render finds it on the page and renders
+it, in a figure with id and class, linked to link, with target and rel,
+where given. Its caption holds title, as a heading, then caption, as
+Markdown, linked to captionlink, and attr, the attribution, as Markdown,
+linked to attrlink. Its alt text is alt, else caption as plain text, else
+title.
+
+src          string
+id           string  optional
+class        string  optional
+alt          string  optional
+title        string  optional
+caption      string  optional
+captionlink  string  optional
+attr         string  optional
+attrlink     string  optional
+link         string  optional
+target       string  optional
+rel          string  optional
+width        int     optional
+height       int     optional
+isBlock      bool    optional
+*/ -}}
 <!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html)
 -->
 <figure

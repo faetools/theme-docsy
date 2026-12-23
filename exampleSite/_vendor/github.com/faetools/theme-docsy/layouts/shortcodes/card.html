@@ -1,3 +1,17 @@
+{{- /*
+card renders a Bootstrap card with header, title, subtitle and footer, each
+as Markdown, around Inner: highlighted as lang, with the highlight options,
+where code is true, else in a paragraph.
+
+header     string         optional
+title      string         optional
+subtitle   string         optional
+footer     string         optional
+code       bool           optional
+lang       string         optional
+highlight  string         optional
+inner      template.HTML  optional
+*/ -}}
 {{/* Check parameter type */ -}}
 {{ $code := false -}}
 {{ with .Get "code" -}}

@@ -1,3 +1,21 @@
+{{- /*
+formspree renders a form that sends its fields to the Formspree form id,
+with the page's permalink, the page's language where the site is
+multilingual, and a hidden field that catches spam bots. Inner, without a
+code fence around it, is the form's fields, as HTML; without Inner, they
+are a name, an email address and a message, with name-label and
+email-label as labels, and name-placeholder, email-placeholder and
+message-placeholder as placeholders. It fails without id and warns where
+Inner does not start with a tag.
+
+0 id                 string
+name-label           string         optional
+name-placeholder     string         optional
+email-label          string         optional
+email-placeholder    string         optional
+message-placeholder  string         optional
+inner                template.HTML  optional
+*/ -}}
 {{- $id := .Get 0 | default (.Get "id") -}}
 {{- if not $id -}}
 	{{- errorf "id is required for shortcode %s on %s" .Name .Page.Page -}}

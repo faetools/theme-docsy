@@ -1,3 +1,16 @@
+{{- /*
+money writes amount in currency, as money/string writes it, followed by the
+amount converted to the site's target currency, params.money.target, USD by
+default, in parentheses, or, where replace is true, the converted amount
+alone, in a span for the module's script to convert again in the reader's
+browser. It converts with params.money.rates, else the latest rates from
+Open Exchange Rates, and fails without either, or without a rate for either
+currency.
+
+0 amount    float64
+1 currency  string
+replace     bool     optional
+*/ -}}
 {{- $base_amount := .Get "amount" | default (.Get 0) | float -}}
 {{- $base := .Get "currency" | default (.Get 1) -}}
 {{- $replace := .Get "replace" -}}

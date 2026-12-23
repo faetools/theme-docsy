@@ -1,3 +1,17 @@
+{{- /*
+paypal/button-subscription renders a PayPal button that subscribes to the
+plan id, loading PayPal's SDK once per page with the client ID in
+params.paypal.clientID, else in sandbox mode, with a warning. shape, color,
+layout and label style the button, as PayPal names its options: rect, blue,
+horizontal and paypal by default. It fails without id, or where PayPal does
+not serve its SDK for the client ID.
+
+0 id    string
+shape   string  optional
+color   string  optional
+layout  string  optional
+label   string  optional
+*/ -}}
 {{ $id := .Get 0 | default (.Get "id") }}
 {{ $clientID := .Site.Params.PayPal.ClientID | default "sb" }}
 

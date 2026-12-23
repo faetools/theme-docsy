@@ -1,3 +1,22 @@
+{{- /*
+tabpane renders the tabs that the tab calls in Inner add, as Bootstrap's
+nav tabs, the first one enabled active: each one's content highlighted as
+its lang, else lang, else its header where langEqualsHeader is true, with
+its highlight options, else highlight, unless text is true for it or the
+pane. right pushes the tabs to the right. persist is what keeps the
+reader's choice of tab across pages: header, lang or disabled, by default
+header where text is true or lang is given, else lang. persistLang false is
+a deprecated way to disable that.
+
+langEqualsHeader  bool           optional
+lang              string         optional
+highlight         string         optional
+text              bool           optional
+right             bool           optional
+persist           string         optional
+persistLang       bool           optional
+inner             template.HTML
+*/ -}}
 {{/* Check parameter types */ -}}
 
 {{ $tpPersistAttrName := "data-td-tp-persist" -}}

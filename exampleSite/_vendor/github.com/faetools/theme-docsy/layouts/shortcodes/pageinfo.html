@@ -1,3 +1,9 @@
+{{- /*
+pageinfo renders Inner in a box of color, primary by default.
+
+color  string         optional
+inner  template.HTML
+*/ -}}
 {{ $_hugo_config := `{ "version": 1 }` }}
 {{ $color := .Get "color" | default "primary" }}
 <div class="pageinfo pageinfo-{{ $color }}">

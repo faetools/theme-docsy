@@ -1,3 +1,15 @@
+{{- /*
+readfile renders the file at file, which, unless it starts with a slash, is
+in the page's folder: highlighted as lang where code is true, else as
+Markdown on the page. It adds 1 to the page's Ordinal store, for the
+shortcode around it. It fails where the file is missing, unless draft is
+true: then it says so on the page, in red.
+
+0 file  string
+code    bool    optional
+lang    string  optional
+draft   bool    optional
+*/ -}}
 {{/* Store ordinal, to be retrieved by parent element */}}
 {{ if ge hugo.Version "0.93.0" }}
 	{{ .Page.Store.Add "Ordinal" 1 }}
@@ -26,14 +38,14 @@ path */}}
 Throw a compile error or print an error on the page if the file is not found */}}
 
 {{ if fileExists ($.Scratch.Get "filepath") }}
-	{{ if eq (.Get "code") "true" }}
+	{{ if .Get "code" }}
 		{{- highlight ($.Scratch.Get "filepath" | readFile | htmlUnescape | safeHTML)
 			(.Get "lang") ""
 		-}}
 	{{ else }}
 		{{- $.Scratch.Get "filepath" | os.ReadFile | .Page.RenderString | safeHTML -}}
 	{{ end }}
-{{ else if eq (.Get "draft") "true" }}
+{{ else if .Get "draft" }}
 	<p style="color: #D74848"><b><i>The file <code>{{ $.Scratch.Get "filepath" }}</code> was not found.</i></b></p>
 {{ else }}{{- errorf "Shortcode %q: file %q not found at %s" .Name ($.Scratch.Get "filepath") .Position -}}
 {{ end }}

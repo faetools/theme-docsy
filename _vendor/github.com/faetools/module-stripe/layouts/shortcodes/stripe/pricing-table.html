@@ -1,3 +1,12 @@
+{{- /*
+stripe/pricing-table renders the Stripe pricing table id with the
+publishable-key, as the stripe/pricing-table partial renders it, and fails
+without either. pricing-table-id is another name for id.
+
+0 id              string  optional
+1 publishable-key string  optional
+pricing-table-id  string  optional
+*/ -}}
 {{- $id := .Get 0 | default (.Get "id") | default (.Get "pricing-table-id") -}}
 {{- $key := .Get 1 | default (.Get "publishable-key") -}}
 

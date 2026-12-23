@@ -1,3 +1,15 @@
+{{- /*
+blocks/feature renders a feature: the Font Awesome icon, fa-lightbulb by
+default, in the solid style unless it starts with fas or fab, then title, as
+Markdown, Inner, where given, and a link to url, where given, with url_text
+as its text, else ui_read_more translated.
+
+icon      string         optional
+title     string         optional
+url       string         optional
+url_text  string         optional
+inner     template.HTML  optional
+*/ -}}
 {{- $icon := .Get "icon" | default "fa-lightbulb" -}}
 {{- $url_text := .Get "url_text" -}}
 

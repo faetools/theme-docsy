@@ -1,6 +1,15 @@
-{{- $file := .Get 0 -}}
+{{- /*
+redoc renders the OpenAPI definition at src, a URL, else a path from the
+page's folder or, where no file is there, from the site's root, with Redoc,
+loaded from its CDN, and a button back to the top. options adds attributes
+to the redoc element.
+
+0 src      string
+1 options  string  optional
+*/ -}}
+{{- $file := .Get 0 | default (.Get "src") -}}
 {{- $url := "" -}}
-{{- $otheroptions := .Get 1 -}}
+{{- $otheroptions := .Get 1 | default (.Get "options") -}}
 
 {{ if hasPrefix $file "http" }}
 	{{- $url = $file -}}

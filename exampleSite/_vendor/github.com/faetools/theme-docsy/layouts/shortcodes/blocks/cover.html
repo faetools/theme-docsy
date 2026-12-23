@@ -1,3 +1,20 @@
+{{- /*
+blocks/cover renders a cover block of height, max by default, one of auto,
+min, med, max and full, on a background of color, dark by default, with
+title and subtitle as headings and byline below. Inner gives the rest: a
+picture becomes the cover's background, a list of links its buttons, and
+each paragraph a lead paragraph. It fails for two pictures. image_anchor and
+logo_anchor are read but not used.
+
+height        string         optional
+color         string         optional
+title         string         optional
+subtitle      string         optional
+byline        string         optional
+image_anchor  string         optional
+logo_anchor   string         optional
+inner         template.HTML
+*/ -}}
 {{- $blockID := printf "td-cover-block-%d" .Ordinal -}}
 
 {{- /* Height can be one of: auto, min, med, max, full. */ -}}

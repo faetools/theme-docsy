@@ -1,3 +1,9 @@
+{{- /*
+swaggerui renders the OpenAPI definition at src, relative to the site, with
+Swagger UI, once the window loads.
+
+src string
+*/ -}}
 {{ $original := .Get "src" }}
 <div id="docsy_swagger_ui"></div>
 <script>
