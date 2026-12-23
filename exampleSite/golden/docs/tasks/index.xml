@@ -1,0 +1,32 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Goldydocs – Core Tasks</title>
+		<link>https://example.org/docs/tasks/</link>
+		<description>Recent content in Core Tasks on Goldydocs</description>
+		<generator>Hugo -- gohugo.io</generator>
+			<language>en</language>
+			<lastBuildDate>Thu, 05 Jan 2017 00:00:00 +0000</lastBuildDate>
+			<atom:link href="https://example.org/docs/tasks/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Docs: Bed and Chair Metrics</title>
+				<link>https://example.org/docs/tasks/beds/</link>
+				<pubDate>Thu, 05 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://example.org/docs/tasks/beds/</guid>
+				<description>
+					&lt;p&gt;A short page, so the docs navigation and section lists have something to show. The example page under Getting Started shows what a page can hold.&lt;/p&gt;
+				</description>
+			</item>
+			<item>
+				<title>Docs: Working with Ponycopters</title>
+				<link>https://example.org/docs/tasks/ponycopters/</link>
+				<pubDate>Thu, 05 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://example.org/docs/tasks/ponycopters/</guid>
+				<description>
+&lt;div class=&#34;pageinfo pageinfo-primary&#34;&gt;
+	&lt;p&gt;This is a placeholder page. Replace it with your own content.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;This is the section landing page.&lt;/p&gt;
+				</description>
+			</item>
+	</channel>
+</rss>
