@@ -74,6 +74,8 @@ github.com/faetools/module-base v0.0.0-20261223172732-e0d4aced6cd5 h1:Ff5n2BlHDa
 github.com/faetools/module-base v0.0.0-20261223172732-e0d4aced6cd5/go.mod h1:1c7DeGOlabdBa+lXaTqI1z3htr7+MGGNyLUbVOX55yw=
 github.com/faetools/module-base v0.0.0-20261223184552-198cf2a04484 h1:2hhdIplemGutmrIE3qXE2iKlV9Ll+jh1h+UlyB/FPTA=
 github.com/faetools/module-base v0.0.0-20261223184552-198cf2a04484/go.mod h1:Su8vjKVLT29cSNYqC/CLua8/n66ZuzUPPQAepsJ9NsA=
+github.com/faetools/module-base v0.0.0-20261223194031-556ef78b06d1 h1:VkuFzB5Om+Q1MF/iOPia/B6mM+rkBJSjxbHcHgBKez8=
+github.com/faetools/module-base v0.0.0-20261223194031-556ef78b06d1/go.mod h1:O0zPSsdUlJHImhcS05Z9FCb7GghrjPX9/fRd1KGU7ck=
 github.com/faetools/module-bootstrap-base v0.0.0-20261216210950-e6253a7602b1 h1:Rul6oAP3PuUvEH4I42Mr5rHvhCDsdYXCECVl3Bockac=
 github.com/faetools/module-bootstrap-base v0.0.0-20261216210950-e6253a7602b1/go.mod h1:rkaLW+5xMnKVGZ3U5T6kmh0mUF62FdMn9YIPX/nSjDQ=
 github.com/faetools/module-bootstrap-base v0.0.0-20261219231023-92bfaf5a5202 h1:j4A4kzGQC510dV76ad3LyQ96oyHnOjkgfchVPj/I9Ts=
@@ -296,6 +298,8 @@ github.com/faetools/module-giphy v0.0.0-20261223154523-3bb51effa770 h1:CLkBPXQ2w
 github.com/faetools/module-giphy v0.0.0-20261223154523-3bb51effa770/go.mod h1:S0OQK6GkleuqtuZ+Q3EaLrPxwl+qpGeSCK0VGTMD2kg=
 github.com/faetools/module-giphy v0.0.0-20261223182416-908b082aff19 h1:lzWokaN3/bJe1C6bhkKykvfcom0Y/FnXMdlmY7m7GaA=
 github.com/faetools/module-giphy v0.0.0-20261223182416-908b082aff19/go.mod h1:ljI/yfrk/No3YEL59bKtyJ1vKycFoijUBfj5c+gbGgI=
+github.com/faetools/module-giphy v0.0.0-20261223193906-0432cd9b7ceb h1:n+h5U925tir84x1Igv/Jf4KczVQbQUpWy9yMjjpq3T8=
+github.com/faetools/module-giphy v0.0.0-20261223193906-0432cd9b7ceb/go.mod h1:ljI/yfrk/No3YEL59bKtyJ1vKycFoijUBfj5c+gbGgI=
 github.com/faetools/module-gtm v0.0.0-20261216203526-686f2584493a h1:Vt5TUDzLCTUg5M7hE2PCG8/MIhZ0AJQQLO3MNfxMzaA=
 github.com/faetools/module-gtm v0.0.0-20261216203526-686f2584493a/go.mod h1:1Uve3aUYDJxyVP0pB0SeMVGzka/2yzcfNtW9lsnrMeA=
 github.com/faetools/module-gtm v0.0.0-20261219050401-a4fe576b374f h1:8NIuQaPptLH8UXHovH4jawZ47aUYzPHk8VJaOGsnoOc=
@@ -702,6 +706,8 @@ github.com/faetools/module-stripe v0.0.0-20261223153749-db08d5f6b629 h1:HVkMkhY8
 github.com/faetools/module-stripe v0.0.0-20261223153749-db08d5f6b629/go.mod h1:OyhvKYxP6cf9wELOjSfm5hH2UeD+vTCkpysPUQHgCEY=
 github.com/faetools/module-stripe v0.0.0-20261223181738-3feb145774ce h1:LpcIM0Y8z3I9jJJ+29tnoTVl0XBQbU2Z8iQtVcmFUmY=
 github.com/faetools/module-stripe v0.0.0-20261223181738-3feb145774ce/go.mod h1:OyhvKYxP6cf9wELOjSfm5hH2UeD+vTCkpysPUQHgCEY=
+github.com/faetools/module-stripe v0.0.0-20261223193851-026cde2b9735 h1:NiKXoo+dvc8eokkEyragsqcAjZWoKT3qFaUHL9KzicU=
+github.com/faetools/module-stripe v0.0.0-20261223193851-026cde2b9735/go.mod h1:OyhvKYxP6cf9wELOjSfm5hH2UeD+vTCkpysPUQHgCEY=
 github.com/faetools/module-toc v0.0.0-20261216203525-68ee04d36908 h1:oat7XLr0i/dIhwkCF0cL/dHVix89TPvS7+ueSzANqY4=
 github.com/faetools/module-toc v0.0.0-20261216203525-68ee04d36908/go.mod h1:C7BAsedLwMB61YyXsdUCP0m6ADV0OS1iDeTSDZfYu6I=
 github.com/faetools/module-toc v0.0.0-20261219050358-06af767fab92 h1:4SJ+sgxEhbKU07nc8qyGPDUe1MjI9a4QdR5or9lLLgo=

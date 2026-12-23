@@ -1,5 +1,5 @@
 # github.com/faetools/theme-docsy v0.0.0-20261216105658-83214bd001e7
-# github.com/faetools/module-base v0.0.0-20261223184552-198cf2a04484
+# github.com/faetools/module-base v0.0.0-20261223194031-556ef78b06d1
 # github.com/faetools/module-head v0.0.0-20261223183422-16ba7a3a38ed
 # github.com/faetools/module-katex v0.0.0-20261223182010-55ca3cda1ad1
 # github.com/faetools/module-css-bundler v0.0.0-20261223181843-895ea5ddcbf2
@@ -15,9 +15,9 @@
 # github.com/faetools/module-color v0.0.0-20261223181927-b52c87bc4e37
 # github.com/faetools/module-callout v0.0.0-20261223182435-43891b6cea8c
 # github.com/faetools/module-toc v0.0.0-20261223181733-ede2b3e6223d
-# github.com/faetools/module-giphy v0.0.0-20261223182416-908b082aff19
+# github.com/faetools/module-giphy v0.0.0-20261223193906-0432cd9b7ceb
 # github.com/faetools/module-formspree v0.0.0-20261223181935-02619d113714
-# github.com/faetools/module-stripe v0.0.0-20261223181738-3feb145774ce
+# github.com/faetools/module-stripe v0.0.0-20261223193851-026cde2b9735
 # github.com/faetools/module-paypal v0.0.0-20261223181721-13b3cc228c2a
 # github.com/faetools/module-columns v0.0.0-20261223181958-1117283a0cdb
 # github.com/faetools/module-toggle v0.0.0-20261223182011-e18a06f08c58
