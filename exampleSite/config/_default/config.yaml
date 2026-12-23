@@ -107,15 +107,6 @@ languages:
       description: A Docsy example site
       languageName: English
       locale: en_US
-  'no':
-    contentDir: content/no
-    params:
-      title: Goldydocs
-      description: Docsy er operativsystem for skyen
-      languageName: Norwegian
-      locale: nb_NO
-      time_format_default: '02.01.2006'
-      time_format_blog: '02.01.2006'
   fa:
     params:
       title: اسناد گلدی
