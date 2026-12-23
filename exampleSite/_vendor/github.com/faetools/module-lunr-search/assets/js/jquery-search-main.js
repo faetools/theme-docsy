@@ -93,4 +93,18 @@ $(document).ready(function () {
 			location.href = item.getAttribute('data-uri');
 		}
 	});
+
+	/* the clear icon empties its search box and hides the search results */
+	$("[data-search-clear]").on("click", function () {
+		var input = $(this).closest(".searchbox").find("[data-search-input]").get(0);
+		if (!input) return;
+		input.value = "";
+		/* autoComplete keeps the last term and the results container on the input */
+		input.last_val = "";
+		if (input.sc) {
+			input.sc.innerHTML = "";
+			input.sc.style.display = "none";
+		}
+		input.focus();
+	});
 });

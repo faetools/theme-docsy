@@ -1,4 +1,15 @@
-{{/* Create parent nodes */}}
+{{/*
+html-node/wrap returns the nodes it is given with their parent nodes made:
+where a node marked Raw ends with the start tag of an element, and the next
+node marked Raw, after one or more other nodes, starts with its end tag,
+html-node/new makes the element a node whose children are the nodes
+between them, with nodes of any text after the start tag and before the
+end tag. The text before the start tag and after the end tag it keeps in
+nodes of their own. It repeats until it finds no more such elements.
+
+.       []map[string]any
+returns []map[string]any
+*/}}
 {{ $nodes := slice }}
 
 {{ $pre := "" }}

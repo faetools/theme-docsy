@@ -1,3 +1,16 @@
+{{- /*
+get/site-authors returns the authors the site's authors parameter lists, as
+a map of byWeight, the authors in the order listed, and of each author by
+name, by ID and by email. An author is a map of all the site gives for them,
+under each key as given and in lower case, and of their first, last, full
+and display names under each of their spellings, the display name being the
+name unless given; index, their place in the list from 0; id, unless given,
+the MD5 hash of their email, else of their name; and social, their social
+links as social/links-to-map maps them. It warns of an author without a
+name.
+
+returns map[string]any
+*/ -}}
 {{ $authors := newScratch }}
 
 {{ with site.Params.authors }}
@@ -20,7 +33,7 @@
 		{{ end }}
 
 		{{/* Set all variations of last name. */}}
-		{{ with or ($author.Get "lastname") ($author.Get "familyName") }}
+		{{ with or ($author.Get "lastname") ($author.Get "familyname") }}
 			{{ $author.Set "lastname" . }}
 			{{ $author.Set "lastName" . }}
 			{{ $author.Set "familyname" . }}

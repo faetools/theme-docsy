@@ -1,3 +1,16 @@
+{{- /*
+navbar renders the site's navbar for a page: the site's logo, unless
+ui.navbar_logo is false, inline where it is an SVG, else 30 pixels high,
+and the site's title, linking to the home page; an item for each entry of
+the main menu, active where it is the page's entry or has it among its
+children, or the page is below the entry's page; and, on large screens, the
+version selector where the site has versions and the language selector
+where it has several languages. Over a page with a blocks/cover shortcode
+the navbar is translucent, unless the site sets
+ui.navbar_translucent_over_cover_disable.
+
+. page.Page
+*/ -}}
 {{ $cover := and
 	(.HasShortcode "blocks/cover")
 	(not site.Params.ui.navbar_translucent_over_cover_disable)

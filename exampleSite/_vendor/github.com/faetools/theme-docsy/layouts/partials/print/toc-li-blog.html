@@ -1,1 +1,9 @@
+{{- /*
+print/toc-li-blog renders the entry of the blog post Page in the table of
+contents of the printable version of its section: its title, linking to it
+further down. print/toc-li renders it for pages of type blog, with its own
+parameters; unlike print/toc-li, it leaves the entry unnumbered.
+
+Page page.Page
+*/ -}}
 <li><a href="#pg-{{ .Page.File.UniqueID }}">{{ .Page.Title }}</a></li>

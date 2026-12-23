@@ -1,3 +1,17 @@
+{{- /*
+audio/player renders a player for the audio files audio/files finds for Page,
+hidden until its script shows it in place of a plain audio element with a
+source for each file: buttons to play, pause and skip back and forward, Title,
+else the page's title, a playback speed menu, a button showing PopupText
+where given, a link to FeedURL where given and, where EnableDownload, a link
+to download the first file. Where the page has no audio, it renders nothing.
+
+Page           page.Page
+Title          string     optional
+PopupText      string     optional
+FeedURL        string     optional
+EnableDownload bool       optional
+*/ -}}
 {{- with partialCached "audio/files" .Page .Page -}}
 
 	{{- /*  TODO: Make more like https://www.smartpassiveincome.com/podcasts/brand-new-visitor/ */ -}}

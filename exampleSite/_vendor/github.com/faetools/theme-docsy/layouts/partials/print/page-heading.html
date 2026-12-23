@@ -1,4 +1,11 @@
-{{/* Use the title and description of the first page to begin the document */}}
+{{/*
+print/page-heading begins the printable version of a section with the title
+and description of its first page, the page given: where there is a partial
+print/page-heading-TYPE for the page's type, that partial, given the page;
+else the title, as the heading, and the description.
+
+. page.Page
+*/}}
 
 {{ $tpl := printf "print/page-heading-%s.html" .Page.Type }}
 {{ if templates.Exists (printf "partials/%s" $tpl) }}

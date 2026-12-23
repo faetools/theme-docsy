@@ -1,6 +1,10 @@
 {{- /*
-	Return the current page outputformat
-	TODO: not in use yet
+outputformat returns the name of the output format a page is rendered in,
+the one of its output formats that is not among its alternatives, or
+"unknown" where there is none. It is not in use yet.
+
+.       page.Page
+returns string
 */ -}}
 {{ $alts := newScratch }}
 {{ $format := "unknown" }}

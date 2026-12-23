@@ -1,3 +1,11 @@
+{{- /*
+inner-nodes returns Inner, the inner content of a shortcode on Page,
+rendered by nested-inner, trimmed and parsed into nodes by html-nodes.
+
+Page    page.Page
+Inner   template.HTML
+returns []map[string]any
+*/ -}}
 {{ $inner := partial "nested-inner" (dict "Page" .Page "Inner" .Inner) | replaceRE `^\s+|\s+$` "" }}
 
 {{ return (partial "html-nodes" $inner) }}

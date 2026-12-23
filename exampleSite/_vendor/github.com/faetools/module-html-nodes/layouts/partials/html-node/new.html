@@ -1,3 +1,17 @@
+{{- /*
+html-node/new returns the node of an element named Tag: a map of Tag;
+TagStart, its start tag, Tag with AttrRaw, the attributes as written,
+leading space included; TagEnd, its end tag, empty where SelfClosing; Data,
+the text inside it, empty by default; Children, its child nodes, none by
+default; and SelfClosing, false by default.
+
+Tag         string
+AttrRaw     string
+Data        string            optional
+Children    []map[string]any  optional
+SelfClosing bool              optional
+returns     map[string]any
+*/ -}}
 {{ $selfClosing := .SelfClosing | default false }}
 
 {{ return (dict

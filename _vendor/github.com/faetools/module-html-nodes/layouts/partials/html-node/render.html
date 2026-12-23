@@ -1,3 +1,13 @@
+{{- /*
+html-node/render renders a node, as html-nodes makes them, with its
+children: TagStart, Data, each of Children in turn, then TagEnd. Given Data
+and Children alone, it renders the content of an element without its tags.
+
+TagStart template.HTML     optional
+Data     template.HTML     optional
+Children []map[string]any  optional
+TagEnd   template.HTML     optional
+*/ -}}
 {{- .TagStart -}}
 
 {{- .Data -}}

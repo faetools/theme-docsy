@@ -1,3 +1,15 @@
+{{- /*
+featured-image renders the featured image of p, its first image resource
+whose name contains featured, filled to w by h pixels (480 by 180 by
+default) in a figure of class class (ms-3 by default), with alt text naming
+p's title and the image's byline parameter as caption. Where p has no such
+image, it renders nothing.
+
+p     page.Page
+w     int        optional
+h     int        optional
+class string     optional
+*/ -}}
 {{ $w := .w | default 480 }}
 {{ $h := .h | default 180 }}
 {{ $p := .p }}

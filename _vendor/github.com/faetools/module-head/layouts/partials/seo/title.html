@@ -1,3 +1,14 @@
+{{- /*
+seo/title returns the title of a page for search engines: its seotitle
+parameter, else its link title, else its title, on one line, followed by
+its subtitle parameter after a colon, then by the site's titleSeparator
+parameter, "|" by default, and the site's title, each where the title stays
+within 70 characters. For the home page, it is its seotitle parameter, else
+the site's title.
+
+.       page.Page
+returns string
+*/ -}}
 <!--
 This partial generates a title for the page that is good for SEO.
 -->

@@ -1,3 +1,15 @@
+{{- /*
+head/open-graph renders the Open Graph tags of a page: its locale, the
+site's locale parameter, warning where there is none; its type, article for
+a regular page, else website; its SEO title and description, permalink and
+the site's title; for a regular page, where the site has a Facebook page,
+that page as publisher and the author's, else it, as author, and the page's
+publish, modified and expiry dates in ISO 8601, first category as section
+and keywords as tags; and its featured image as made for Facebook, with its
+alt text.
+
+. page.Page
+*/ -}}
 <!--
 Open Graph protocol
 
@@ -120,7 +132,7 @@ If your object is part of a larger web site, the name which should be displayed 
 	When the article is out of date after.
 	-->
 	{{ with .ExpiryDate }}
-		<meta property="article:expiration_time" content="{{ . }}">
+		<meta property="article:expiration_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
 	{{ end }}
 
 	<!--

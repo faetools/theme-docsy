@@ -1,3 +1,10 @@
+{{- /*
+head/dns-prefetch links a DNS prefetch hint for each host, other than the
+site's own, that a page's content links to or the site's social links point
+to.
+
+. page.Page
+*/ -}}
 <!-- DSN prefetching -->
 {{ $hosts := slice -}}
 

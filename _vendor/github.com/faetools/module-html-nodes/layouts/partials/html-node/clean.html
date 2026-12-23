@@ -1,3 +1,13 @@
+{{- /*
+html-node/clean returns the nodes it is given, and their children in turn,
+each with Children, empty where it had none; given nothing, as for the
+children of a text node, it returns an empty slice. It warns of each node
+still marked Raw, which html-node/branches and html-node/wrap could not
+parse, and makes its Data a dump of the node.
+
+.       []map[string]any  optional
+returns []map[string]any
+*/ -}}
 {{ $nodes := slice }}
 
 {{ range $n := . }}

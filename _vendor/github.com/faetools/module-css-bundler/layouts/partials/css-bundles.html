@@ -1,3 +1,22 @@
+{{- /*
+css-bundles returns the site's style bundles by key, each a map of medium,
+sc, bundle and urls: medium is main, dark, tablet, desktop, print or
+noscript; sc is the shortcode the bundle is for, if any, as in the key
+print-sc; bundle is the minified, fingerprinted CSS; and urls holds the url
+and media type of each file the CSS links to. It reads nothing of what it is
+given; head/css caches it per language.
+
+It bundles every CSS, Sass and SCSS file among the site's assets whose name
+does not start with an underscore: at the top, under css/, scss/ or sass/, in
+a folder named after a medium or a shortcode, or under shortcodes/. Files
+with a further .tpl extension it runs as templates with the site. It converts
+each to CSS after the config, variables and mixins of its kind, and runs each
+bundle through PostCSS, with katex-postcss.config.js where a page uses tex,
+unless the site's skippostcss parameter. It leaves out the styles of a
+shortcode no page uses, and bundles those of a shortcode one page uses apart.
+
+returns map[string]any
+*/ -}}
 <!--
 This partial will bundle all css, sass, and scss files into minified files.
 

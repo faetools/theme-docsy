@@ -1,3 +1,18 @@
+{{- /*
+js-bundles returns the site's script bundles by key, each a map of location,
+sc and bundle: location is footer; sc is the shortcode the bundle is for, if
+any, as in the key footer-sc; and bundle is the minified, fingerprinted
+JavaScript. It reads nothing of what it is given; footer/js caches it per
+language.
+
+It bundles every JavaScript file among the site's assets whose name does not
+start with an underscore: at the top, under js/, in a folder named footer or
+after a shortcode, or under shortcodes/. Files with a further .tpl extension
+it runs as templates with the site. It leaves out the scripts of a shortcode
+no page uses, and bundles those of a shortcode one page uses apart.
+
+returns map[string]any
+*/ -}}
 <!--
 This partial will bundle all JavaScript files into minified files.
 

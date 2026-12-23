@@ -1,3 +1,12 @@
+{{- /*
+xml-content renders text or HTML for an element of a podcast feed:
+unescaped, with paragraph tags turned into blank lines, every other tag but
+links removed, runs of three or more whitespace characters cut to a blank
+line, trimmed, truncated to 4000 characters, and wrapped in CDATA where a
+link remains.
+
+. any
+*/ -}}
 {{- $content := . | htmlUnescape | replaceRE `<(|/)p[^>]*>` "\n\n" | replaceRE `<(|/)[^a/][^>]*>` "" | replaceRE `\s{3,}` "\n\n" | replaceRE `^\s+|\s+$` "" | safeHTML | truncate 4000 | safeHTML -}}
 {{- $cdata := in $content "<a" -}}
 {{- if $cdata -}}

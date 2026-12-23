@@ -1,16 +1,27 @@
 {{/*
-	This shortcode replaces the internal twitter_cards template.
+head/twitter renders the Twitter card of a page, in place of Hugo's internal
+twitter_cards template: a summary card, with a large image where the page
+has a featured image for Twitter; its title and description; as creator,
+the Twitter account of the page's author, as get/author finds them, else
+the site's where the page has no author parameter or it equals the site's
+author parameter, else none; the site's Twitter account as site; that
+image, with its alt text, type and size; and, as labels, the
+author.displayName parameter of the page or site, as its writer, and the
+reading time.
 
-	We followed Twitter's documentation to enable:
-	- Summary Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary
-	- Summary Card with Large Image: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image
+It follows Twitter's documentation of the Summary Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary,
+and of the Summary Card with Large Image,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image.
+Compare it with Hugo's internal template:
+https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/twitter_cards.html
 
-	Compare this snippet with the internal template:
-	https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/twitter_cards.html
+TODO: the Player Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/player-card,
+and the App Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/app-card.
 
-	TODO:
-	- Player Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/player-card
-	- App Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/app-card
+. page.Page
 */}}
 
 {{ $featured := partialCached "img/featured" . . -}}
@@ -45,23 +56,42 @@ Web: Truncated to three lines in timeline and expanded Tweet
 	<meta name="twitter:description" content="{{ . }}">
 {{ end }}
 
-{{ with partialCached "get/social" . .Lang }}
+{{- $site := "" }}
+{{- with partialCached "get/social" . .Lang }}
 	{{- with .twitter }}
-		{{ if (eq .Site.Params.author .Author) }}
-			<!--
-			@username for the content creator / author.
-			-->
-			<meta name="twitter:creator" content="@{{ .id }}">
-		{{ else }}
-			{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Params.author }}
-		{{ end }}
-
-		<!--
-		The Twitter @username the card should be attributed to.
-		-->
-		<meta name="twitter:site" content="@{{ .id }}">
-	{{ end }}
+		{{- $site = .id }}
+	{{- end }}
 {{- end }}
+
+{{- /*
+	The creator is the Twitter account of the page's author, else the site's,
+	where the page has no author of its own or its author is the site's.
+*/}}
+{{- $creator := "" }}
+{{- with partialCached "get/author" . . }}
+	{{- with .social }}
+		{{- with .twitter }}
+			{{- $creator = .id }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- if and (not $creator) (or (not .Params.author) (eq .Params.author .Site.Params.author)) }}
+	{{- $creator = $site }}
+{{- end }}
+
+{{ with $creator }}
+	<!--
+	@username for the content creator / author.
+	-->
+	<meta name="twitter:creator" content="@{{ . }}">
+{{ end }}
+
+{{ with $site }}
+	<!--
+	The Twitter @username the card should be attributed to.
+	-->
+	<meta name="twitter:site" content="@{{ . }}">
+{{ end }}
 
 <!-- Featured Image for Twitter. -->
 {{ with $featured }}

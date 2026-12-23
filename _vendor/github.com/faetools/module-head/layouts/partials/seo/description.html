@@ -1,3 +1,13 @@
+{{- /*
+seo/description returns the description of a page for search engines: its
+seoDescription parameter, else its description, as plain text, else, for a
+regular page, its summary, on one line and cut to 146 characters, or, for
+any other page, the site's description parameter. Warnings where it is
+shorter than 100 or longer than 155 characters are still to do.
+
+.       page.Page
+returns string
+*/ -}}
 <!--
 This partial generates a description for the page that is good for SEO.
 -->

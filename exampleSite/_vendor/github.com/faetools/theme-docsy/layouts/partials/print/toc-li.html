@@ -1,3 +1,12 @@
+{{- /*
+print/toc-li renders the entry of Page in the table of contents of the
+printable version of its section: where there is a partial print/toc-li-TYPE
+for the page's type, that partial, given the same parameters; else the
+page's number, sid, and its title, linking to it further down.
+
+Page page.Page
+sid  string
+*/ -}}
 {{ $tpl := printf "print/toc-li-%s.html" .Page.Type }}
 {{ if templates.Exists (printf "partials/%s" $tpl) }}
 	{{ partial $tpl . }}

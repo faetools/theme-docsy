@@ -1,3 +1,10 @@
+{{- /*
+gtm/head renders the Google Tag Manager script for the container the site's
+GTM parameter names, where it has one. Google wants it as close to the
+opening head tag as it can be.
+
+. page.Page
+*/ -}}
 {{ with .Site.Params.GTM }}
 	<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

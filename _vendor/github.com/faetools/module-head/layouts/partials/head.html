@@ -1,5 +1,15 @@
 {{- /*
-	The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
+head renders the head element of a page, which holds machine-readable
+information (metadata) about the document, like its title, scripts and
+style sheets: its character set, viewport and robots tags; its SEO title and
+description, else the site's description; its author; Google Tag Manager;
+its related links; its style sheets; its Open Graph, Facebook and Twitter
+tags; head/csp, where the site has one; its schema.org tags and graph; DNS
+prefetch hints; the site's icons; Google's site verification, where the
+site's googleSiteVerification parameter holds it; the referrer policy; TeX;
+and, last, hooks/head-end, where a site adds its own.
+
+. page.Page
 */ -}}
 <head>
 

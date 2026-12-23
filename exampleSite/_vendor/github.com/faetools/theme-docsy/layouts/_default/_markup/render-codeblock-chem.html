@@ -1,18 +1,16 @@
-{{ .Page.Store.Set "hasmhchem" true -}}
+{{- /*
+render-codeblock-chem renders a chem code block as a chemical formula, its
+content LaTeX with mhchem's \ce, as render-codeblock-math renders a math
+block: transform.ToMath typesets it at build time as MathML, in a div of
+class chem. A block KaTeX cannot typeset fails the build, naming the
+block's position.
 
-{{/* set default delimiters */ -}}
-{{ $delimiter_left := "$$" -}}
-{{ $delimiter_right := "$$" -}}
-
-{{/* override delimiters if set in config file */ -}}
-{{ with $.Page.Site.Params.katex.options.delimiters -}}
-	{{ range first 1 (where . "display" true) -}}
-		{{ $delimiter_left = index . "left" -}}
-		{{ $delimiter_right = index . "right" -}}
-	{{ end -}}
-{{ end -}}
-
-{{/* output of chemical formulae */}}
-<div class="chem">{{ $delimiter_left -}}
-	{{ .Inner | safeHTML -}}
-	{{ $delimiter_right -}}</div>{{ "" -}}
+. hooks.CodeblockContext
+*/ -}}
+{{- with try (transform.ToMath .Inner (dict "displayMode" true)) }}
+	{{- with .Err }}
+		{{- errorf "%s: chem block: %s" $.Position . }}
+	{{- else -}}
+		<div class="chem">{{ .Value }}</div>
+	{{- end }}
+{{- end -}}

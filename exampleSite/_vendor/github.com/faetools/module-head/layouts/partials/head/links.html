@@ -1,3 +1,15 @@
+{{- /*
+head/links links what relates to a page: its canonical URL, its canonicalURL
+parameter or else its permalink; the next and previous of its siblings, its
+parent's pages by weight, where it has a parent, to prefetch them; its
+alternative output formats; and its translations, itself included.
+
+The next and previous pages are those Hugo's Pages.Next and Pages.Prev find:
+the next is the sibling before the page in that order, of lower weight or,
+by equal weight, newer, and the previous is the sibling after it.
+
+. page.Page
+*/ -}}
 <!--
 Reference related links.
 -->
@@ -20,16 +32,16 @@ Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 
 Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
 -->
-{{ $pages := .Pages.ByWeight }}
+{{ $siblings := and .Parent .Parent.Pages.ByWeight }}
 
-{{ with $pages.Next . }}
+{{ with and $siblings ($siblings.Next .) }}
 	<link rel="prefetch" href="{{ .Permalink }}" />
 	<link rel="next" href="{{ .Permalink }}" />
 {{ end }}
 
-{{ with $pages.Prev . }}
+{{ with and $siblings ($siblings.Prev .) }}
 	<link rel="prefetch" href="{{ .Permalink }}" />
-	<link rel="prev" href="{{ .Prev.URL }}" />
+	<link rel="prev" href="{{ .Permalink }}" />
 {{ end }}
 
 {{- /*

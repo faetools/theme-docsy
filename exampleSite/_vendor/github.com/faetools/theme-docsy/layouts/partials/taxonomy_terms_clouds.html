@@ -1,4 +1,12 @@
-{{/*  TODO  */}}
+{{/*
+taxonomy_terms_clouds renders, with taxonomy_terms_cloud, a cloud of the
+terms of each taxonomy the site's taxonomy.taxonomyCloud param lists, titled
+by the entry at the same place in taxonomy.taxonomyCloudTitle where that is
+set, else by the taxonomy's name; where taxonomyCloud lists none, one of
+each of the site's taxonomies, titled by its name.
+
+. page.Page
+*/}}
 
 {{ $context := . -}}
 {{ if .Site.Params.taxonomy -}}

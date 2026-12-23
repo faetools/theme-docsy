@@ -1,3 +1,10 @@
+{{- /*
+html-node/tags returns the names of the tags in the HTML it is given, start
+and end tags alike, each name once.
+
+.       template.HTML
+returns []string
+*/ -}}
 {{ $tags := slice }}
 
 {{ range . | findRE `</{0,1}([^>/ ]+)` | uniq }}

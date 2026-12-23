@@ -1,4 +1,15 @@
-{{/* Create branch nodes  */}}
+{{/*
+html-node/branches returns the nodes it is given with their branch nodes
+made: it splits each node without TagStart around an element in its Data
+that holds no other element (br, hr, img, input and source need no end
+tag). html-node/new makes the element a node, between nodes of the text
+before it and of the text after it, each split in turn. Nodes it cannot
+split it keeps as they are, and it drops those with neither TagStart nor
+Data.
+
+.       []map[string]any
+returns []map[string]any
+*/}}
 {{ $nodes := slice }}
 {{ $changed := false }}
 

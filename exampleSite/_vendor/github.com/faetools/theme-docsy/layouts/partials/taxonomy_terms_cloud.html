@@ -1,4 +1,13 @@
-{{/*  TODO  */}}
+{{/*
+taxonomy_terms_cloud renders a cloud of the terms of the taxonomy taxo of
+the site of the page context, each linking to its term page with the number
+of its pages, under title where given, or nothing where the site has no such
+taxonomy or it has no terms.
+
+context page.Page
+taxo    string
+title   string  optional
+*/}}
 
 {{ $context := .context -}}
 {{ $taxo := .taxo -}}

@@ -1,3 +1,11 @@
+{{- /*
+html-node/raw returns a node of text: a map whose Data is the HTML it is
+given, marked Raw where that holds tags, for html-node/branches and
+html-node/wrap to parse.
+
+.       string
+returns map[string]any
+*/ -}}
 {{ $m := . | safeHTML | dict "Data" }}
 
 {{ if partial "html-node/tags" $m.Data }}

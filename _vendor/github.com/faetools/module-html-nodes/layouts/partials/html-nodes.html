@@ -1,5 +1,31 @@
-{{/* Initialize the nodes. */}}
-{{ $nodes := . | replaceRE `[\n\t]+` `` | partial "html-node/raw" | slice }}
+{{/*
+html-nodes returns the HTML it is given, a string or template.HTML, parsed
+into a tree of nodes. Each node is a map. That of an element has Tag, its
+name, TagStart and TagEnd, its start and end tags, SelfClosing, whether it
+has no end tag, Data, its text where it holds no other element, and
+Children, its child nodes in order. That of text has Data and empty
+Children alone.
+
+It first makes each run of newlines and tabs one space where it separates
+two characters that are not whitespace, unless the one before it is > or
+the one after it is <, and drops the others, so that it adds no text of
+whitespace alone between elements. The text of a pre element is no
+exception: it loses its line breaks.
+
+It starts with one node of all the HTML, made by html-node/raw:
+html-node/branches makes the nodes of the elements that hold no other
+element, html-node/wrap those of the elements around them, and
+html-node/clean warns of any node left raw and gives each node Children.
+
+.       any
+returns []map[string]any
+*/}}
+{{/* Turn line breaks between words into spaces, in two passes, as each match takes the characters around it. */}}
+{{ $spaced := `([^>\s])[\n\t]+([^<\s])` }}
+{{ $html := . | replaceRE $spaced `$1 $2` | replaceRE $spaced `$1 $2` }}
+
+{{/* Drop the other newlines and tabs, next to tags or other whitespace. */}}
+{{ $nodes := $html | replaceRE `[\n\t]+` `` | partial "html-node/raw" | slice }}
 
 {{/* Create branch nodes */}}
 {{ $nodes = partial "html-node/branches" $nodes }}
