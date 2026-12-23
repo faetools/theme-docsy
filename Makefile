@@ -19,7 +19,7 @@ endif
 PATH_SEP := $(if $(findstring ;,$(PATH)),;,:)
 export PATH := $(TOOL_BIN)$(PATH_SEP)$(PATH)
 
-.PHONY: all ci ready test fix fmt lint vet deps generate verify tools
+.PHONY: all ci ready test fix fmt lint vet golden deps generate verify tools
 
 # Everything there is to check.
 all: ci
@@ -30,7 +30,7 @@ ci: ready verify
 # After any change. Needs the network only for modules and npm packages not cached yet.
 ready: generate fix fmt lint vet test
 
-# Builds the example site, failing at the first warning.
+# Builds the example site, failing at the first warning or a page that differs from its golden output.
 test:
 	devtool hugo test
 
@@ -49,6 +49,10 @@ lint:
 # Reports what in the templates Hugo finds only when it renders them.
 vet:
 	devtool hugo vet
+
+# After a change meant to change what the example site or a golden test renders: review the difference.
+golden:
+	devtool hugo golden
 
 # Moves every module to its latest version.
 deps:
