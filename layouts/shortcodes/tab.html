@@ -1,3 +1,17 @@
+{{- /*
+tab adds a tab of header, by default Tab and its ordinal, to the tabpane
+around it, which renders it: Inner, highlighted as lang with the highlight
+options unless text is true, pushed to the right where right is true, and
+disabled where disabled is true. It fails outside a tabpane.
+
+0 header   string         optional
+lang       string         optional
+highlight  string         optional
+text       bool           optional
+right      bool           optional
+disabled   bool           optional
+inner      template.HTML  optional
+*/ -}}
 {{- /* Make sure that we are enclosed within a tabpane shortcode block */ -}}
 
 {{ with $.Parent -}}

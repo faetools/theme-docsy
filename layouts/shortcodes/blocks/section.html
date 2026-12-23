@@ -1,3 +1,14 @@
+{{- /*
+blocks/section renders Inner, as nested-inner renders it on the page, in a
+box of color, by default its ordinal, which picks a color in turn, and of
+height, auto by default, in a div of class type, container by default,
+after an anchor that blocks/link-down links to.
+
+color   string         optional
+height  string         optional
+type    string         optional
+inner   template.HTML
+*/ -}}
 {{- $col_id := .Get "color" | default .Ordinal -}}
 {{- $height := .Get "height" | default "auto" -}}
 {{- $type := .Get "type" | default "container" -}}

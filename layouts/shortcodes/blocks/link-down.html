@@ -1,3 +1,11 @@
+{{- /*
+blocks/link-down renders an arrow pointing down, of color, blue by default,
+that links to the anchor id, by default that of the block after the
+shortcode it is in. It fails outside a shortcode.
+
+id     string  optional
+color  string  optional
+*/ -}}
 {{ with .Parent }}
 	{{ $id := $.Get "id" | default (printf "td-block-%d" (add .Ordinal 1)) }}
 	{{ $color := $.Get "color" | default "blue" }}

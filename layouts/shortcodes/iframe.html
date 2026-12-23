@@ -1,3 +1,21 @@
+{{- /*
+iframe embeds the page at src in an iframe of width, 100% by default, with
+name, id, class and style, which by default makes it nearly as high as the
+window, and, where tryautoheight is true, the default, a script that sizes
+it to its page once that loads. sandbox is true to sandbox it fully, else
+the sandbox attribute's value. Where a browser cannot show frames, it shows
+sub and a link to src. Without src, it renders nothing.
+
+src            string  optional
+width          string  optional
+tryautoheight  bool    optional
+style          string  optional
+sandbox        any     optional
+name           string  optional
+id             string  optional
+class          string  optional
+sub            string  optional
+*/ -}}
 {{ $src := .Get "src" }}
 {{ $width := .Get "width" | default "100%" }}
 {{ $tryautoheight := .Get "tryautoheight" | default true }}

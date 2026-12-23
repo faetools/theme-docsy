@@ -1,11 +1,22 @@
-{{ $searchTerm := printf "**%s*" (.Get 0) }}
+{{- /*
+imgproc renders the page's resource whose name holds src, processed by
+command, one of Fit, Resize, Fill and Crop, with options, such as 400x450,
+in a card, with Inner, where given, and the image's byline parameter as its
+caption. It fails where no resource matches or for another command.
+
+0 src      string
+1 command  string
+2 options  string
+inner      template.HTML  optional
+*/ -}}
+{{ $searchTerm := printf "**%s*" (.Get 0 | default (.Get "src")) }}
 {{ $original := .Page.Resources.GetMatch $searchTerm -}}
 {{ if not $original }}
 	{{ errorf "could not find %q" $searchTerm }}
 {{ end }}
 
-{{ $command := .Get 1 -}}
-{{ $options := .Get 2 -}}
+{{ $command := .Get 1 | default (.Get "command") -}}
+{{ $options := .Get 2 | default (.Get "options") -}}
 {{ if eq $command "Fit" -}}
 	{{ .Scratch.Set "image" ($original.Fit $options) -}}
 {{ else if eq $command "Resize" -}}
