@@ -1,3 +1,12 @@
+{{- /*
+alert renders Inner in a Bootstrap alert of color, primary by default, under
+title, as a heading, where given. Inner is Markdown on a Markdown page, else
+HTML.
+
+color  string         optional
+title  string         optional
+inner  template.HTML
+*/ -}}
 {{ $_hugo_config := `{ "version": 1 }` }}
 {{ $color := .Get "color" | default "primary" }}
 <div class="alert alert-{{ $color }}" role="alert">

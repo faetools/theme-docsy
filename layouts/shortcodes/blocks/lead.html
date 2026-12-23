@@ -1,3 +1,13 @@
+{{- /*
+blocks/lead renders Inner, as inline Markdown on the page, in a box of
+color, by default its ordinal, which picks a color in turn, and of height,
+auto by default, one of auto, min, med, max and full, after an anchor that
+blocks/link-down links to. It fails for another height.
+
+color   string         optional
+height  string         optional
+inner   template.HTML
+*/ -}}
 {{- $col_id := .Get "color" | default .Ordinal -}}
 {{- $height := .Get "height" | default "auto" -}}
 

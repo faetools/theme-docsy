@@ -1,3 +1,14 @@
+{{- /*
+conditional-text renders Inner only where the site sets
+params.buildCondition: where include-if is given, where it holds the
+condition, else where exclude-if is given, where it does not. Both are
+lowercased and match a part of themselves, and it fails where both hold the
+condition.
+
+include-if  string         optional
+exclude-if  string         optional
+inner       template.HTML
+*/ -}}
 <!-- Get the current buildcondition from the config and lowercase it -->
 {{- $condition := lower $.Site.Params.buildCondition -}}
 

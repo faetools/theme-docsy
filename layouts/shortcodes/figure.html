@@ -1,3 +1,23 @@
+{{- /*
+figure renders the image src, the page's resource whose name holds it, else
+src as a URL, in a figure of class, linked to link, with target and rel,
+where given, at width and height where given. Its caption holds title, as a
+heading, then caption and attr, the attribution, as Markdown, linked to
+attrlink. Its alt text is alt, else caption as plain text.
+
+src       string
+class     string  optional
+alt       string  optional
+title     string  optional
+caption   string  optional
+attr      string  optional
+attrlink  string  optional
+link      string  optional
+target    string  optional
+rel       string  optional
+width     int     optional
+height    int     optional
+*/ -}}
 {{ $src := (.Page.Resources.GetMatch (printf "**%s*" (.Get "src"))) }}
 <figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
 	{{- if .Get "link" -}}

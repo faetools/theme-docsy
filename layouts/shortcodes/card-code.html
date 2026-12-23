@@ -1,3 +1,13 @@
+{{- /*
+card-code is deprecated, and warns: it renders a card, as card renders one
+where code is true, with header, as Markdown, and Inner, highlighted as lang
+with the highlight options.
+
+header     string         optional
+lang       string         optional
+highlight  string         optional
+inner      template.HTML  optional
+*/ -}}
 {{ warnf `shortcode 'card-code' is deprecated: use shortcode 'card' with named parameter 'code=true' instead.` -}}
 {{ $lang := default "" ($.Get "lang") -}}
 {{ $highlight := default "" ($.Get "highlight") -}}
