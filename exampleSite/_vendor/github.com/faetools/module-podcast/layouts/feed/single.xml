@@ -39,7 +39,8 @@
 	xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md"
 >
 
-	{{ $dateFormat := "Mon, 02 Jan 2006 15:04:05 MST" }}
+	{{/* RFC 822 with a numeric offset, which names the zone the same everywhere. */}}
+	{{ $dateFormat := "Mon, 02 Jan 2006 15:04:05 -0700" }}
 
 	{{ $episodes := (where .Site.RegularPages "Params.partOfPodcast" "intersect" (slice .Slug .Params.id)).ByPublishDate.Reverse }}
 
@@ -88,12 +89,12 @@
 		{{ end }}
 
 		{{/*
-		Add is the lastBuildDate tag, to be updated the next time we add a file to the feed.
-		So we can either use the current time or the last time we added an episode.
-
-		Alternative: {{ (index $episodes 0).PublishDate.Format $dateFormat | safeHTML }}
+		The lastBuildDate is when the feed last changed: when its newest episode
+		was published. The time of the build would change it with every build.
 	*/}}
-		<lastBuildDate>{{ now.Format $dateFormat | safeHTML }}</lastBuildDate>
+		{{ with $episodes }}
+			<lastBuildDate>{{ (index . 0).PublishDate.Format $dateFormat | safeHTML }}</lastBuildDate>
+		{{ end }}
 
 		{{/*
 		The language spoken on the show.
