@@ -9,7 +9,7 @@ inner   template.HTML  optional
 {{- $name := .Get 0 | default (.Get "name") -}}
 
 {{- if not $name -}}
-	{{- errorf "icon shortcode requires a parameter" -}}
+	{{- errorf "icon shortcode requires a name: %s" .Position -}}
 {{- end -}}
 
 <i aria-hidden=true class="{{ partial "font-awesome/classes" $name }}"></i>
