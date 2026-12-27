@@ -28,7 +28,7 @@
 # github.com/faetools/module-pagination v0.0.0-20261227050229-9e2aff3a2296
 # github.com/faetools/module-index v0.0.0-20261224224903-112bddea6961
 # github.com/faetools/module-i18n v0.0.0-20261227050132-06bc203835ea
-# github.com/faetools/module-bots v0.0.0-20261224224903-d203b19e6f60
+# github.com/faetools/module-bots v0.0.0-20261227161852-c1e68f47abdf
 # github.com/faetools/module-bootstrap-base v0.0.0-20261227050211-14b98a785791
 # github.com/twbs/bootstrap v6.0.0-alpha.2+incompatible
 # github.com/faetools/module-jquery v0.0.0-20261227050132-4ac9c4019c78

@@ -6,8 +6,8 @@ github.com/faetools/module-base v0.0.0-20261227133347-5d6f20328eae h1:TKsdCZn6p8
 github.com/faetools/module-base v0.0.0-20261227133347-5d6f20328eae/go.mod h1:ap4NgY8fpS8pWqNjYckeRVl4bFM8k2Z8hFLLxrN7XNA=
 github.com/faetools/module-bootstrap-base v0.0.0-20261227050211-14b98a785791 h1:wjmEZ5rskJZGzlcTWxI5swGgY1Kxh87ga77wuznVEiA=
 github.com/faetools/module-bootstrap-base v0.0.0-20261227050211-14b98a785791/go.mod h1:Uwg1ZObOj5n7SrRkF1XT3qA/wl8GD+dwmvyjcf/yvf4=
-github.com/faetools/module-bots v0.0.0-20261224224903-d203b19e6f60 h1:p4MnuxF9RvYmH9JDvQHQ33/3+wogM2ceJ8HkDHIowTQ=
-github.com/faetools/module-bots v0.0.0-20261224224903-d203b19e6f60/go.mod h1:TJ/iHjkwHWv7rvxTZyh6w6BdhgPtPZ1eZ+jXnIQXLXg=
+github.com/faetools/module-bots v0.0.0-20261227161852-c1e68f47abdf h1:5N+JRzwmK3veunjU08NZSrVqMmpVXv7ui9w31CbmGmM=
+github.com/faetools/module-bots v0.0.0-20261227161852-c1e68f47abdf/go.mod h1:TJ/iHjkwHWv7rvxTZyh6w6BdhgPtPZ1eZ+jXnIQXLXg=
 github.com/faetools/module-calendly v0.0.0-20261224224858-70014c0899a0 h1:Lb3/w7Tvie6CMUty9nss3pmr0H84G9foWoE+JyMpj54=
 github.com/faetools/module-calendly v0.0.0-20261224224858-70014c0899a0/go.mod h1:7VKWQWJ4C7exKTVBxmSXPY8eYjwja9IUXio0bWWbFQk=
 github.com/faetools/module-callout v0.0.0-20261227132919-82ba73cbce54 h1:MTqmhihgWKGrd2uJAzxHtRJpLh8LHHs5EldDvJ6FGp4=
