@@ -2,8 +2,9 @@
 figure renders the image src, as img/render finds it on the page and renders
 it, in a figure with id and class, linked to link, with target and rel,
 where given. Its caption holds title, as a heading, then caption, as
-Markdown, linked to captionlink, and attr, the attribution, as Markdown,
-linked to attrlink. Its alt text is alt, else caption as plain text, else
+Markdown, linked to captionlink, then attr, the attribution, and license,
+the licence, in brackets after it, each as Markdown and linked to attrlink
+and licenselink. Its alt text is alt, else caption as plain text, else
 title.
 
 src          string
@@ -15,6 +16,8 @@ caption      string  optional
 captionlink  string  optional
 attr         string  optional
 attrlink     string  optional
+license      string  optional
+licenselink  string  optional
 link         string  optional
 target       string  optional
 rel          string  optional
@@ -61,7 +64,7 @@ isBlock      bool    optional
 		{{- $imgHTML -}}
 	{{- end -}}
 
-	{{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
+	{{- if or (.Get "title") (.Get "caption") (.Get "attr") (.Get "license") -}}
 		<figcaption
 			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}>
 			{{- $caption := "" -}}
@@ -107,32 +110,29 @@ isBlock      bool    optional
 				{{- end -}}
 			{{- end -}}
 
-			{{/* Add any atribution */}}
-			{{- with (.Get "attr" | markdownify | safeHTML) -}}
-				{{/*
-					If caption spans multiple lines, the attribution is in its own paragraph.
-					Otherwise, it is appended to the caption paragraph.
-				*/}}
-				{{- if $multilineCaption -}}
-					<p>
+			{{/* The attribution, then the licence in brackets, each linked where it has a link */}}
+			{{- $attr := .Get "attr" | markdownify | safeHTML -}}
+			{{- with .Get "attrlink" -}}
+				{{- with $attr -}}
+					{{- $attr = partial "a" (dict "Page" $.Page.Page "Destination" ($.Get "attrlink") "Text" . "PlainText" (plainify .)) -}}
 				{{- end -}}
-
-				{{- $link := $.Get "attrlink" -}}
-				{{- if $link -}}
-					{{/* Add attribution with link  */}}
-					{{- partial "a" (dict
-						"Page" $.Page.Page
-						"Destination" $link
-						"Text" .
-						"PlainText" (plainify .)
-					)
-					-}}
+			{{- end -}}
+			{{- $license := .Get "license" | markdownify | safeHTML -}}
+			{{- with .Get "licenselink" -}}
+				{{- with $license -}}
+					{{- $license = partial "a" (dict "Page" $.Page.Page "Destination" ($.Get "licenselink") "Text" . "PlainText" (plainify .)) -}}
+				{{- end -}}
+			{{- end -}}
+			{{- $credit := or $attr $license -}}
+			{{- if and $attr $license -}}
+				{{- $credit = printf "%s (%s)" $attr $license | safeHTML -}}
+			{{- end -}}
+			{{- with $credit -}}
+				{{- if $multilineCaption -}}
+					<p class="attribution">{{ . }}</p>
 				{{- else -}}
-					{{- . -}}
-				{{- end -}}
-
-				{{- if $multilineCaption -}}
-				</p>
+					{{- with $caption }}{{ " " }}{{ end -}}
+					<span class="attribution">{{ . }}</span>
 				{{- end -}}
 			{{- end -}}
 

@@ -16,7 +16,7 @@ returns string
 	{{ $tp = .ResourceType }}
 {{ else if or (findRE `^Site\(.*\)$` $str) (eq $tp "*page.siteWrapper") }}
 	{{ $tp = "site" }}
-{{ else if or (findRE `^Page\(.*\)$` $str) (eq $tp "*hugolib.pageState") }}
+{{ else if or (findRE `^Page\(.*\)$` $str) (in (slice "*hugolib.pageState" "*hugolib.pageForShortcode" "*hugolib.pageForRenderHooks") $tp) }}
 	{{ $tp = "page" }}
 {{ end }}
 
