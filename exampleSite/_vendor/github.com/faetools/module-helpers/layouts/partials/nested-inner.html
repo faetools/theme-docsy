@@ -59,7 +59,7 @@ returns template.HTML
 		*/}}
 		{{ $hasSC := findRE "{{<" $line 1 }}
 		{{ if $hasSC }}
-			{{ $line = replace $line `{{<` `{\{` }}
+			{{ $line = replace $line `{{<` `{\{<` }}
 		{{ end }}
 
 		{{/* Render markdown */}}

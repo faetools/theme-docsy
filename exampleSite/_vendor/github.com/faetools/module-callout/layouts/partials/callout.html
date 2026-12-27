@@ -12,7 +12,7 @@ Icon  string         optional
 	{{ with .Icon }}
 		<div>
 			{{ if hasPrefix . "http" }}
-				<img class="icon" src="{{ . }}">
+				<img class="icon" src="{{ . }}" alt="">
 			{{ else }}
 				<span class="icon">{{ . }}</span>
 			{{ end }}
