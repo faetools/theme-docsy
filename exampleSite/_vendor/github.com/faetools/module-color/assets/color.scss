@@ -45,7 +45,6 @@ $background-colors: (
 $color in $background-colors {
 	.#{$name}_background {
 		background: $color;
-		color: contrast($color);
 	}
 }
 
@@ -68,6 +67,5 @@ $select-value-background-colors: (
 $color in $select-value-background-colors {
 	.select-value-color-#{$name} {
 		background-color: $color;
-		color: contrast($color);
 	}
 }
