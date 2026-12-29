@@ -45,6 +45,7 @@ $background-colors: (
 $color in $background-colors {
 	.#{$name}_background {
 		background: $color;
+		color: black; // they are all light, whatever the site's own colors
 	}
 }
 
@@ -67,5 +68,10 @@ $select-value-background-colors: (
 $color in $select-value-background-colors {
 	.select-value-color-#{$name} {
 		background-color: $color;
+
+		// lets the site show through, so the site's text color fits
+		@if $name != "opaquegray" {
+			color: black;
+		}
 	}
 }
