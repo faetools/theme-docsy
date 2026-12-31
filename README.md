@@ -3,6 +3,33 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-59%25-yellow)
 
+<h3 align="center">A website for the documentation of a project</h3>
+
+A Hugo theme for documentation. It gives a project a website with a home page, its documentation with a menu of all pages at the side, a blog, and a community page. The texts of the theme itself come in 25 languages.
+
+It is [Docsy](https://github.com/google/docsy), Google's theme for technical documentation, rebuilt on the faetools modules and Bootstrap 6. Not everything of Docsy works here yet: the [roadmap](docs/roadmap.md) says what is missing.
+
+## Usage
+
+Import the theme in the site's configuration:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/theme-docsy
+```
+
+The folders of the content decide the look: pages in `content/docs` get the menu at the side, those in `content/blog` are blog posts, and `content/community` lists the links under `params.links`.
+
+Shortcodes give a page more than Markdown does, such as a note that stands out:
+
+```go-html-template
+{{< alert title="Note" >}}Back up your files first.{{< /alert >}}
+```
+
+The example site in `exampleSite` shows the settings and most of the shortcodes.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
