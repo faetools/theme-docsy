@@ -11,7 +11,6 @@ Data.
 returns []map[string]any
 */}}
 {{ $nodes := slice }}
-{{ $changed := false }}
 
 {{ range . }}
 	{{ $n := . }}
@@ -55,7 +54,7 @@ returns []map[string]any
 							)
 							}}
 
-							{{/* Recursively call this partial with the text before the match */}}
+							{{/* Recursively call this partial with the text after the match */}}
 							{{ with index . 5 }}
 								{{- with partial "html-node/branches" (slice
 									(partial "html-node/raw" .)
@@ -66,7 +65,6 @@ returns []map[string]any
 							{{- end }}
 
 							{{ $done = true }}
-							{{ $changed = false }}
 						{{ end }}
 					{{- end }}
 				{{ end }}
@@ -81,11 +79,6 @@ returns []map[string]any
 		{{/* Just append the already parsed node */}}
 		{{ $nodes = $nodes | append $n }}
 	{{ end }}
-{{ end }}
-
-{{ if $changed }}
-	{{/* Recursively call this partial with the new nodes */}}
-	{{ $nodes = partial "html-node/branches" $nodes }}
 {{ end }}
 
 {{ return $nodes }}
