@@ -1,7 +1,7 @@
 {
 	"description": "Hugo theme for the documentation of a project, with a blog and a home page: Google's Docsy, rebuilt on the faetools modules.",
 	"coverage": 59.2,
-	"devtoolVersion": "v0.0.0-20261231113559-a23c580c06ed",
+	"devtoolVersion": "v0.0.0-20261231171411-6e3309401186",
 	"kind": "hugo",
 	"reviewed": "2026-12-31T16:16:52Z",
 	"tools": {
