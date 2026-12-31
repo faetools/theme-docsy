@@ -1,5 +1,5 @@
 # github.com/faetools/theme-docsy v0.0.0-20261216105658-83214bd001e7
-# github.com/faetools/module-base v0.0.0-20261230231258-f40af242c246
+# github.com/faetools/module-base v0.0.0-20261231163330-f8af58b3d351
 # github.com/faetools/module-head v0.0.0-20261231111828-3bd71358d0b4
 # github.com/faetools/module-katex v0.0.0-20261231110454-1c647ca1ebe9
 # github.com/faetools/module-css-bundler v0.0.0-20261231110234-88d1fd9d57f0

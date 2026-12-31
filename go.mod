@@ -5,7 +5,7 @@ go 1.23.2
 require (
 	github.com/faetools/font-font-awesome v0.0.0-20261231110510-dd8d9eb6fe79 // indirect
 	github.com/faetools/module-auto-complete v0.0.0-20261231110439-c9534e32f209 // indirect
-	github.com/faetools/module-base v0.0.0-20261230231258-f40af242c246 // indirect
+	github.com/faetools/module-base v0.0.0-20261231163330-f8af58b3d351 // indirect
 	github.com/faetools/module-bootstrap-base v0.0.0-20261231110529-44b4eb3dc8d6 // indirect
 	github.com/faetools/module-bots v0.0.0-20261230230140-1edc022be0f6 // indirect
 	github.com/faetools/module-calendly v0.0.0-20261230230140-8dc7a595ad1e // indirect
