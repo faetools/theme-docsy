@@ -6,7 +6,7 @@
 	"reviewed": "2026-12-31T16:16:52Z",
 	"tools": {
 		"gotmplfmt": "v0.5.0",
-		"hugo": "v0.173.2",
+		"hugo": "v0.174.0",
 		"sass": "v2.3.0",
 		"sass-migrator": "v2.7.0"
 	}
