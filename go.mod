@@ -1,6 +1,6 @@
 module github.com/faetools/theme-docsy
 
-go 1.23.2
+go 1.27
 
 require (
 	github.com/faetools/font-font-awesome v0.0.0-20270101051124-f067cddea336 // indirect
