@@ -1,0 +1,290 @@
+A section's print version holds a note with links to print it and back to
+the regular view, a numbered table of contents of its pages and subsections,
+then each of them in turn: for docs, and, with their dates and authors, for
+blog posts. The site's head, navbar and footer render nothing here. Every
+page is a section, so no other module's page is built, and the subsections
+are not built either, so the regular views link to none of them.
+
+-- config/_default/hugo.yaml --
+baseURL: https://example.org/
+disableKinds: [home, page, rss, sitemap, taxonomy, term, 404]
+outputFormats:
+  print:
+    baseName: index
+    isHTML: true
+    mediaType: text/html
+    path: _print
+    permalinkable: false
+outputs:
+  section: [HTML, print]
+-- layouts/partials/head.html --
+-- layouts/partials/navbar.html --
+-- layouts/partials/footer.html --
+-- content/docs/_index.md --
+---
+title: Docs
+---
+The docs, printed as one.
+-- content/docs/first/_index.md --
+---
+title: First
+weight: 1
+build:
+  render: never
+---
+The first page.
+-- content/docs/second/_index.md --
+---
+title: Second
+weight: 2
+build:
+  render: never
+---
+A subsection.
+-- content/docs/second/nested/_index.md --
+---
+title: Nested
+build:
+  render: never
+---
+A page in the subsection.
+-- content/blog/_index.md --
+---
+title: Blog
+---
+-- content/blog/post/_index.md --
+---
+title: A post
+date: 1999-12-01
+author: Jane Doe
+build:
+  render: never
+---
+A blog post.
+-- golden/_print/blog/index.html --
+<!doctype html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="en" class="no-js">
+	<head>
+	</head>
+	<body class="td-section td-blog"><header>
+</header>
+<div class="container-fluid td-outer">
+			<div class="td-main">
+				<div class="row xl:flex-nowrap">
+					<div class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
+					</div>
+					<div class="d-none xl:d-block xl:col-2 td-toc print:d-none">
+					</div>
+					<main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
+<div class="td-content">
+	<div class="pageinfo pageinfo-primary print:d-none">
+		<p>
+			This is the multi-page printable view of this section.
+			<a href="#" onclick="print();return false;">Click here to print</a>.
+		</p><p>
+			<a href="/blog/">Return to the regular view of this page</a>.
+		</p>
+	</div>
+<h1 class="title">Blog</h1>
+		<ul>
+	<li><a href="#pg-{hash}">A post</a></li>
+		<ul>
+		</ul>
+		</ul>
+	<div class="content">
+	</div>
+</div>
+	<div class="td-content" style="">
+		<h1 id="pg-{hash}">A post</h1>
+		<div class="td-byline mb-4">
+			By <b>Jane Doe</b> |
+				<time datetime="1999-12-01" class="fg-3">Wednesday, December 1 1999</time>
+		</div>
+		<p>A blog post.</p>
+	</div>
+					</main>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+-- golden/_print/docs/index.html --
+<!doctype html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="en" class="no-js">
+	<head>
+	</head>
+	<body class="td-section">
+		<header>
+		</header>
+		<div class="container-fluid td-outer">
+			<div class="td-main">
+				<div class="row xl:flex-nowrap">
+					<main class="col-12 md:col-9 xl:col-8 md:ps-5" role="main">
+<div class="td-content">
+	<div class="pageinfo pageinfo-primary print:d-none">
+		<p>
+			This is the multi-page printable view of this section.
+			<a href="#" onclick="print();return false;">Click here to print</a>.
+		</p><p>
+			<a href="/docs/">Return to the regular view of this page</a>.
+		</p>
+	</div>
+<h1 class="title">Docs</h1>
+		<ul>
+<li>1: <a href="#pg-{hash}">First</a></li>
+		<ul>
+		</ul>
+<li>2: <a href="#pg-{hash}">Second</a></li>
+		<ul>
+<li>2.1: <a href="#pg-{hash}">Nested</a></li>
+		<ul>
+		</ul>
+		</ul>
+		</ul>
+	<div class="content">
+		<p>The docs, printed as one.</p>
+	</div>
+</div>
+<div class="td-content" style="">
+		<h1 id="pg-{hash}">1 - First</h1>
+		<p>The first page.</p>
+	</div>
+<div class="td-content" style="page-break-before: always">
+		<h1 id="pg-{hash}">2 - Second</h1>
+		<p>A subsection.</p>
+	</div>
+<div class="td-content" style="">
+		<h1 id="pg-{hash}">2.1 - Nested</h1>
+		<p>A page in the subsection.</p>
+	</div>
+					</main>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+-- golden/blog/index.html --
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang=en class="no-js">
+			<body class="td-section">
+<header>
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row xl:flex-nowrap">
+			<aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
+<div id="td-sidebar-menu" class="td-sidebar__inner"><div id="content-mobile">
+			<form class="td-sidebar__search d-flex align-items-center">
+				<button class="btn btn-link td-sidebar__toggle md:d-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
+			</form>
+		</div>
+		<div id="content-desktop"></div><nav class="td-sidebar-nav collapse td-sidebar-nav--search-disabled" id="td-section-nav"><ul class="td-sidebar-nav__section md:pe-3 ul-0">
+			<li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-blog-li">
+	<a href="/blog/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__section tree-root" id="m-blog"><span class="td-sidebar-nav-active-item">Blog</span>
+		</a>
+		<ul class="ul-1">
+			<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m--li">
+	<a href="" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-"><span class="">A post</span>
+		</a></li>
+		</ul></li>
+		</ul>
+	</nav>
+</div>
+</aside>
+			<aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
+</aside>
+			<main class="col-12 md:col-9 xl:col-8 md:ps-5 md:pe-4" role="main">
+				<div class="td-blog-posts"></div>
+				<div class="td-blog-posts__pagination"></div>
+			</main>
+		</div>
+	</div></div>
+	<script src="/f.en.min.{hash}.js"
+			integrity="{integrity}"
+			defer></script>
+</body>
+		</html>
+-- golden/blog/page/1/index.html --
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>https://example.org/blog/</title>
+		<link rel="canonical" href="https://example.org/blog/">
+		<meta charset="utf-8">
+		<meta http-equiv="refresh" content="0; url=https://example.org/blog/">
+	</head>
+</html>
+-- golden/docs/index.html --
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang=en class="no-js">
+			<body class="td-section">
+<header>
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row xl:flex-nowrap">
+			<aside class="col-12 md:col-3 xl:col-2 td-sidebar print:d-none">
+<div id="td-sidebar-menu" class="td-sidebar__inner"><div id="content-mobile">
+			<form class="td-sidebar__search d-flex align-items-center">
+				<button class="btn btn-link td-sidebar__toggle md:d-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation"></button>
+			</form>
+		</div>
+		<div id="content-desktop"></div><nav class="td-sidebar-nav collapse td-sidebar-nav--search-disabled" id="td-section-nav"><ul class="td-sidebar-nav__section md:pe-3 ul-0">
+			<li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docs-li">
+	<a href="/docs/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__section tree-root" id="m-docs"><span class="td-sidebar-nav-active-item">Docs</span>
+		</a>
+		<ul class="ul-1">
+			<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m--li">
+	<a href="" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-"><span class="">First</span>
+		</a></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m--li">
+	<a href="" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-"><span class="">Second</span>
+		</a>
+		<ul class="ul-2 foldable">
+			<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m--li">
+	<a href="" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-"><span class="">Nested</span>
+		</a></li>
+		</ul></li>
+		</ul></li>
+		</ul>
+	</nav>
+</div>
+			</aside>
+			<aside class="d-none xl:d-block xl:col-2 td-sidebar-toc print:d-none">
+			</aside>
+			<main class="col-12 md:col-9 xl:col-8 md:ps-5" role="main">
+<nav aria-label="breadcrumb" class="td-breadcrumbs td-breadcrumbs__single">
+	<ol class="breadcrumb">
+<li class="breadcrumb-item" aria-current="page">
+	<a class="breadcrumb-link active" href="/docs/">Docs</a>
+</li>
+	</ol>
+</nav>
+				<div class="td-content">
+					<h1>Docs</h1><header class="article-meta">
+</header>
+					<p>The docs, printed as one.</p>
+<div class="section-index">
+		<hr class="panel-line">
+			<div class="entry">
+				<h5>
+					<a href="">First</a>
+				</h5>
+				<p></p>
+			</div>
+			<div class="entry">
+				<h5>
+					<a href="">Second</a>
+				</h5>
+				<p></p>
+			</div>
+</div>
+</div>
+			</main>
+		</div>
+	</div>
+</div>
+	<script src="/f.en.min.{hash}.js"
+			integrity="{integrity}"
+			defer></script>
+</body>
+		</html>
