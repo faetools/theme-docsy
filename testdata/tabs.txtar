@@ -1,0 +1,85 @@
+A tabpane renders the tabs its tab calls add: the first active, each
+highlighted as its lang, else the pane's, unless text is true, and one
+pushed right and one disabled.
+
+-- config/_default/hugo.yaml --
+baseURL: https://example.org/
+disableKinds: [page, section, rss, sitemap, taxonomy, term, 404]
+-- layouts/home.html --
+{{ .Content }}
+-- content/_index.md --
+---
+title: tabs
+---
+{{< tabpane lang="go" >}}
+{{< tab "Go" >}}
+fmt.Println("hello")
+{{< /tab >}}
+{{< tab header="Shell" lang="sh" >}}
+echo hello
+{{< /tab >}}
+{{< tab header="Prose" text=true >}}
+Some *text*.
+{{< /tab >}}
+{{< tab header="Later" disabled=true >}}
+{{< /tab >}}
+{{< tab header="Right" right=true text=true >}}
+On the right.
+{{< /tab >}}
+{{< /tabpane >}}
+-- golden/index.html --
+<ul class="nav nav-tabs" id="tabs-0" role="tablist">
+	<li class="nav-item">
+			<button class="nav-link active"
+				id="tabs-00-00-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-00" role="tab"
+				data-td-tp-persist="go" aria-controls="tabs-00-00" aria-selected="true">
+				Go
+			</button>
+		</li><li class="nav-item">
+			<button class="nav-link"
+				id="tabs-00-01-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-01" role="tab"
+				data-td-tp-persist="shell" aria-controls="tabs-00-01" aria-selected="false">
+				Shell
+			</button>
+		</li><li class="nav-item">
+			<button class="nav-link"
+				id="tabs-00-02-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-02" role="tab"
+				data-td-tp-persist="prose" aria-controls="tabs-00-02" aria-selected="false">
+				Prose
+			</button>
+		</li><li class="nav-item">
+			<button class="nav-link disabled"
+				id="tabs-00-03-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-03" role="tab"
+				aria-controls="tabs-00-03" aria-selected="false">
+				Later
+			</button>
+		</li><li class="nav-item ms-auto">
+			<button class="nav-link"
+				id="tabs-00-04-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-04" role="tab"
+				data-td-tp-persist="right" aria-controls="tabs-00-04" aria-selected="false">
+				Right
+			</button>
+		</li>
+</ul>
+<div class="tab-content" id="tabs-0-content">
+		<div class="tab-pane fade show active"
+			id="tabs-00-00" role="tabpanel" aria-labelled-by="tabs-00-00-tab" tabindex="0">
+			<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-go" data-lang="go"><span style="display:flex"><span><span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;hello&#34;</span>)</span></span></code></pre></div>
+		</div>
+		<div class="tab-pane fade"
+			id="tabs-00-01" role="tabpanel" aria-labelled-by="tabs-00-01-tab" tabindex="0">
+			<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>echo hello</span></span></code></pre></div>
+		</div>
+		<div class="tab-body tab-pane fade"
+			id="tabs-00-02" role="tabpanel" aria-labelled-by="tabs-00-02-tab" tabindex="0">
+Some *text*.
+		</div>
+		<div class="tab-pane fade"
+			id="tabs-00-03" role="tabpanel" aria-labelled-by="tabs-00-03-tab" tabindex="0">
+			<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-go" data-lang="go"></code></pre></div>
+		</div>
+		<div class="tab-body tab-pane fade"
+			id="tabs-00-04" role="tabpanel" aria-labelled-by="tabs-00-04-tab" tabindex="0">
+On the right.
+		</div>
+</div>

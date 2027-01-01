@@ -1,0 +1,51 @@
+figure, iframe and readfile embed an image, a page and a file of the page's
+folder; conditional-text renders Inner only where the site's buildCondition
+matches include-if, or does not match exclude-if.
+
+-- config/_default/hugo.yaml --
+baseURL: https://example.org/
+disableKinds: [page, section, rss, sitemap, taxonomy, term, 404]
+params:
+  buildCondition: docs
+-- layouts/home.html --
+{{ .Content }}
+-- content/_index.md --
+---
+title: embeds
+---
+{{< figure src="https://example.org/cat.jpg" alt="A cat" title="Cat" caption="A *cat*" attr="Photo" attrlink="https://example.org/photo" width=300 >}}
+
+{{< iframe src="https://example.org/embed" sub="Your browser cannot show frames" >}}
+
+{{< readfile file="included.md" >}}
+
+{{< readfile file="config.yaml" code=true lang="yaml" >}}
+
+{{< conditional-text include-if="docs" >}}Shown for docs.{{< /conditional-text >}}
+{{< conditional-text include-if="blog" >}}Hidden for docs.{{< /conditional-text >}}
+{{< conditional-text exclude-if="blog" >}}Shown unless blog.{{< /conditional-text >}}
+-- content/included.md --
+An *included* file.
+-- content/config.yaml --
+key: value
+-- golden/index.html --
+<figure>
+	<img src="https://example.org/cat.jpg"
+			alt="A cat" width="300"/> <figcaption>
+			<h4>Cat</h4><p>A <em>cat</em>
+						<a href="https://example.org/photo">Photo</a></p>
+		</figcaption>
+</figure>
+  <script type="text/javascript">
+    function resizeIframe(iframe) {
+      iframe.height = iframe.contentWindow.document.body.scrollHeight + "px";
+    }
+  </script>
+	<iframe id="iframe-id" src="https://example.org/embed" width="100%" name="iframe-name" style="min-height:98vh; border:none;" onload="resizeIframe(this)" referrerpolicy="no-referrer">
+		<p>Your browser cannot show frames <a href="https://example.org/embed">https://example.org/embed</a></p>
+	</iframe>
+	An <em>included</em> file.
+	<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-yaml" data-lang="yaml"><span style="display:flex"><span><span style="color:#f92672">key</span>: <span style="color:#ae81ff">value</span>
+</span></span></code></pre></div>
+<p>Shown for docs.
+Shown unless blog.</p>
